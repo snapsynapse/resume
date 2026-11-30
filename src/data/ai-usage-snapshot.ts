@@ -3,12 +3,12 @@
 // Refreshed on a schedule by .github/workflows/refresh-ai-usage.yml; never fetched at runtime.
 export const aiUsageSnapshot = {
   url: "https://sam-rogers.com/ai-usage/",
-  asOf: "2026-11-21",
+  asOf: "2026-11-28",
   firstDate: "2023-05-26",
-  totalTokensRaw: 1597613346,
-  totalTokens: "1,597,613,346",
-  totalTokensShort: "1590M+",
-  exactTokens: "1578.2M",
+  totalTokensRaw: 1676321251,
+  totalTokens: "1,676,321,251",
+  totalTokensShort: "1670M+",
+  exactTokens: "1656.9M",
   estimatedTokens: "19.4M",
   percentExact: 99,
   sourceCount: 14,
