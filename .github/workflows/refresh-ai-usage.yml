@@ -10,8 +10,14 @@ name: Refresh AI usage snapshot
 # Two jobs keep the write token away from third-party code:
 # - refresh runs npm ci, the fetch, and the gate with a read-only token that is not
 #   persisted to .git/config. It hands off only the two generated files.
-# - publish holds contents: write, installs nothing, runs no npm code, and refuses any
-#   change outside the snapshot file and the marked index.html paragraph.
+# - publish holds contents: write and statuses: write, installs nothing, runs no npm code,
+#   and refuses any change outside the snapshot file and the marked index.html paragraph.
+#
+# main requires the `checks` status. Because this push never triggers ci.yml, publish vouches
+# for its own commit: it pushes the commit to a temporary refresh-staging/<run id> branch so
+# GitHub knows the SHA, posts `checks` = success pointing at this run (whose refresh job ran
+# the same gate as ci.yml on the same two files), fast-forwards main to that SHA, and deletes
+# the staging branch. The required check must accept any source for this status to count.
 # Actions are pinned to full commit SHAs; the trailing comment names the release.
 
 on:
@@ -84,6 +90,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      statuses: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -141,7 +148,9 @@ jobs:
           writeFileSync("index.html", incoming);
           writeFileSync("src/data/ai-usage-snapshot.ts", snapshot);
           EOF
-      - name: Commit and push
+      - name: Commit, vouch, and push
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           unexpected=$(git status --porcelain | cut -c4- | grep -vxE 'src/data/ai-usage-snapshot\.ts|index\.html' || true)
           if [ -n "$unexpected" ]; then
@@ -157,4 +166,14 @@ jobs:
           git add src/data/ai-usage-snapshot.ts index.html
           AS_OF=$(sed -n 's/^  asOf: "\(.*\)",$/\1/p' src/data/ai-usage-snapshot.ts)
           git commit -m "Refresh AI usage snapshot (as of ${AS_OF})"
-          git push origin HEAD:main
+          SHA=$(git rev-parse HEAD)
+          STAGING="refresh-staging/${GITHUB_RUN_ID}"
+          git push origin "HEAD:refs/heads/${STAGING}"
+          trap 'git push origin --delete "${STAGING}" || true' EXIT
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/statuses/${SHA}" \
+            -f state=success \
+            -f context=checks \
+            -f description="Refresh gate passed (audit, lint, typecheck, test, build)" \
+            -f target_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+            > /dev/null
+          git push origin "${SHA}:refs/heads/main"

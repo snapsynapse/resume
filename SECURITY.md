@@ -106,6 +106,7 @@ Future hardening:
 - `dependency-audit.yml` runs the same audit against the committed lockfile daily, read-only and without installing packages, so a newly published advisory surfaces before an unrelated change trips over it.
 - Dependabot is configured for grouped security updates only (npm and GitHub Actions); routine version-update PRs are off.
 - The scheduled usage-refresh workflow enforces the dependency audit before its publishing step, alongside the other deterministic checks.
+- `main` requires the `checks` status. The refresh workflow's own push never triggers `ci.yml`, so its publish job posts `checks` = success on its commit, linked to the run whose gate passed, via a temporary `refresh-staging/<run id>` branch. Only that job holds `statuses: write`, and `refresh-gate.test.ts` pins the order: gate, staging push, status, main.
 - `npm run typecheck` explicitly checks every referenced application, API, and tooling project. Offline fixture tests prove deliberate type errors fail the gate.
 - Static crawl pages are generated at build time from `src/data/sam-profile.ts`.
 - Metadata validation checks sitemap entries, JSON files, security headers, no-JS fallback content, canonical URLs, and URL policy.

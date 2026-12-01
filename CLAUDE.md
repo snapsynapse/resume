@@ -75,6 +75,8 @@ Live eval workflow (`.github/workflows/eval-live.yml`): configured for successfu
 ## Release path (2026-10-18)
 
 - Pushing to `main` deploys Production through the Vercel Git integration before CI runs. To deploy after CI, push the commit to a `release/*` branch, open a PR, wait for CI, then fast-forward `main` with `git push origin <sha>:main`.
+- `main` is protected (2026-12-01): the `checks` status is required, with no admin bypass. A fast-forward of a SHA that passed CI on its PR branch is accepted; anything else is refused. `refresh-ai-usage.yml` posts its own `checks` status after its gate, via a temporary `refresh-staging/<run id>` branch.
+- Pushes that add or change `.github/workflows/` need the `workflow` scope. A `GH_TOKEN` in the shell without it overrides the keyring login; run those pushes as `env -u GH_TOKEN git push ...`.
 - `ROLE_CONTEXT_PRESETS` is a sensitive Production variable. Update it with `npx vercel@64.2.0 api` PATCH and a complete JSON file body (`--input`), never a pipe; it takes effect on the next deploy. Never print preset values.
 - A plain Vite preview has no API handlers. To view a tailored page locally, serve `dist/` with a small stub that imports `api/role-context.ts` and points `ROLE_CONTEXT_PRESETS_FILE` at the fake fixture.
 - Delivery receipts live in ignored `private/review-<date>/`.
