@@ -103,6 +103,8 @@ Future hardening:
 
 - The live UI intentionally avoids carrying unused component-library surface area.
 - Dependency audit is enforced in CI with `npm audit --audit-level=high`.
+- `dependency-audit.yml` runs the same audit against the committed lockfile daily, read-only and without installing packages, so a newly published advisory surfaces before an unrelated change trips over it.
+- Dependabot is configured for grouped security updates only (npm and GitHub Actions); routine version-update PRs are off.
 - The scheduled usage-refresh workflow enforces the dependency audit before its publishing step, alongside the other deterministic checks.
 - `npm run typecheck` explicitly checks every referenced application, API, and tooling project. Offline fixture tests prove deliberate type errors fail the gate.
 - Static crawl pages are generated at build time from `src/data/sam-profile.ts`.

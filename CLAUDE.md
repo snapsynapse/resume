@@ -68,6 +68,8 @@ Required env: `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` (defaults to `claude-opus-4
 
 CI (`.github/workflows/ci.yml`): on push/PR to `main` — `npm ci`, `npm audit --audit-level=high`, lint, typecheck, test, build.
 
+Dependency audit (`.github/workflows/dependency-audit.yml`): daily `npm audit --audit-level=high` on the committed lockfile, read-only, no install. `.github/dependabot.yml` requests grouped security updates only. A red daily audit means a new advisory: update the lockfile on a `release/*` branch.
+
 Live eval workflow (`.github/workflows/eval-live.yml`): configured for successful Production `deployment_status` events, but disabled manually during the 2026-10-14 delivery. Model-backed verification remains held. Run only deterministic checks until Sam explicitly releases that hold; any future deployment must account for the disabled workflow.
 
 ## Release path (2026-10-18)

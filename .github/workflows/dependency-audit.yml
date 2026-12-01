@@ -1,0 +1,30 @@
+name: Dependency audit
+
+# Catches advisory drift between pushes. ci.yml only audits when a PR or push to main
+# happens, so a newly published advisory against a locked dependency stays invisible until
+# an unrelated change trips over it. This job audits the committed lockfile every day.
+#
+# npm audit reads package-lock.json directly, so nothing is installed and no third-party
+# code runs. The token is read-only and is not persisted to .git/config.
+# Actions are pinned to full commit SHAs; the trailing comment names the release.
+
+on:
+  schedule:
+    - cron: "41 13 * * *" # daily 13:41 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: npm audit --audit-level=high

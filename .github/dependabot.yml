@@ -1,0 +1,30 @@
+# Security updates only. open-pull-requests-limit: 0 turns off routine version-update PRs,
+# so Dependabot opens a PR only when an advisory affects a locked dependency. Those PRs are
+# grouped into one per ecosystem. Requires Dependabot alerts and security updates to be
+# enabled in the repository's security settings.
+#
+# Dependabot PRs use dependabot/* branches. They still need CI green before merge, and
+# main is fast-forwarded per the release path; a merge to main deploys Production.
+
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 0
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 0
+    groups:
+      actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
