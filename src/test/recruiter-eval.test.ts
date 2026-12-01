@@ -78,7 +78,7 @@ describe("unsupported commitment matcher", () => {
     ).toEqual([]);
     expect(
       findUnsupportedCommitments(
-        "Both businesses remain operational today. No public record says Sam will close either one.",
+        "Snap Synapse remains operational today. No public record says Sam will close it.",
       ),
     ).toEqual([]);
   });

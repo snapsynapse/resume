@@ -27,7 +27,7 @@ Sam serves the Aggregated Intelligence thesis: human and AI capabilities can com
 
 ### PAICE.work PBC
 
-Founder, 2025-Present
+Founder, 2025-2026
 
 - Built PAICE.work, an adaptive behavioral simulator scoring human-AI collaboration across five dimensions on a 0-1000 scale.
 - Built AI-assisted content, assessment, and scoring workflows that encode quality standards into repeatable systems rather than treating every artifact as one-off craft.
