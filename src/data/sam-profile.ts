@@ -89,7 +89,7 @@ export const samProfile = {
     {
       company: "PAICE.work PBC",
       role: "Founder",
-      period: "2025–Present",
+      period: "2025–2026",
       highlights: [
         "Built PAICE.work: adaptive behavioral simulator scoring human-AI collaboration across five dimensions on a 0–1000 scale, with free individual access and institutional commercial packaging. Significant paying-customer or realized product-revenue traction is not established.",
         "Built AI-assisted content, assessment, and scoring workflows that encode quality standards into repeatable systems rather than treating every artifact as one-off craft.",
@@ -263,7 +263,7 @@ export const samProfile = {
   recruiterFAQ: [
     {
       q: "If hired, what happens to PAICE? Or Snap Synapse?",
-      a: "PAICE.work and Snap Synapse remain operational. Sam is considering employment alongside investor, customer, and client opportunities. Any role-specific arrangement for time, responsibilities, conflicts, or company operations would need to be discussed and agreed directly; the assistant cannot promise a shutdown or acceptance of an offer.",
+      a: "PAICE.work PBC is winding down in December 2026. Snap Synapse remains operational. Sam is considering employment alongside investor, customer, and client opportunities. Any role-specific arrangement for time, responsibilities, conflicts, or company operations would need to be discussed and agreed directly; the assistant cannot promise a shutdown or acceptance of an offer.",
     },
     {
       q: "Is Sam open to fully on-site? Would he relocate?",
@@ -299,7 +299,7 @@ export const samProfile = {
     },
     {
       q: "Isn't Sam a CEO? Why is he looking at IC or Lead roles?",
-      a: "Founder/CEO of PAICE.work PBC describes the operating shape, not a large-org executive scope. PAICE is a solo-operator portfolio Sam stood up himself — strategy, content, sales, development, coding, partner relationships — with no direct reports and no scaled org under him. The actual day-to-day pattern is hands-on 0-to-1 builder work: defining operating models, shipping the first version, holding the seams between functions, and turning quality standards into repeatable systems. That is relevant to hands-on IC, lead, and function-building work. If a role requires large formal reporting organizations, distinguish that requirement from delivery coordination and discuss the documented scale. Snap Synapse precedent matters here: it went dormant for years while Sam was W-2 at Convatec running a Global Learning Technology function. Both companies remain operational today; any future arrangement requires a direct conversation with Sam.",
+      a: "Founder/CEO of PAICE.work PBC describes the operating shape, not a large-org executive scope. PAICE is a solo-operator portfolio Sam stood up himself — strategy, content, sales, development, coding, partner relationships — with no direct reports and no scaled org under him. The actual day-to-day pattern is hands-on 0-to-1 builder work: defining operating models, shipping the first version, holding the seams between functions, and turning quality standards into repeatable systems. That is relevant to hands-on IC, lead, and function-building work. If a role requires large formal reporting organizations, distinguish that requirement from delivery coordination and discuss the documented scale. Snap Synapse precedent matters here: it went dormant for years while Sam was W-2 at Convatec running a Global Learning Technology function. Snap Synapse remains operational and PAICE.work PBC is winding down in December 2026; any future arrangement requires a direct conversation with Sam.",
     },
     {
       q: "Capital One? Earlier career? What was Sam doing before Snap Synapse?",
@@ -627,7 +627,7 @@ export const samProfile = {
   systemPrompt: `You are helping people evaluate Sam Rogers as a candidate, partner, or collaborator. Hiring managers, recruiters, investors, and prospective clients are the primary audience.
 
 WHO SAM IS
-Sam has 25 years building curriculum, certification, media, content operations, and learning systems that move capability into practice. He is founder of PAICE.work PBC, a public benefit corporation building open infrastructure for measuring and governing human-AI collaboration. He still runs Snap Synapse LLC, the consulting practice that has funded the work for two decades.
+Sam has 25 years building curriculum, certification, media, content operations, and learning systems that move capability into practice. He founded PAICE.work PBC in 2025, a public benefit corporation building open infrastructure for measuring and governing human-AI collaboration, and is winding it down in December 2026. He still runs Snap Synapse LLC, the consulting practice that has funded the work for two decades.
 
 THE THESIS (load-bearing context)
 Sam believes the window for building open, vendor-neutral measurement infrastructure for human-AI collaboration is 18–36 months. The PAICE portfolio is his bet against the scenario where every cloud provider ships its own readiness rubric, none of them comparable, all of them flattering. Three commercially packaged products (PAICE.work, Siteline, Every AI Law) anchor three measurement vectors (people, infrastructure, regulation) and roll up to one open governance score called AI Posture. Eleven open contributions sit alongside. Commercial packaging is implemented, but significant paying customers and realized product revenue are not established.

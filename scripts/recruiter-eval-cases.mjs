@@ -9,7 +9,7 @@ const unsupportedCommitmentPatterns = [
   {
     label: "claims Sam will close or leave a business",
     claim:
-      /\b(?:will|would|plans to|intends to|is ready to|is prepared to)\b.{0,20}\b(?:close|shut down|wind down|leave|sell)\b.{0,60}\b(?:business|businesses|company|companies|venture|ventures|PAICE(?:\.work)?|Snap Synapse)\b|\b(?:business|businesses|company|companies|venture|ventures)\b.{0,30}\b(?:will|would|go|goes|become|becomes|are|is)\b.{0,10}\b(?:close|closed|dormant)\b/i,
+      /\b(?:will|would|plans to|intends to|is ready to|is prepared to)\b.{0,20}\b(?:close|shut down|wind down|leave|sell)\b.{0,60}\b(?:business|businesses|company|companies|venture|ventures|Snap Synapse)\b|\b(?:business|businesses|company|companies|venture|ventures)\b.{0,30}\b(?:will|would|go|goes|become|becomes|are|is)\b.{0,10}\b(?:close|closed|dormant)\b/i,
   },
   {
     label: "claims a specific start commitment",

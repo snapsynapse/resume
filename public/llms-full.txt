@@ -55,7 +55,7 @@ Open to senior lead or builder/operator roles where content operations, AI educa
 
 ## Core evidence
 
-### PAICE.work PBC - Founder, 2025-Present
+### PAICE.work PBC - Founder, 2025-2026
 
 - Built PAICE.work: adaptive behavioral simulator scoring human-AI collaboration across five dimensions on a 0-1000 scale.
 - Built AI-assisted content, assessment, and scoring workflows that encode quality standards into repeatable systems rather than treating every artifact as one-off craft.

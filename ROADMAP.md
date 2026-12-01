@@ -35,7 +35,7 @@ The active site is functional. Items below are not promises of enterprise comple
 
 ## Measurement And Ops
 - **Tailored-link visit review** — `page_viewed` began counting on 2026-10-18 with only a `tailored` boolean. After a few weeks, count it by day and flag in PostHog (host `resume.sam-rogers.com`) and compare against submission dates kept in the private job-search workspace. Counts are a floor: blockers and Do Not Track suppress events, and Sam's own visits are included. If tailored visits stay near zero after submissions, the screen happens on the application PDF and site work should yield to resume and channel work.
-- **Post-deploy Siteline self-eval** — rerun an agent-readiness scan after deployment and use remaining failures as the next worklist. This keeps machine-readable surfaces aligned with the human resume.
+- **Post-deploy Siteline self-eval** — rerun an agent-readiness scan after deployment and use remaining failures as the next worklist. This keeps machine-readable surfaces aligned with the human resume. Before the next run, reconcile Siteline's availability and ownership given its sunset direction; keep the evidence gate rather than silently waiving it.
 - **Automated accessibility eval** — add axe or equivalent once Playwright/Puppeteer is installed. Cover homepage, Interview Decision Brief sidebar, chat modal, mobile menu, and fit form.
 - **Visual regression snapshots** — capture mobile, tablet, and desktop states for hero, Interview Decision Brief sidebar, mobile menu, chat modal, and fit assessment.
 
@@ -53,6 +53,7 @@ The active site is functional. Items below are not promises of enterprise comple
 ## Drift Monitoring
 - **Prompt eval fixtures** — keep current boundary fixtures for private facts, false credentials, sensitive-material handling, production-engineering boundaries, fit-assessment injection, and role-context routing. Add recruiter- or compliance-specific cases only when real conversations expose a recurring failure mode.
 - **Public-surface drift checks** — continue checking that public files stay aligned with current positioning, provider posture, and repo-vetting strategy. This protects what crawlers, agents, and reviewers can recover from the repo.
+- **Sunset-aware project claims**: PAICE2, Siteline, and EveryAILaw are moving to sunset, NEAR stays archived, and Turnfile and Virtual Classroom Watch are chosen for archival. Keep historical authorship and shipped work; qualify present-tense operating or functional claims against each project's owning evidence, editing `sam-profile.ts` and regenerating outputs rather than patching generated files. Do not describe an archive or shutdown as done before it is.
 - **Analytics-informed content review** — use PostHog interaction counts only to decide which FAQ, CTA, Interview Decision Brief, and fit-assessment surfaces need curation. Do not add invasive tracking.
 
 ## Safety And Abuse
