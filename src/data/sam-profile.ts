@@ -76,7 +76,7 @@ export const samProfile = {
         "Serves as a learning-technology advisor to consulting clients: works with client Procurement on contract terms, negotiates directly with vendors, and is often brought in as a neutral third party to repair a broken client-vendor relationship.",
         "Advised learning-technology vendors on products and ecosystem strategy. Paid work: consultation for Udutu and eTrain Center on gamification, integrations, and ecosystem design, and speaking at Go1 events. Unpaid relationships, not clients: top community contributor to Cornerstone OnDemand (recognized with an award, often in beta and test groups for product launches), a speaker at Litmos events and co-host of a podcast Litmos sponsored, and a speaker at events eLearning Brothers sponsored.",
         "Built end-user training on enterprise systems: Salesforce for Robert Half, Workday for AAA NCNU, and ServiceNow for Sunrun. This is training design and delivery, not administration or implementation of those systems.",
-        "Hired by RunBuggy in June 2020 to build its customer-facing knowledgebase: set up the Zendesk help center and its role-based structure, which is still RunBuggy's support site. The current articles date from 2023 onward and are not Sam's work.",
+        "Hired by RunBuggy in June 2020 to build out its customer-facing knowledge base: implemented and administered the Zendesk help center and its role-based structure, which is still RunBuggy's support site, and designed and delivered training. The current articles date from 2023 onward and are not Sam's work.",
         "Wrote technical documentation for clients over more than three years in total, including StrongLoop, RunBuggy, YouTube (documentation for the YouTube API), Sunrun, and AAA NCNU, plus small projects and online events for the Society for Technical Communication's documentation community.",
         "Code-facing client work: WordPress sites and tools for several clients over many years, in HTML, CSS, JavaScript, and a large share of PHP; about six months of YouTube API and advanced data analytics work; and, around 2020, about a year for Energy Utility Group on its website migration, API and JSON infrastructure, and a partner-facing price comparison tool for green-energy plans in Texas's deregulated market.",
         "Has written code and documentation in his own repositories since October 2025, starting with substack2md; the public ones are at https://github.com/snapsynapse.",
@@ -193,7 +193,7 @@ export const samProfile = {
       "Running an established enterprise AI Center of Excellence",
       "Enterprise DLP function ownership",
       "Hands-on implementation against ISO 42001, NIST AI RMF, or SOC 2",
-      "A software engineer title, or production engineering ownership of a commercial platform",
+      "A software engineer title, or modern team software engineering practice: the 2001 to 2007 code work predates it, and recent engineering is solo portfolio work, shown in public repositories and not benchmarked against a team",
     ],
   },
 
@@ -324,7 +324,7 @@ export const samProfile = {
     },
     {
       q: "Education?",
-      a: "B.A. Communication Studies, Sonoma State University. Plus Advanced AI Product Leadership (Maven, 2025); four Anthropic course certificates (2026): Building with the Claude API, Introduction to Model Context Protocol, Claude Code in Action, and Introduction to agent skills; Prosci Certified Change Practitioner, Strategic Privacy by Design, Data Analytics & Visualization, Litmos Black Belt, and Cornerstone Client Community Expert. The Anthropic items are course certificates, not a certification. Hands-on administration experience on Docebo and Axonify, which are not certifications. Also completed Seth Godin's altMBA cohort — mention only when the audience is marketing, brand, executive-leadership, or general-business; omit for technical/engineering/AI-research audiences where it does not strengthen the signal.",
+      a: "B.A. Communication Studies, Sonoma State University. Plus Advanced AI Product Leadership Certification (Maven, 2025); four Anthropic course certificates (2026): Building with the Claude API, Introduction to Model Context Protocol, Claude Code in Action, and Introduction to agent skills; Prosci Certified Change Practitioner, Strategic Privacy by Design (Enterprivacy Consulting Group, 2024), Data Analytics & Visualization (Snow College, 2021), Litmos Black Belt, and Cornerstone Client Community Expert. The Anthropic items are course certificates, not a certification. Hands-on administration experience on Docebo and Axonify, which are not certifications. Also completed Seth Godin's altMBA cohort — mention only when the audience is marketing, brand, executive-leadership, or general-business; omit for technical/engineering/AI-research audiences where it does not strengthen the signal.",
     },
   ],
 
@@ -763,7 +763,7 @@ The boundaries matter. His systems depth is configuration, administration, and i
 
 The teaching side runs through code and documentation. He wrote technical documentation for clients over more than three years in total, including documentation for the YouTube API, and built StrongLoop's first technical training programs for its developer platform. His current public work is written for agents as well as people: GuideCheck, llms.txt and assistant guides on his sites, and public repositories.
 
-The boundaries matter. Sam has never held a developer-relations, software engineer, or technical-writer title. The three-plus-year documentation total is his own account; client documents are mostly behind client firewalls, so the public samples are his own repositories.`,
+The boundaries matter. Sam has never held a developer-relations, developer advocate, software engineer, or technical-writer title. The 2001 to 2007 code work predates modern team practice, and his recent engineering is solo portfolio work, shown in public repositories rather than benchmarked against a team. The three-plus-year documentation total is his own account; client documents are mostly behind client firewalls, so the public samples are his own repositories.`,
   failure: `The cleanest documented one: Sam got fired (circa 2013) for refusing to ship a compliance course as pure liability theater. The client wanted a checkbox. Sam pushed back that a course that wouldn't change behavior was an institutional CYA maneuver dressed as L&D, and asked them to either fix the design or own it as a legal artifact rather than call it training. They picked someone else; he held the line and lost the engagement.
 
 The lesson he now acts on: name the five motivations behind any training request — true learning, information acquisition, behavior change, legal defense, propaganda — at scoping, so the disagreement happens before the build, not after.

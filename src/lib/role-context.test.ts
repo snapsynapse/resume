@@ -416,17 +416,17 @@ describe("parseCompanyPresetMap", () => {
   });
 });
 
-describe("developer-educator target", () => {
+describe("developer-education target", () => {
   it("routes with its own brief, demo response, and code-facing lead", () => {
-    expect(parseRoleSelection("?target=developer-educator")).toEqual({ target: "developer-educator" });
-    const preset = targetPresets["developer-educator"];
+    expect(parseRoleSelection("?target=developer-education")).toEqual({ target: "developer-education" });
+    const preset = targetPresets["developer-education"];
     expect(preset.demoResponseKey).toBe("developerEducation");
     expect(preset.promptContext).toMatch(/code-facing work since 2001/);
-    expect(preset.promptContext).toMatch(/no developer-relations, software engineer, or technical-writer title/);
+    expect(preset.promptContext).toMatch(/no developer-relations, developer advocate, software engineer, or technical-writer title/);
   });
 
   it("keeps learning-platform vocabulary out of visible developer-education copy", () => {
-    const preset = targetPresets["developer-educator"];
+    const preset = targetPresets["developer-education"];
     const text = [
       preset.status,
       preset.recruiterBrief.summary,

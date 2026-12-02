@@ -3,9 +3,11 @@
 2026-12-01
 - EVIDENCE.md is now the single public ledger that outside artifacts cite. Every row has a stable ID and anchor, for example EVIDENCE.md#code-capital-one.
 - Added a Code-facing work section: Capital One (2001-2007, an internal ASP and PHP CMS and learning-system code changes), client WordPress work, YouTube API and analytics work, Energy Utility Group (around 2020), the Convatec integration code, public repositories, and launch-week model API tests.
-- Added more than three years of client technical documentation and the 2020 RunBuggy help-center build. RunBuggy moved out of the end-user training line.
-- Replaced the gap "software engineering on learning platforms beyond configuration, administration, and integration", which the Capital One work contradicted, with "a software engineer title, or production engineering ownership of a commercial platform".
-- Certifications now list Advanced AI Product Leadership (Maven, 2025) and four Anthropic course certificates (2026). Docebo and Axonify are labeled as administration experience, not certifications, everywhere.
+- Added more than three years of client technical documentation and the 2020 RunBuggy knowledge base, which Sam implemented and administered. RunBuggy moved out of the end-user training line.
+- The Convatec testimonial is now attributed to Rachel Horwitz as Global L&D Director while Sam was Convatec's W-2 Global Learning Technology and Analytics Manager. "During the engagement" was wrong: Convatec was never a Snap Synapse client.
+- Added two public LinkedIn recommendations to the ledger, from a 2013 client and a 2023 xAPI cohort teammate.
+- Replaced the gap "software engineering on learning platforms beyond configuration, administration, and integration", which the Capital One work contradicted, with "a software engineer title, or modern team software engineering practice", since the older code work predates it and recent work is solo.
+- Certifications now use their official names, including Advanced AI Product Leadership Certification (Maven, 2025) and four Anthropic course certificates (2026). Docebo and Axonify are labeled as administration experience, not certifications, everywhere.
 - Added a developer education target for tailored links.
 - The homepage now shows an At a glance strip: years by function from dated anchors, two direct reports at Convatec, and a largest project team of about 14, labeled as project scale.
 - Links that name a target now show an Operating fit block for that target: one fit statement, three proof points, and one caveat. It does not appear on the default page or for company-only links.

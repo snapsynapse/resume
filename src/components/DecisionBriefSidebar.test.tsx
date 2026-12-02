@@ -78,7 +78,7 @@ describe("DecisionBriefSidebar", () => {
     ["ai-enablement", /AI enablement/i, /champions/i],
     ["ai-ecosystems", /AI ecosystems/i, /Harnessie/i],
     ["learning-platforms", /learning-platform/i, /Convatec/i],
-    ["developer-educator", /developer education/i, /Capital One/i],
+    ["developer-education", /developer education/i, /Capital One/i],
   ])("aligns initial visible and copied recruiter evidence with %s", async (target, lane, proof) => {
     window.history.replaceState({}, "", `/?target=${target}`);
     const writeText = mockClipboard();

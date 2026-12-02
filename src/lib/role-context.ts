@@ -1,4 +1,4 @@
-export type TargetKey = "ai-education" | "content-ops" | "ai-transformation" | "ai-enablement" | "ai-ecosystems" | "learning-platforms" | "developer-educator";
+export type TargetKey = "ai-education" | "content-ops" | "ai-transformation" | "ai-enablement" | "ai-ecosystems" | "learning-platforms" | "developer-education";
 
 // Company keys are a validated shape, not an enum. The set of live keys is private
 // server-side data (see api/role-context-store.ts) and never ships to the client.
@@ -289,8 +289,8 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
     ],
     demoResponseKey: "learningPlatforms",
   },
-  "developer-educator": {
-    key: "developer-educator",
+  "developer-education": {
+    key: "developer-education",
     label: "Developer Education",
     recruiterBrief: {
       summary: "Sam Rogers brings developer education built on code-facing work: technical documentation for clients over more than three years in total, including documentation for the YouTube API; the first technical training programs for StrongLoop's developer platform; and code-facing work since 2001, starting with an internal ASP and PHP CMS he hand-coded at Capital One.",
@@ -309,12 +309,12 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
         "StrongLoop: the first technical training programs for its developer platform",
         "YouTube: documentation for the YouTube API, plus about six months of API and analytics work",
       ],
-      caveat: "No developer-relations or technical-writer title, and the three-plus years of documentation are self-reported.",
+      caveat: "No software engineer or developer advocate title; the older code work predates modern team practice, and recent work is solo.",
     },
     status:
       "Focused on developer education roles: teaching through code, API documentation, agent-ready docs, and technical curricula for developer platforms.",
     promptContext:
-      "Use the developer education lens when the visitor asks fit questions. This reader is checking for code-facing tenure and for teaching that works through code, so lead with that, in this order: code-facing work since 2001, starting at Capital One (then GreenPoint Mortgage, later North Fork Bank), where Sam maintained the internal websites for six years, modified learning-system and content-delivery code, and built an internal CMS over about three years, about two of them hand-coded in ASP and PHP; client web development in WordPress (HTML, CSS, JavaScript, a large share of PHP), about six months of YouTube API and data analytics work, and about a year around 2020 on Energy Utility Group's website, API and JSON infrastructure, and partner-facing price comparison tool; technical documentation for clients over more than three years in total, including StrongLoop, RunBuggy (its 2020 Zendesk knowledgebase), YouTube (documentation for the YouTube API), Sunrun, and AAA NCNU; the first technical training programs for StrongLoop's developer platform; agent-ready documentation in his own public work: GuideCheck, a human-verifiable assistant guide standard, llms.txt and assistant guides on his sites, and public repositories since late 2025; and launch-week tests of a new model API with acceptance criteria fixed before each run, failures reported. Suppress learning-platform and LMS vocabulary entirely for this target; it is the wrong adjacency, even though some of the code work touched learning systems. Preserve these boundaries: no developer-relations, software engineer, or technical-writer title; the three-plus-year documentation total is Sam's own account, with no public artifact behind the total; the Capital One CMS was internal, not customer-facing; the RunBuggy help center's current articles are not Sam's; Energy Utility Group was a revenue-share arrangement with no revenue realized; WordPress and YouTube API dates are not recorded, so give none; client documentation is mostly behind client firewalls, and public samples are his own repositories.",
+      "Use the developer education lens when the visitor asks fit questions. This reader is checking for code-facing tenure and for teaching that works through code, so lead with that, in this order: code-facing work since 2001, starting at Capital One (then GreenPoint Mortgage, later North Fork Bank), where Sam maintained the internal websites for six years, modified learning-system and content-delivery code, and built an internal CMS over about three years, about two of them hand-coded in ASP and PHP; client web development in WordPress (HTML, CSS, JavaScript, a large share of PHP), about six months of YouTube API and data analytics work, and about a year around 2020 on Energy Utility Group's website, API and JSON infrastructure, and partner-facing price comparison tool; technical documentation for clients over more than three years in total, including StrongLoop, RunBuggy (its 2020 Zendesk knowledge base, which he implemented and administered), YouTube (documentation for the YouTube API), Sunrun, and AAA NCNU; the first technical training programs for StrongLoop's developer platform; agent-ready documentation in his own public work: GuideCheck, a human-verifiable assistant guide standard, llms.txt and assistant guides on his sites, and public repositories since late 2025; and launch-week tests of a new model API with acceptance criteria fixed before each run, failures reported. Suppress learning-platform and LMS vocabulary entirely for this target; it is the wrong adjacency, even though some of the code work touched learning systems. Preserve these boundaries: no developer-relations, developer advocate, software engineer, or technical-writer title; the 2001 to 2007 code work predates modern team software engineering practice, and recent engineering is solo portfolio work, shown in public repositories with their tests and CI and not benchmarked against a team; the three-plus-year documentation total is Sam's own account, with no public artifact behind the total; the Capital One CMS was internal, not customer-facing; the RunBuggy help center's current articles are not Sam's; Energy Utility Group was a revenue-share arrangement with no revenue realized; WordPress and YouTube API dates are not recorded, so give none; client documentation is mostly behind client firewalls, and public samples are his own repositories.",
     suggestedQuestions: [
       "How many years of code-facing work does Sam have, and what can be checked?",
       "What technical documentation has Sam written, and for whom?",
@@ -326,7 +326,7 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
   },
 };
 
-const TARGET_KEYS: readonly TargetKey[] = ["ai-education", "content-ops", "ai-transformation", "ai-enablement", "ai-ecosystems", "learning-platforms", "developer-educator"];
+const TARGET_KEYS: readonly TargetKey[] = ["ai-education", "content-ops", "ai-transformation", "ai-enablement", "ai-ecosystems", "learning-platforms", "developer-education"];
 
 function isTargetKey(value: unknown): value is TargetKey {
   return typeof value === "string" && (TARGET_KEYS as readonly string[]).includes(value);

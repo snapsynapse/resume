@@ -38,9 +38,9 @@ PAICE.work PBC and Snap Synapse LLC are vehicles for that work, not the point of
 
 - B.A. Communication Studies, Sonoma State University
 - Prosci Certified Change Practitioner (CCP)
-- Strategic Privacy by Design
-- Data Analytics and Visualization
-- Advanced AI Product Leadership, Maven (2025)
+- Strategic Privacy by Design, Enterprivacy Consulting Group (2024)
+- Data Analytics & Visualization, Snow College (2021)
+- Advanced AI Product Leadership Certification, Maven (2025)
 - Anthropic course certificates (2026): Building with the Claude API, Introduction to Model Context Protocol, Claude Code in Action, Introduction to agent skills
 - Litmos Black Belt; Cornerstone Client Community Expert
 - Hands-on administration, not certifications: Docebo, Axonify
