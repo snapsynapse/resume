@@ -11,7 +11,7 @@ interface HeroProps {
 }
 
 const ROTATE_MS = 3000;
-const BOOKING_URL = "https://cal.com/snapsynapse/25min";
+const BOOKING_URL = "https://cal.com/snapsynapse/15min";
 
 // The server response is trusted but still shape-checked: render only a complete block.
 function isOperatingFit(value: unknown): value is OperatingFit {
@@ -178,7 +178,7 @@ const Hero = ({ onOpenChat }: HeroProps) => {
               className="group inline-flex items-center gap-3 px-8 py-4 bg-accent text-accent-foreground rounded-2xl font-medium transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-accent/20"
             >
               <Calendar className="w-5 h-5" aria-hidden="true" />
-              <span>Book a 25-minute call</span>
+              <span>Book 15-minute call</span>
             </a>
             <button
               type="button"

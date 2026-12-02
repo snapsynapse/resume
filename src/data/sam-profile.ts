@@ -32,11 +32,11 @@ export const samProfile = {
     },
     {
       metric: "80% adoption in 30 days",
-      detail: "200-person Portugal pilot; later four-country rollout",
+      detail: "200-person Portugal pilot, later four-country rollout",
     },
     {
       metric: "Shipped open AI tooling",
-      detail: "Harnessie (on PyPI), Skill Provenance, and Agentlink, with public code",
+      detail: "Harnessie, Skill Provenance, and GuideCheck, with public code",
       href: "https://github.com/snapsynapse",
     },
   ],
@@ -44,11 +44,11 @@ export const samProfile = {
   // Project-team scale is always labeled as project teams, never as reporting headcount.
   atAGlance: [
     { value: "25 years", detail: "Curriculum, certification, media, and learning systems" },
-    { value: "Nearly 3 years", detail: "In-house global learning technology, Convatec (2020–2022)" },
-    { value: "Since 2021", detail: "AI/ML platform administration (Axonify)" },
+    { value: "Nearly 3 years", detail: "In-house global learning technology at Convatec" },
+    { value: "Since 2021", detail: "AI/ML platform administration" },
     { value: "Since 2023", detail: "Building with LLMs" },
     { value: "2 direct reports", detail: "Hired and managed at Convatec, nearly three years" },
-    { value: "Up to about 14", detail: "Largest project team led; not reporting headcount" },
+    { value: "Up to about 14", detail: "Largest project team led, not reporting headcount" },
   ],
   location: "Remote or hybrid preferred · Onsite available in SF Bay Area and Silicon Slopes",
   status:
