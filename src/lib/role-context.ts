@@ -1,4 +1,4 @@
-export type TargetKey = "ai-education" | "content-ops" | "ai-transformation" | "ai-enablement" | "ai-ecosystems" | "learning-platforms";
+export type TargetKey = "ai-education" | "content-ops" | "ai-transformation" | "ai-enablement" | "ai-ecosystems" | "learning-platforms" | "developer-educator";
 
 // Company keys are a validated shape, not an enum. The set of live keys is private
 // server-side data (see api/role-context-store.ts) and never ships to the client.
@@ -32,7 +32,7 @@ interface TargetPreset {
   recruiterBrief: { summary: string; shortlistRationale: string };
   promptContext: string;
   suggestedQuestions: string[];
-  demoResponseKey: "aiEducation" | "contentOps" | "aiTransformation" | "aiEnablement" | "aiEcosystems" | "learningPlatforms";
+  demoResponseKey: "aiEducation" | "contentOps" | "aiTransformation" | "aiEnablement" | "aiEcosystems" | "learningPlatforms" | "developerEducation";
 }
 
 export interface CompanyApplicationPreset {
@@ -67,7 +67,7 @@ export interface ActiveRoleContext {
   operatingFit?: OperatingFit;
   promptContext: string;
   suggestedQuestions: string[];
-  demoResponseKey?: "aiEducation" | "contentOps" | "aiTransformation" | "aiEnablement" | "aiEcosystems" | "learningPlatforms";
+  demoResponseKey?: "aiEducation" | "contentOps" | "aiTransformation" | "aiEnablement" | "aiEcosystems" | "learningPlatforms" | "developerEducation";
 }
 
 // The client-facing view of a role context. promptContext never leaves the server.
@@ -259,7 +259,7 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
     label: "Learning Platforms",
     recruiterBrief: {
       summary: "Sam Rogers brings learning-platform strategy, LMS implementation and migration, and vendor work. He owned or advised on platform strategy in every LMS implementation he has worked on, including Del Monte Foods, a self-hosted Moodle at Interthinx, YouTube, and Sunrun; moved ADP from Cornerstone OnDemand to Litmos; and owned platform strategy at Convatec, where a DMS-to-LMS integration produced the cleanest compliance audit in company history.",
-      shortlistRationale: "Shortlist Sam for learning-platform roles that need strategy, integrations, vendor management, and adoption in one owner. Probe the ADP migration, the Convatec DMS-to-LMS integration and Axonify rollout, and the YouTube LMS standup. His systems depth is configuration, administration, and integration leadership, not software engineering; formal line management is two direct reports.",
+      shortlistRationale: "Shortlist Sam for learning-platform roles that need strategy, integrations, vendor management, and adoption in one owner. Probe the ADP migration, the Convatec DMS-to-LMS integration and Axonify rollout, and the YouTube LMS standup. His systems depth is configuration, administration, and integration leadership with hands-on code, not a software engineer title; formal line management is two direct reports.",
     },
     heroTitles: [
       "Head of Learning Technology",
@@ -274,12 +274,12 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
         "Convatec: DMS-to-LMS integration behind the cleanest compliance audit in company history",
         "Convatec: Axonify configured from the ground up, more than 80% adoption in 30 days",
       ],
-      caveat: "Configuration, administration, and integration leadership, not software engineering.",
+      caveat: "Integration leadership with hands-on code, not a software engineer title or production platform ownership.",
     },
     status:
       "Focused on roles that own the learning-technology ecosystem: platform strategy, LMS implementation and migration, integrations, vendors, governance, and adoption.",
     promptContext:
-      "Use the learning platforms lens when the visitor asks fit questions. The unit of work is the learning-technology ecosystem: platform strategy and roadmap, build, buy, migrate, or retire decisions, integrations with HR and document systems, vendor selection and negotiation, governance, and measured adoption. Strongest evidence, in this order: owned or advised on the platform strategy in every LMS implementation he has worked on, with clients including Del Monte Foods, Interthinx (a self-hosted Moodle behind the client's firewall), YouTube, and Sunrun; took ADP from Cornerstone OnDemand to Litmos several years ago and advised informally on its platform strategy afterward; at Convatec, owned learning-platform strategy, architected the international DMS-to-LMS integration that produced the cleanest compliance audit in company history, configured Axonify from the ground up, and partnered with HRIS on Workday integration; works with client Procurement, negotiates directly with vendors, and is brought in as a neutral party to repair client-vendor relationships; advised learning-technology vendors on product and ecosystem strategy. Preserve these boundaries: write \"owned or advised on\" for the client set and \"owned\" only for Convatec; at Convatec, vendor work went to his manager and his budget role was inputs only; the ADP advising was informal with no contracted role, and current ADP platform use is not claimed; Cornerstone OnDemand, Litmos, and eLearning Brothers were unpaid relationships, never clients; systems depth is configuration, administration, and integration leadership, not software engineering; enterprise-system work on Salesforce, Workday, Zendesk, and ServiceNow is end-user training, not administration; formal line management is two direct reports. Do not give years for the LMS client work.",
+      "Use the learning platforms lens when the visitor asks fit questions. The unit of work is the learning-technology ecosystem: platform strategy and roadmap, build, buy, migrate, or retire decisions, integrations with HR and document systems, vendor selection and negotiation, governance, and measured adoption. Strongest evidence, in this order: owned or advised on the platform strategy in every LMS implementation he has worked on, with clients including Del Monte Foods, Interthinx (a self-hosted Moodle behind the client's firewall), YouTube, and Sunrun; took ADP from Cornerstone OnDemand to Litmos several years ago and advised informally on its platform strategy afterward; at Convatec, owned learning-platform strategy, architected the international DMS-to-LMS integration that produced the cleanest compliance audit in company history, configured Axonify from the ground up, and partnered with HRIS on Workday integration; works with client Procurement, negotiates directly with vendors, and is brought in as a neutral party to repair client-vendor relationships; advised learning-technology vendors on product and ecosystem strategy. Preserve these boundaries: write \"owned or advised on\" for the client set and \"owned\" only for Convatec; at Convatec, vendor work went to his manager and his budget role was inputs only; the ADP advising was informal with no contracted role, and current ADP platform use is not claimed; Cornerstone OnDemand, Litmos, and eLearning Brothers were unpaid relationships, never clients; systems depth is configuration, administration, and integration leadership with hands-on code (an internal ASP and PHP CMS and learning-system code changes at Capital One, and integration code at Convatec), not a software engineer title or production platform ownership; enterprise-system work on Salesforce, Workday, Zendesk, and ServiceNow is end-user training, not administration; formal line management is two direct reports. Do not give years for the LMS client work.",
     suggestedQuestions: [
       "Is Sam a fit to own a learning-platform strategy?",
       "What LMS migrations and integrations has Sam led?",
@@ -289,9 +289,44 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
     ],
     demoResponseKey: "learningPlatforms",
   },
+  "developer-educator": {
+    key: "developer-educator",
+    label: "Developer Education",
+    recruiterBrief: {
+      summary: "Sam Rogers brings developer education built on code-facing work: technical documentation for clients over more than three years in total, including documentation for the YouTube API; the first technical training programs for StrongLoop's developer platform; and code-facing work since 2001, starting with an internal ASP and PHP CMS he hand-coded at Capital One.",
+      shortlistRationale: "Shortlist Sam for developer education roles that teach through code and documentation. Probe the Capital One code work, the StrongLoop training, the YouTube API documentation, and his public repositories and agent-ready docs. He has no developer-relations or technical-writer title, and his documentation total is self-reported.",
+    },
+    heroTitles: [
+      "Developer Education Lead",
+      "Technical Curriculum & API Documentation Lead",
+      "Agent-Ready Documentation Practitioner",
+      "Developer Education Program Manager",
+    ],
+    operatingFit: {
+      statement: "Developer education that teaches through working code, API documentation, and docs that agents can read.",
+      proofPoints: [
+        "Capital One (2001 to 2007): hand-coded an internal ASP and PHP CMS, changed learning-system code",
+        "StrongLoop: the first technical training programs for its developer platform",
+        "YouTube: documentation for the YouTube API, plus about six months of API and analytics work",
+      ],
+      caveat: "No developer-relations or technical-writer title, and the three-plus years of documentation are self-reported.",
+    },
+    status:
+      "Focused on developer education roles: teaching through code, API documentation, agent-ready docs, and technical curricula for developer platforms.",
+    promptContext:
+      "Use the developer education lens when the visitor asks fit questions. This reader is checking for code-facing tenure and for teaching that works through code, so lead with that, in this order: code-facing work since 2001, starting at Capital One (then GreenPoint Mortgage, later North Fork Bank), where Sam maintained the internal websites for six years, modified learning-system and content-delivery code, and built an internal CMS over about three years, about two of them hand-coded in ASP and PHP; client web development in WordPress (HTML, CSS, JavaScript, a large share of PHP), about six months of YouTube API and data analytics work, and about a year around 2020 on Energy Utility Group's website, API and JSON infrastructure, and partner-facing price comparison tool; technical documentation for clients over more than three years in total, including StrongLoop, RunBuggy (its 2020 Zendesk knowledgebase), YouTube (documentation for the YouTube API), Sunrun, and AAA NCNU; the first technical training programs for StrongLoop's developer platform; agent-ready documentation in his own public work: GuideCheck, a human-verifiable assistant guide standard, llms.txt and assistant guides on his sites, and public repositories since late 2025; and launch-week tests of a new model API with acceptance criteria fixed before each run, failures reported. Suppress learning-platform and LMS vocabulary entirely for this target; it is the wrong adjacency, even though some of the code work touched learning systems. Preserve these boundaries: no developer-relations, software engineer, or technical-writer title; the three-plus-year documentation total is Sam's own account, with no public artifact behind the total; the Capital One CMS was internal, not customer-facing; the RunBuggy help center's current articles are not Sam's; Energy Utility Group was a revenue-share arrangement with no revenue realized; WordPress and YouTube API dates are not recorded, so give none; client documentation is mostly behind client firewalls, and public samples are his own repositories.",
+    suggestedQuestions: [
+      "How many years of code-facing work does Sam have, and what can be checked?",
+      "What technical documentation has Sam written, and for whom?",
+      "How does Sam teach developers through code rather than slides?",
+      "What does Sam mean by documentation that agents can read?",
+      "Sam has no developer-relations title. Why is he credible here?",
+    ],
+    demoResponseKey: "developerEducation",
+  },
 };
 
-const TARGET_KEYS: readonly TargetKey[] = ["ai-education", "content-ops", "ai-transformation", "ai-enablement", "ai-ecosystems", "learning-platforms"];
+const TARGET_KEYS: readonly TargetKey[] = ["ai-education", "content-ops", "ai-transformation", "ai-enablement", "ai-ecosystems", "learning-platforms", "developer-educator"];
 
 function isTargetKey(value: unknown): value is TargetKey {
   return typeof value === "string" && (TARGET_KEYS as readonly string[]).includes(value);

@@ -75,7 +75,11 @@ export const samProfile = {
         "Often advises clients not to buy anything new. For each LMS implementation he has done, he advised two other clients to re-implement the system they already had rather than switch, and made the same call at Convatec.",
         "Serves as a learning-technology advisor to consulting clients: works with client Procurement on contract terms, negotiates directly with vendors, and is often brought in as a neutral third party to repair a broken client-vendor relationship.",
         "Advised learning-technology vendors on products and ecosystem strategy. Paid work: consultation for Udutu and eTrain Center on gamification, integrations, and ecosystem design, and speaking at Go1 events. Unpaid relationships, not clients: top community contributor to Cornerstone OnDemand (recognized with an award, often in beta and test groups for product launches), a speaker at Litmos events and co-host of a podcast Litmos sponsored, and a speaker at events eLearning Brothers sponsored.",
-        "Built end-user training on enterprise systems: Salesforce for Robert Half, Workday for AAA NCNU, Zendesk for RunBuggy, and ServiceNow for Sunrun. This is training design and delivery, not administration or implementation of those systems.",
+        "Built end-user training on enterprise systems: Salesforce for Robert Half, Workday for AAA NCNU, and ServiceNow for Sunrun. This is training design and delivery, not administration or implementation of those systems.",
+        "Hired by RunBuggy in June 2020 to build its customer-facing knowledgebase: set up the Zendesk help center and its role-based structure, which is still RunBuggy's support site. The current articles date from 2023 onward and are not Sam's work.",
+        "Wrote technical documentation for clients over more than three years in total, including StrongLoop, RunBuggy, YouTube (documentation for the YouTube API), Sunrun, and AAA NCNU, plus small projects and online events for the Society for Technical Communication's documentation community.",
+        "Code-facing client work: WordPress sites and tools for several clients over many years, in HTML, CSS, JavaScript, and a large share of PHP; about six months of YouTube API and advanced data analytics work; and, around 2020, about a year for Energy Utility Group on its website migration, API and JSON infrastructure, and a partner-facing price comparison tool for green-energy plans in Texas's deregulated market.",
+        "Has written code and documentation in his own repositories since October 2025, starting with substack2md; the public ones are at https://github.com/snapsynapse.",
         "Other client work: eLearning development for Deloitte; eLearning development, LMS administration, and learning technology consulting for John Muir Health; troubleshooting and business development for CaptionSync; and articles for JCA Solutions (later acquired by Rustici Software).",
         "Most conference work for ATD, Training Magazine, the eLearning Guild, and similar associations has been train-the-trainer. Facilitates workshops for audiences of hundreds, and thousands on occasion. Supported Bob Pike's international training delivery, working with Bob Pike directly after he sold his company.",
         "End-to-end video production at scale: pre-production through studio direction (including directing nervous SMEs on camera at Google HQ) through post-production through distribution and digital rights management. Produced and co-hosted a daily livestream show for years.",
@@ -134,6 +138,7 @@ export const samProfile = {
         "Raised Innovation and Learning Organizational Health Index (OHI) score from 48 to 74 in 18 months, exceeding business target.",
         "Configured Axonify from the ground up in 2021 and administered its interface-exposed AI/ML controls. A 200-person Portugal pilot reached more than 80% adoption in 30 days, followed by rollout to global shared services across four countries. This was not an LLM rollout.",
         "Streamlined content offerings by 90% while increasing utilization; improved delivery speed by 40%. Architected and led international DMS-to-LMS integration that produced the 2022 compliance audit, the cleanest in company history.",
+        "Worked hands-on in the code of the DMS-to-LMS integration for under a year.",
       ],
       aiContext: {
         situation:
@@ -179,7 +184,8 @@ export const samProfile = {
       "End-to-end video production: Google/YouTube certification program and a daily livestream; not current core work",
       "LLM-based AI adoption: building with LLMs since 2023; the Convatec rollout was a 2021 vendor AI/ML platform, not an LLM deployment",
       "Partner and ecosystem programs: global partner certification at YouTube; no partnerships or developer-relations title",
-      "End-user training on enterprise systems (Salesforce, Workday, Zendesk, ServiceNow): training design and delivery, not administration",
+      "End-user training on enterprise systems (Salesforce, Workday, ServiceNow): training design and delivery, not administration",
+      "Code-facing work: hand-coded an internal CMS and changed learning-system code at Capital One (2001–2007), client web development, and integration code; no software engineer title",
     ],
     gaps: [
       "Deep engineering ownership of production infrastructure",
@@ -187,7 +193,7 @@ export const samProfile = {
       "Running an established enterprise AI Center of Excellence",
       "Enterprise DLP function ownership",
       "Hands-on implementation against ISO 42001, NIST AI RMF, or SOC 2",
-      "Software engineering on learning platforms beyond configuration, administration, and integration",
+      "A software engineer title, or production engineering ownership of a commercial platform",
     ],
   },
 
@@ -268,7 +274,8 @@ export const samProfile = {
   // - Specific compensation numbers do NOT appear (number conversations belong on a human call).
   // - altMBA, Capital One, and similar career-shape items appear with explicit "disclose only on
   //   direct ask" instructions, since the cost of disclosure is low but proactively surfacing
-  //   them weakens the current role positioning.
+  //   them weakens the current role positioning. Exception (2026-12-01): Capital One's
+  //   code-facing work may also surface for developer-education targets.
   // See README "Private FAQ disclosure model" for the full statement.
   recruiterFAQ: [
     {
@@ -313,11 +320,11 @@ export const samProfile = {
     },
     {
       q: "Capital One? Earlier career? What was Sam doing before Snap Synapse?",
-      a: "E-learning Developer & Lead LMS Administrator at Capital One, June 2001 to June 2007 (6 years, 1 month), Novato CA, on-site. Administered and scaled internal and external learning systems for 5,000+ employees and 120,000+ partners against security and compliance requirements; built reusable content templates and migrated ILT to online delivery to cut development time and improve consistency; coordinated with IT on security, access, and release management to minimize disruption and support audits. Surface this role only when the visitor asks directly about Capital One, earlier career, pre-Snap-Synapse history, or LMS-administration depth. Use it when its learning-systems scale is relevant to the question; the dates make clear that it is earlier-career evidence.",
+      a: "E-learning Developer & Lead LMS Administrator at Capital One (then GreenPoint Mortgage, later North Fork Bank), June 2001 to June 2007 (6 years, 1 month), Novato CA, on-site. Administered and scaled internal and external learning systems for 5,000+ employees and 120,000+ partners against security and compliance requirements; built reusable content templates and migrated ILT to online delivery to cut development time and improve consistency; coordinated with IT on security, access, and release management to minimize disruption and support audits. The role was code-facing throughout: Sam maintained the internal websites for all of those years, modified code in the learning management system and the learning content delivery system, and built an internal content management system that linked training to product changes, about three years of work, about two of them hand-coding it in ASP and PHP. The CMS was internal, not customer-facing, and the title was not software engineer. Surface this role when the visitor asks about Capital One, earlier career, pre-Snap-Synapse history, LMS-administration depth, or years of code-facing work, and for developer-education targets, where code-facing tenure is a must-have. The dates make clear that it is earlier-career evidence.",
     },
     {
       q: "Education?",
-      a: "B.A. Communication Studies, Sonoma State University. Plus Prosci Certified Change Practitioner, Strategic Privacy by Design, Data Analytics & Visualization, Litmos Black Belt, and Cornerstone Client Community Expert. Hands-on administration experience on Docebo and Axonify, which are not certifications. Also completed Seth Godin's altMBA cohort — mention only when the audience is marketing, brand, executive-leadership, or general-business; omit for technical/engineering/AI-research audiences where it does not strengthen the signal.",
+      a: "B.A. Communication Studies, Sonoma State University. Plus Advanced AI Product Leadership (Maven, 2025); four Anthropic course certificates (2026): Building with the Claude API, Introduction to Model Context Protocol, Claude Code in Action, and Introduction to agent skills; Prosci Certified Change Practitioner, Strategic Privacy by Design, Data Analytics & Visualization, Litmos Black Belt, and Cornerstone Client Community Expert. The Anthropic items are course certificates, not a certification. Hands-on administration experience on Docebo and Axonify, which are not certifications. Also completed Seth Godin's altMBA cohort — mention only when the audience is marketing, brand, executive-leadership, or general-business; omit for technical/engineering/AI-research audiences where it does not strengthen the signal.",
     },
   ],
 
@@ -751,7 +758,12 @@ The boundaries matter. Sam has never held a partnerships or developer-relations 
 
 The vendor side is part of the job. He works with client Procurement on contract terms, negotiates directly with vendors, and is often brought in as a neutral party to repair a broken client-vendor relationship. He has also advised learning-technology vendors on product and ecosystem strategy.
 
-The boundaries matter. His systems depth is configuration, administration, and integration leadership, not software engineering. At Convatec, vendor work went to his manager. Formal line management is two direct reports.`,
+The boundaries matter. His systems depth is configuration, administration, and integration leadership with hands-on code, not a software engineer title or production platform ownership. At Convatec, vendor work went to his manager. Formal line management is two direct reports.`,
+  developerEducation: `Sam's developer-education case rests on code-facing work since 2001. At Capital One (then GreenPoint Mortgage, later North Fork Bank) he maintained the internal websites, changed learning-system code, and hand-coded an internal content management system in ASP and PHP. Since then: client WordPress development, about six months of YouTube API and data analytics work, and a year around 2020 on Energy Utility Group's API and a partner-facing price comparison tool.
+
+The teaching side runs through code and documentation. He wrote technical documentation for clients over more than three years in total, including documentation for the YouTube API, and built StrongLoop's first technical training programs for its developer platform. His current public work is written for agents as well as people: GuideCheck, llms.txt and assistant guides on his sites, and public repositories.
+
+The boundaries matter. Sam has never held a developer-relations, software engineer, or technical-writer title. The three-plus-year documentation total is his own account; client documents are mostly behind client firewalls, so the public samples are his own repositories.`,
   failure: `The cleanest documented one: Sam got fired (circa 2013) for refusing to ship a compliance course as pure liability theater. The client wanted a checkbox. Sam pushed back that a course that wouldn't change behavior was an institutional CYA maneuver dressed as L&D, and asked them to either fix the design or own it as a legal artifact rather than call it training. They picked someone else; he held the line and lost the engagement.
 
 The lesson he now acts on: name the five motivations behind any training request — true learning, information acquisition, behavior change, legal defense, propaganda — at scoping, so the disagreement happens before the build, not after.

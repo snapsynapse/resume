@@ -416,6 +416,32 @@ describe("parseCompanyPresetMap", () => {
   });
 });
 
+describe("developer-educator target", () => {
+  it("routes with its own brief, demo response, and code-facing lead", () => {
+    expect(parseRoleSelection("?target=developer-educator")).toEqual({ target: "developer-educator" });
+    const preset = targetPresets["developer-educator"];
+    expect(preset.demoResponseKey).toBe("developerEducation");
+    expect(preset.promptContext).toMatch(/code-facing work since 2001/);
+    expect(preset.promptContext).toMatch(/no developer-relations, software engineer, or technical-writer title/);
+  });
+
+  it("keeps learning-platform vocabulary out of visible developer-education copy", () => {
+    const preset = targetPresets["developer-educator"];
+    const text = [
+      preset.status,
+      preset.recruiterBrief.summary,
+      preset.recruiterBrief.shortlistRationale,
+      ...preset.heroTitles,
+      ...preset.suggestedQuestions,
+      preset.operatingFit.statement,
+      ...preset.operatingFit.proofPoints,
+      preset.operatingFit.caveat,
+    ].join(" ");
+    expect(text).not.toMatch(/\bLMS\b|learning-platform|learning platform|Litmos|Cornerstone|Moodle/i);
+    expect(preset.promptContext).toMatch(/Suppress learning-platform and LMS vocabulary entirely/);
+  });
+});
+
 describe("operating fit block copy", () => {
   it("gives every target exactly one statement, three proof points, and one caveat", () => {
     for (const preset of Object.values(targetPresets)) {

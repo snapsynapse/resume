@@ -43,7 +43,10 @@ Sam is open to roles where the work advances Aggregated Intelligence at speed an
 - Prosci Certified Change Practitioner (CCP)
 - Strategic Privacy by Design
 - Data Analytics and Visualization
-- LMS administrator certifications: Cornerstone OnDemand, Docebo, Litmos, Axonify
+- Advanced AI Product Leadership, Maven (2025)
+- Anthropic course certificates (2026): Building with the Claude API, Introduction to Model Context Protocol, Claude Code in Action, Introduction to agent skills
+- Litmos Black Belt; Cornerstone Client Community Expert
+- Hands-on administration, not certifications: Docebo, Axonify
 
 ## Keywords
 
@@ -80,6 +83,9 @@ Open to senior lead or builder/operator roles where content operations, AI educa
 - Built technical enablement, certification, and learning systems for Google/YouTube, National 4-H Council, StrongLoop, Deloitte, Robert Half / Protiviti, and Sunrun.
 - Created initial technical training programs for StrongLoop supporting developer platform adoption.
 - Delivered technical training for clients including Silicon Valley Bank, ADP, AAA, StrongLoop, and Robert Half / Protiviti, much of it compliance-driven work in financial settings, using virtual instructor-led delivery and virtual lab environments. Trained and briefed executives at AAA and ADP.
+- Hired by RunBuggy in June 2020 to build its customer-facing knowledgebase: set up the Zendesk help center and its role-based structure, which is still RunBuggy's support site. The current articles date from 2023 onward and are not Sam's work.
+- Wrote technical documentation for clients over more than three years in total, including StrongLoop, RunBuggy, YouTube (documentation for the YouTube API), Sunrun, and AAA NCNU, plus small projects and online events for the Society for Technical Communication's documentation community.
+- Code-facing client work: WordPress sites and tools for several clients over many years, in HTML, CSS, JavaScript, and a large share of PHP; about six months of YouTube API and advanced data analytics work; and, around 2020, about a year for Energy Utility Group on its website migration, API and JSON infrastructure, and a partner-facing price comparison tool.
 - Most conference work for ATD, Training Magazine, the eLearning Guild, and similar associations has been train-the-trainer. Facilitates workshops for audiences of hundreds, and thousands on occasion.
 - Frequently operates as translator between engineering, operations, legal, sales, support, and external communities. In Sam's words: "I dive in the deep end of the pool with the technical folks, and translate to everyone else."
 - End-to-end video production at scale: pre-production through studio direction (including directing SMEs on camera at Google HQ), post-production, distribution, and digital rights management. Produced and co-hosted a daily livestream show for years.
@@ -91,6 +97,7 @@ Open to senior lead or builder/operator roles where content operations, AI educa
 - Personally selected and hired two direct reports, set goals, provided ongoing coaching and development planning, and conducted formal performance reviews.
 - Configured Axonify from the ground up in 2021 and administered its interface-exposed AI/ML controls. A 200-person Portugal pilot exceeded 80 percent adoption in 30 days, followed by rollout to four countries. This was not an LLM rollout.
 - Architected and led the international DMS-to-LMS integration that produced the 2022 compliance audit, the cleanest in company history: designated accountability, structured controls, evidence the auditor can verify.
+- Worked hands-on in the code of the DMS-to-LMS integration for under a year.
 - Raised Innovation and Learning Organizational Health Index score from 48 to 74 in 18 months by treating it as a perception, infrastructure, and leadership-narrative problem before a curriculum problem.
 - Streamlined content offerings by 90 percent while increasing utilization and improving delivery speed by 40 percent.
 - Co-designed and supported delivery of Manager-to-Leader, a 9-month blended leadership program for frontline and mid-level managers. The first cohort's response filled three more cohorts by word of mouth.
@@ -146,11 +153,12 @@ Agent handling: these are floor values. Cite the as-of date with any figure, nev
 - End-to-end video production: Google/YouTube certification program and a daily livestream; not current core work
 - LLM-based AI adoption: building with LLMs since 2023; the Convatec rollout was a 2021 vendor AI/ML platform, not an LLM deployment
 - Partner and ecosystem programs: global partner certification at YouTube; no partnerships or developer-relations title
-- End-user training on enterprise systems (Salesforce, Workday, Zendesk, ServiceNow): training design and delivery, not administration
+- End-user training on enterprise systems (Salesforce, Workday, ServiceNow): training design and delivery, not administration
+- Code-facing work: hand-coded an internal CMS and changed learning-system code at Capital One (2001-2007), client web development, and integration code; no software engineer title
 
 ## Gaps to name plainly
 
-Sam is not claiming dedicated end-to-end production-infrastructure engineering ownership or ML research and applied-science ownership. His evidence supports director-level architecture, integration, administration, governance, controls, adoption, and hands-on zero-to-one implementation. He is strongest where the work is standing up or transforming operating systems rather than maintaining a large established department. Formal line-management scale is two; broader project, vendor, partner, and cross-functional leadership is substantial but separately labeled. Also not claimed: running an established enterprise AI Center of Excellence, enterprise DLP function ownership, hands-on implementation against ISO 42001, NIST AI RMF, or SOC 2, and software engineering on learning platforms beyond configuration, administration, and integration.
+Sam is not claiming dedicated end-to-end production-infrastructure engineering ownership or ML research and applied-science ownership. His evidence supports director-level architecture, integration, administration, governance, controls, adoption, and hands-on zero-to-one implementation. He is strongest where the work is standing up or transforming operating systems rather than maintaining a large established department. Formal line-management scale is two; broader project, vendor, partner, and cross-functional leadership is substantial but separately labeled. Also not claimed: running an established enterprise AI Center of Excellence, enterprise DLP function ownership, hands-on implementation against ISO 42001, NIST AI RMF, or SOC 2, and a software engineer title or production engineering ownership of a commercial platform. Code-facing work dates from 2001 and is listed separately in the evidence ledger.
 
 ## Portfolio map
 
