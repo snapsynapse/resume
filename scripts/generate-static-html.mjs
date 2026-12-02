@@ -65,7 +65,7 @@ const pages = [
         heading: "Profile",
         paragraphs: [
           "Sam Rogers builds AI-enabled education, certification, assessment, and content systems that turn complex products into measurable human capability.",
-          "He currently builds AI-enabled measurement and education infrastructure through PAICE.work PBC, a public benefit corporation.",
+          "He founded PAICE.work PBC, a public benefit corporation, in 2025 to build AI-enabled measurement and education infrastructure, and is winding it down in December 2026.",
           "He also runs Snap Synapse LLC, an independent consulting practice of more than two decades behind technical enablement, certification, curriculum, media, and learning systems work for organizations including Google/YouTube, National 4-H Council, StrongLoop, Deloitte, Robert Half / Protiviti, Sunrun, and Convatec.",
         ],
       },
@@ -88,8 +88,8 @@ const pages = [
       {
         heading: "Why roles now",
         paragraphs: [
-          "The obvious question is why someone already running PAICE.work PBC and Snap Synapse LLC is also open to senior roles. The answer is mission alignment. Sam serves the Aggregated Intelligence thesis: human and AI capabilities can combine into systems that are more capable, more legible, and more trustworthy than either can be alone.",
-          "PAICE.work PBC and Snap Synapse LLC are vehicles for that work, not the point of the work. They exist because the next phase of AI education, content operations, workflow quality, learning measurement, and organizational capability needs practical measurement infrastructure. If the fastest, highest-impact path is independent company-building, Sam will build independently. If the fastest, highest-impact path is inside an institution with greater reach, adoption pressure, and operating scale, he wants to be there.",
+          "The obvious question is why someone who runs Snap Synapse LLC and founded PAICE.work PBC is open to senior roles. The answer is mission alignment. Sam serves the Aggregated Intelligence thesis: human and AI capabilities can combine into systems that are more capable, more legible, and more trustworthy than either can be alone.",
+          "Snap Synapse LLC and PAICE.work PBC have been vehicles for that work, not the point of the work. Both were built because the next phase of AI education, content operations, workflow quality, learning measurement, and organizational capability needs practical measurement infrastructure. If the fastest, highest-impact path is independent company-building, Sam will build independently. If the fastest, highest-impact path is inside an institution with greater reach, adoption pressure, and operating scale, he wants to be there.",
           "Sam is open to roles where the work advances Aggregated Intelligence at speed and scale: content operations, AI education, certification, adaptive learning, behavioral measurement, workflow quality, or governance infrastructure that helps people and AI collaborate more safely in practice.",
         ],
       },

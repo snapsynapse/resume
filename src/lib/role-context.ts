@@ -96,7 +96,7 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
     operatingFit: {
       statement: "AI education programs that have to scale delivery and prove that people learned.",
       proofPoints: [
-        "YouTube Certified: about 1,000 to about 10,000 partners in year one (2013 to 2014)",
+        "YouTube Certified: about 1,000 to about 10,000 partners in year one",
         "National 4-H Council: one production system across dozens of university partners",
         "Convatec: catalog 90% simpler, delivery 40% faster, Innovation and Learning OHI 48 to 74",
       ],
@@ -135,7 +135,7 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
         "Convatec: content catalog 90% simpler while delivery got 40% faster",
         "Harnessie: repeatable verification controls for AI-assisted workflows",
       ],
-      caveat: "Formal line management is two direct reports; larger teams were project teams.",
+      caveat: "Formal line management is two direct reports. Larger teams were project teams.",
     },
     status:
       "Focused on roles that turn AI capability into human capability through content operations, education systems, workflow quality, and measurement.",
@@ -166,7 +166,7 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
       statement: "A bounded AI transformation function that pairs hands-on building with organizational adoption.",
       proofPoints: [
         "Convatec: measured 200-person pilot, then a four-country rollout",
-        "PAICE.work (2025 to 2026): inspectable governance frameworks and controls",
+        "PAICE.work: built inspectable governance frameworks and controls",
         "Harnessie: multi-agent workflows with independent verification gates",
       ],
       caveat: "No prior enterprise AI Center of Excellence ownership, and no SOC 2, ISO 42001, or NIST AI RMF implementation.",
@@ -174,7 +174,7 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
     status:
       "Focused on zero-to-one AI transformation roles that combine operating-model design, governance, adoption, measurement, and hands-on implementation.",
     promptContext:
-      "Use the AI transformation lens when the visitor asks fit questions. Treat the work as zero-to-one operating-system construction: AI roadmaps and operating models, governance and approval controls, shared model-management functions, adoption and capability building, and measurement of cost, throughput, quality, and impact. Lead with Convatec's measured adoption and organizational outcomes, the PAICE portfolio's governance systems, and current inspectable work in PAICE2, Harnessie, and paice-near-integration. Where the role covers agent operations, AI governance, or human-AI workflow design, lead with the OPERATING METHOD: model routing by work shape, cross-vendor author/verifier separation, server-boundary agent permissions, and the enforced error-pattern register. Distinguish director-level architecture, integration, administration, control design, and fast technical acquisition from dedicated production-infrastructure engineering ownership. Distinguish formal line management from project, vendor, partner, and advisory leadership. Do not claim prior enterprise AI Center of Excellence ownership, enterprise DLP ownership, a technical degree, or significant PAICE customer or revenue traction.",
+      "Use the AI transformation lens when the visitor asks fit questions. Treat the work as zero-to-one operating-system construction: AI roadmaps and operating models, governance and approval controls, shared model-management functions, adoption and capability building, and measurement of cost, throughput, quality, and impact. Lead with Convatec's measured adoption and organizational outcomes, the PAICE portfolio's governance systems, and inspectable work in Harnessie, PAICE2, and paice-near-integration. PAICE2 is moving to sunset and paice-near-integration is archived, so describe them as built work, not running products. Where the role covers agent operations, AI governance, or human-AI workflow design, lead with the OPERATING METHOD: model routing by work shape, cross-vendor author/verifier separation, server-boundary agent permissions, and the enforced error-pattern register. Distinguish director-level architecture, integration, administration, control design, and fast technical acquisition from dedicated production-infrastructure engineering ownership. Distinguish formal line management from project, vendor, partner, and advisory leadership. Do not claim prior enterprise AI Center of Excellence ownership, enterprise DLP ownership, a technical degree, or significant PAICE customer or revenue traction.",
     suggestedQuestions: [
       "Is Sam a fit to stand up an AI Center of Excellence?",
       "What evidence supports Sam's production AI and model-registry experience?",
@@ -305,11 +305,11 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
     operatingFit: {
       statement: "Developer education that teaches through working code, API documentation, and docs that agents can read.",
       proofPoints: [
-        "Capital One (2001 to 2007): hand-coded an internal ASP and PHP CMS, changed learning-system code",
+        "Capital One, 2001 to 2007: hand-coded an internal ASP and PHP CMS, changed learning-system code",
         "StrongLoop: the first technical training programs for its developer platform",
         "YouTube: documentation for the YouTube API, plus about six months of API and analytics work",
       ],
-      caveat: "No software engineer or developer advocate title; the older code work predates modern team practice, and recent work is solo.",
+      caveat: "No software engineer or developer advocate title. The older code work predates modern team practice, and recent work is solo.",
     },
     status:
       "Focused on developer education roles: teaching through code, API documentation, agent-ready docs, and technical curricula for developer platforms.",
@@ -340,11 +340,11 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
     operatingFit: {
       statement: "Customer and partner education that has to scale, certify, and show up as adoption in the product.",
       proofPoints: [
-        "YouTube Certified: about 1,000 to about 10,000 partners in year one (2013 to 2014)",
+        "YouTube Certified: about 1,000 to about 10,000 partners in year one",
         "StrongLoop: the first technical training programs for its developer platform",
         "Convatec: more than 80% adoption in 30 days across a 200-person pilot",
       ],
-      caveat: "Client training courses, audiences, and dates are not published; formal line management is two direct reports.",
+      caveat: "Client training courses, audiences, and dates are not published. Formal line management is two direct reports.",
     },
     status:
       "Focused on customer and partner education roles: certification, product training, enablement content, live facilitation, and adoption measured in the product.",

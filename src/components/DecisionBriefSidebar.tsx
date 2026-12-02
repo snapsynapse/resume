@@ -98,7 +98,7 @@ const recruiterBlocks: CopyBlock[] = [
     title: "Recruiter Summary",
     copyLabel: "Copy recruiter summary",
     content:
-      "Sam Rogers is strongest for content operations, AI education systems, customer education, certification, assessment, and learning-measurement roles where the company needs to turn AI capability into human capability. Best evidence: YouTube Certified scaled 10x across video, assessment, and LMS delivery; National 4-H content work coordinated dozens of university partners and vendors; Convatec content offerings were streamlined 90% while delivery speed improved 40%; PAICE runs as a 12-plus project content-and-systems operating system; and Harnessie brings verification gates and quality control to repeatable AI workflows.",
+      "Sam Rogers is strongest for content operations, AI education systems, customer education, certification, assessment, and learning-measurement roles where the company needs to turn AI capability into human capability. Best evidence: YouTube Certified scaled 10x across video, assessment, and LMS delivery; National 4-H content work coordinated dozens of university partners and vendors; Convatec content offerings were streamlined 90% while delivery speed improved 40%; PAICE ran as a 12-plus project content-and-systems operating system; and Harnessie brings verification gates and quality control to repeatable AI workflows.",
     display: [
       "Strongest for content operations, AI education systems, customer education, certification, assessment, and learning measurement.",
       "Best evidence: YouTube certification 10x, National 4-H partner/vendor orchestration, Convatec content simplification, PAICE operating system, Harnessie workflow quality gates.",

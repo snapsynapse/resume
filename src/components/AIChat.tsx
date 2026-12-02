@@ -41,7 +41,7 @@ class PartialStreamError extends Error {
 
 const defaultSuggestedQuestions = [
   "Would Sam be a fit for a content operations or AI education systems role?",
-  "What's PAICE and why is it structured as a PBC?",
+  "What was PAICE, and why was it a PBC?",
   "How does Sam turn AI capability into human capability?",
   "Tell me about a time the obvious approach would have failed.",
 ];

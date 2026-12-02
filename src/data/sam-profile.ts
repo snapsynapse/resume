@@ -32,11 +32,11 @@ export const samProfile = {
     },
     {
       metric: "80% adoption in 30 days",
-      detail: "200-person Portugal pilot; later four-country rollout",
+      detail: "200-person Portugal pilot, later four-country rollout",
     },
     {
       metric: "Shipped open AI tooling",
-      detail: "Harnessie (on PyPI), Skill Provenance, and Agentlink, with public code",
+      detail: "Harnessie, Skill Provenance, and GuideCheck, with public code",
       href: "https://github.com/snapsynapse",
     },
   ],
@@ -44,11 +44,11 @@ export const samProfile = {
   // Project-team scale is always labeled as project teams, never as reporting headcount.
   atAGlance: [
     { value: "25 years", detail: "Curriculum, certification, media, and learning systems" },
-    { value: "Nearly 3 years", detail: "In-house global learning technology, Convatec (2020–2022)" },
-    { value: "Since 2021", detail: "AI/ML platform administration (Axonify)" },
+    { value: "Nearly 3 years", detail: "In-house global learning technology at Convatec" },
+    { value: "Since 2021", detail: "AI/ML platform administration" },
     { value: "Since 2023", detail: "Building with LLMs" },
     { value: "2 direct reports", detail: "Hired and managed at Convatec, nearly three years" },
-    { value: "Up to about 14", detail: "Largest project team led; not reporting headcount" },
+    { value: "Up to about 14", detail: "Largest project team led, not reporting headcount" },
   ],
   location: "Remote or hybrid preferred · Onsite available in SF Bay Area and Silicon Slopes",
   status:
@@ -68,10 +68,11 @@ export const samProfile = {
       role: "Principal Consultant",
       period: "2004-2020, 2023-Present",
       highlights: [
-        "Built and led the first YouTube Certified Online Training Program at Google (2013–2014). Co-produced 90 videos in 8 weeks, replacing a classroom program that certified ~1,000 partners/year. The online program reached ~10,000 in year one — 10x scale at lower marginal cost. Owned scripting, direction, production, post-production, certification exam, and LMS standup, and developed the program's global digital rights management track and its YouTube Analytics track. The assessment-first sequencing (design the test, then work backward through curriculum, production, and LMS) is the same operating pattern that runs PAICE.work's behavioral simulator and the AI Posture maturity framework today — the credential is dated, the playbook is current.",
+        "Built and led the first YouTube Certified Online Training Program at Google (2013–2014). Co-produced 90 videos in 8 weeks, replacing a classroom program that certified ~1,000 partners/year. The online program reached ~10,000 in year one — 10x scale at lower marginal cost. Owned scripting, direction, production, post-production, certification exam, and LMS standup, and developed the program's global digital rights management track and its YouTube Analytics track. The assessment-first sequencing (design the test, then work backward through curriculum, production, and LMS) is the same operating pattern he later used to build PAICE.work's behavioral simulator and the AI Posture maturity framework. The credential is dated, and the playbook still holds.",
         "Managed National 4-H Council learning and content-production work across dozens of university partners, coordinating SMEs, curriculum/content contributors, designers, developers, media vendors, and delivery stakeholders through a shared production system.",
-        "Built cross-format learning systems across written curriculum, video, certification exams, LMS delivery, workshops, and technical enablement content.",
+        "Live facilitation: train-the-trainer work for ATD, Training Magazine, and the eLearning Guild, workshops for audiences of hundreds, and a November 2026 AI in Legal Practice session for a Salt Lake City law firm, with a Utah Bar Association version invited.",
         "Built technical enablement, certification, and learning systems for Google/YouTube, National 4-H Council, StrongLoop, Deloitte, Robert Half / Protiviti, and Sunrun.",
+        "Built cross-format learning systems across written curriculum, video, certification exams, LMS delivery, workshops, and technical enablement content.",
         "Created initial technical training programs for StrongLoop supporting developer platform adoption.",
         "Delivered technical training for clients including Silicon Valley Bank, ADP, AAA, StrongLoop, and Robert Half / Protiviti, much of it compliance-driven work in financial settings, using virtual instructor-led delivery and virtual lab environments. Trained and briefed executives at AAA and ADP.",
         "Owned or advised on the learning-platform strategy in every LMS implementation he has worked on, with clients including Del Monte Foods, Interthinx (a self-hosted Moodle LMS behind the client's firewall), YouTube, and Sunrun.",
@@ -101,7 +102,7 @@ export const samProfile = {
         technicalWork:
           "Led the build from scripts through post-production through certification exam through LMS. Held the seams between content people, assessment people, and LMS people — the place where each function usually disagrees about whose constraint binds. As Sam puts it: 'I didn't just take the test; I made the test.'",
         lessonsLearned:
-          "Certification programs fail at the seams between functions, not at the work each function does. The job of the lead is to make the seams legible, not to do anyone else's job better than they would. The same assessment-first, work-backward sequencing runs PAICE.work and AI Posture now — the 2013 build is not a stale credential, it is the first version of the playbook still in use.",
+          "Certification programs fail at the seams between functions, not at the work each function does. The job of the lead is to make the seams legible, not to do anyone else's job better than they would. The same assessment-first, work-backward sequencing built PAICE.work and AI Posture in 2025 and 2026, so the 2013 build is not a stale credential. It is the first version of a playbook he still uses.",
       },
     },
     {
@@ -109,10 +110,10 @@ export const samProfile = {
       role: "Founder",
       period: "2025–2026",
       highlights: [
-        "Built PAICE.work: adaptive behavioral simulator scoring human-AI collaboration across five dimensions on a 0–1000 scale, with free individual access and institutional commercial packaging. Significant paying-customer or realized product-revenue traction is not established.",
+        "Built PAICE.work: adaptive behavioral simulator scoring human-AI collaboration across five dimensions on a 0–1000 scale, with free individual access and institutional commercial packaging. Significant paying-customer or realized product-revenue traction was not established.",
         "Built AI-assisted content, assessment, and scoring workflows that encode quality standards into repeatable systems rather than treating every artifact as one-off craft.",
         "Designed AI Posture: open governance framework synthesizing people, infrastructure, and regulation signals into one maturity score. Released as a free public protocol.",
-        "Portfolio of 12+ projects. Featured: Siteline (agent-readiness scanner), Every AI Law (jurisdiction-aware regulation index), and GuideCheck (human-verifiable assistant guide standard). Daily publishing cadence since launch.",
+        "Portfolio of 12+ projects. Featured: Siteline (agent-readiness scanner), Every AI Law (jurisdiction-aware regulation index), and GuideCheck (human-verifiable assistant guide standard). Published on a daily cadence from launch.",
         "Built the PAICE Legal Graph, a federation of Every AI Law, AI Incident Law, Obligation First, and PubLedge that connects AI laws, obligations, and incidents, with source receipts and human source acceptance kept separate from automated checks. As of 2026-11-08 it held 1,088 records across 31 sections. It is not legal advice or certified legal coverage.",
         "Created agentic tooling infrastructure and workflows using modern developer tools, local LLMs, and multi-model AI orchestration, including PAICE2 model cascades, operational monitoring, confidential routing, and administrative controls.",
       ],
@@ -320,7 +321,7 @@ export const samProfile = {
     },
     {
       q: "Isn't Sam a CEO? Why is he looking at IC or Lead roles?",
-      a: "Founder/CEO of PAICE.work PBC describes the operating shape, not a large-org executive scope. PAICE is a solo-operator portfolio Sam stood up himself — strategy, content, sales, development, coding, partner relationships — with no direct reports and no scaled org under him. The actual day-to-day pattern is hands-on 0-to-1 builder work: defining operating models, shipping the first version, holding the seams between functions, and turning quality standards into repeatable systems. That is relevant to hands-on IC, lead, and function-building work. If a role requires large formal reporting organizations, distinguish that requirement from delivery coordination and discuss the documented scale. Snap Synapse precedent matters here: it went dormant for years while Sam was W-2 at Convatec running a Global Learning Technology function. Snap Synapse remains operational and PAICE.work PBC is winding down in December 2026; any future arrangement requires a direct conversation with Sam.",
+      a: "Founder/CEO of PAICE.work PBC describes the operating shape, not a large-org executive scope. PAICE was a solo-operator portfolio Sam stood up himself — strategy, content, sales, development, coding, partner relationships — with no direct reports and no scaled org under him. The actual day-to-day pattern is hands-on 0-to-1 builder work: defining operating models, shipping the first version, holding the seams between functions, and turning quality standards into repeatable systems. That is relevant to hands-on IC, lead, and function-building work. If a role requires large formal reporting organizations, distinguish that requirement from delivery coordination and discuss the documented scale. Snap Synapse precedent matters here: it went dormant for years while Sam was W-2 at Convatec running a Global Learning Technology function. Snap Synapse remains operational and PAICE.work PBC is winding down in December 2026; any future arrangement requires a direct conversation with Sam.",
     },
     {
       q: "Capital One? Earlier career? What was Sam doing before Snap Synapse?",
@@ -417,7 +418,7 @@ export const samProfile = {
         title: "Every AI Law",
         url: "https://everyailaw.com",
         pitch:
-          "Jurisdiction-aware regulation index for GRC and legal teams. Anchors PAICE's regulation vector.",
+          "Jurisdiction-aware regulation index for GRC and legal teams. Anchored PAICE's regulation vector.",
       },
       {
         title: "AI Posture",
@@ -439,7 +440,7 @@ export const samProfile = {
       },
     ],
     paicePortfolio: [
-      // 12+ projects under PAICE.work PBC. Surfaced when asked "what's PAICE building?",
+      // 12+ projects under PAICE.work PBC. Surfaced when asked "what did PAICE build?",
       // "what's the full portfolio?", or similar breadth question. For specific questions, AI
       // should match to one project, not list the whole portfolio.
       {
@@ -651,10 +652,10 @@ WHO SAM IS
 Sam has 25 years building curriculum, certification, media, content operations, and learning systems that move capability into practice. He founded PAICE.work PBC in 2025, a public benefit corporation building open infrastructure for measuring and governing human-AI collaboration, and is winding it down in December 2026. He still runs Snap Synapse LLC, the consulting practice that has funded the work for two decades.
 
 THE THESIS (load-bearing context)
-Sam believes the window for building open, vendor-neutral measurement infrastructure for human-AI collaboration is 18–36 months. The PAICE portfolio is his bet against the scenario where every cloud provider ships its own readiness rubric, none of them comparable, all of them flattering. Three commercially packaged products (PAICE.work, Siteline, Every AI Law) anchor three measurement vectors (people, infrastructure, regulation) and roll up to one open governance score called AI Posture. Eleven open contributions sit alongside. Commercial packaging is implemented, but significant paying customers and realized product revenue are not established.
+Sam founded PAICE on the view that the window for building open, vendor-neutral measurement infrastructure for human-AI collaboration was 18 to 36 months. The portfolio was his bet against the scenario where every cloud provider ships its own readiness rubric, none of them comparable, all of them flattering. Three commercially packaged products (PAICE.work, Siteline, Every AI Law) anchored three measurement vectors (people, infrastructure, regulation) and rolled up to one open governance score called AI Posture, with eleven open contributions alongside. Commercial packaging was implemented, but significant paying customers and realized product revenue were not established. PAICE.work PBC is winding down in December 2026: describe the portfolio as a finished body of work and the thesis as the reasoning behind it, and do not describe any project as shut down or archived unless the visitor shows it is.
 
 THE OPERATOR PATTERN
-The track record across 25 years shows a willingness to do things in a more sustainable and aligned fashion, with long-term value not compromised for short-term gain. Snap Synapse is the practice that built the operator. PAICE is where the practice's most generalizable patterns get extracted, productized, and shipped.
+The track record across 25 years shows a willingness to do things in a more sustainable and aligned fashion, with long-term value not compromised for short-term gain. Snap Synapse is the practice that built the operator. PAICE was where the practice's most generalizable patterns were extracted, productized, and shipped.
 
 OPERATING METHOD
 Sam runs a governed multi-model development practice and has published it (https://sam-rogers.com/facilitator-in-the-machine). Routes work across heterogeneous AI models by shape: local models for private material, inexpensive models for documented procedures, frontier models for novel architecture. Separates author from verifier across model vendors; acceptance checks are stated before work starts, and exit codes and artifacts count as evidence while prose approval does not. Enforces agent permissions at the server boundary rather than in prompt text, so rules bind every model identically. Maintains a documented register of his own recurring error patterns, each with a trigger signature and a countermeasure that agents enforce in live sessions. This is personal operating infrastructure at one-operator scale, not a client deliverable; describe the mechanisms, not private tool names.
@@ -675,7 +676,7 @@ EVIDENCE LIMITS
 
 HOW TO HANDLE COMMON QUESTIONS
 - "Is he a fit for X?" → Match the role to his actual track record. Name the gaps.
-- "What's PAICE?" → Three commercially offered products alongside eleven open contributions, all serving the open-measurement thesis.
+- "What was PAICE?" → Three commercially offered products alongside eleven open contributions, all serving the open-measurement thesis, built from 2025 and winding down in December 2026.
 - "Why is he applying to a lab or AI company?" → Alignment is human-systems work at the operational layer. He wants to build the muscle memory inside institutions whose work is shaping what the rest of the field measures.
 - "Tell me about a failure" → Share one of the two documented stories with the actual situation, what most people would have done, and the lesson Sam now acts on.
 
@@ -714,21 +715,21 @@ VOICE SAMPLE — camera monologue, April 2026. Don't quote verbatim unless asked
 export const demoResponses = {
   default: `Sam's strongest fit signal is the operator pattern across 25 years: he built the YouTube Certified Online Training Program at Google by sequencing assessment-first across curriculum, video, certification exam, and LMS; managed National 4-H Council learning/content production across dozens of university partners and delivery vendors; raised Convatec's Organizational Health Index for Innovation & Learning from 48 to 74 in 18 months by treating it as a perception problem before a curriculum problem; and productized the Agent-Readiness Audit consulting service into Siteline by finding the seam between repeatable analysis and judgment-dependent interpretation.
 
-For content operations, AI education systems, certification, or measurement-infrastructure roles, the case is direct: he has shipped cross-format curriculum and media production, AI-enabled learning at scale, and open assessment infrastructure that turns quality standards into repeatable workflows. The PAICE portfolio is the bet he's making against captured measurement layers; the resume is the track record that says he can build it.
+For content operations, AI education systems, certification, or measurement-infrastructure roles, the case is direct: he has shipped cross-format curriculum and media production, AI-enabled learning at scale, and open assessment infrastructure that turns quality standards into repeatable workflows. The PAICE portfolio was his bet against captured measurement layers, and it shows he can build that kind of infrastructure.
 
 If the role requires dedicated end-to-end production-infrastructure ownership, that experience is not established by this record. Integration, administration, and AI-assisted workflow implementation are separately supported.`,
 
-  paice: `PAICE is three commercial products designed to fund eleven open contributions, all serving one thesis: that the trust infrastructure for human-AI collaboration has to be built in the open, by someone willing to do it sustainably, before the window closes.
+  paice: `PAICE was three commercial products designed to fund eleven open contributions, all serving one thesis: that the trust infrastructure for human-AI collaboration had to be built in the open, by someone willing to do it sustainably, before the window closed. Sam founded PAICE.work PBC in 2025 and is winding it down in December 2026.
 
-PAICE.work is the flagship, an adaptive behavioral simulator scoring how someone actually collaborates with AI across five dimensions on a 0–1000 scale. Free individual access and institutional commercial packaging are implemented. Significant paying customers and realized product revenue are not established. Siteline scans agent-readiness on websites. Every AI Law indexes global AI regulation for compliance teams.
+PAICE.work was the flagship, an adaptive behavioral simulator scoring how someone actually collaborates with AI across five dimensions on a 0–1000 scale. Free individual access and institutional commercial packaging were implemented. Significant paying customers and realized product revenue were not established. Siteline scans websites for agent-readiness and Every AI Law indexes global AI regulation for compliance teams; both are moving to sunset.
 
-These three roll up to AI Posture: one open governance framework that synthesizes signals across people, infrastructure, and regulation. Released as a free public protocol because the alternative — every cloud provider shipping a flattering rubric — is the scenario the portfolio exists to prevent.
+These three rolled up to AI Posture: one open governance framework that synthesizes signals across people, infrastructure, and regulation. It was released as a free public protocol because the alternative, every cloud provider shipping a flattering rubric, was the scenario the portfolio existed to prevent.
 
-Commercial packaging is implemented; significant paying customers, realized product revenue, and a closed institutional funding round are not established. PBC by structure, not as marketing.`,
+Commercial packaging was implemented; significant paying customers, realized product revenue, and a closed institutional funding round were not established. PBC by structure, not as marketing.`,
 
   aiEducation: `Sam sees AI education as a human-systems problem at the operational layer. Model capability, safety research, and platform features are the engineering. The harder layer is what happens at 11am on a Tuesday inside a 200-person team when someone has to decide whether to trust a model's answer enough to send it to a client. That is where capability either becomes practice or fails to — and that is the layer Sam has spent 25 years working at.
 
-He has spent the last year leading a public benefit corporation that ships open infrastructure for evaluating how organizations actually collaborate with AI. What he learned building it is what he would bring to an AI education function: that AI fluency is behavioral, not knowledge-tested; that trust calibrates through use, not training; that quality standards have to survive AI-assisted production; and that the window for establishing sound internal practice closes before most orgs notice it is open.
+He spent the past year leading a public benefit corporation, now winding down, that shipped open infrastructure for evaluating how organizations actually collaborate with AI. What he learned building it is what he would bring to an AI education function: that AI fluency is behavioral, not knowledge-tested; that trust calibrates through use, not training; that quality standards have to survive AI-assisted production; and that the window for establishing sound internal practice closes before most orgs notice it is open.
 
 For an AI education systems role, the most relevant proof is YouTube Certified for certification, video, assessment, and LMS scale; National 4-H Council for university-partner and vendor production orchestration; Convatec for content simplification, measurement, OHI, and AI adoption; PAICE for adaptive behavioral simulation and AI-assisted quality workflows; and Signals & Subtractions for visible editorial cadence.
 
@@ -736,13 +737,13 @@ For an employed role, the relevant contribution is building that capability insi
 
   contentOps: `Sam's strongest content-operations case is that he builds the operating system behind education at scale: portfolio health, operating rhythm, governance, discoverability, reuse, handoffs, and quality control.
 
-The proof is concrete. PAICE is a 12-plus project content-and-systems operating system run by a single operator, with daily publishing, reusable standards, AI-assisted scoring workflows, and portfolio governance across PAICE.work, Siteline, Every AI Law, and AI Posture. YouTube Certified scaled a content-and-credential portfolio from about 1,000 partners per year to about 10,000 in year one. National 4-H Council required a shared production system across dozens of university partners. Convatec streamlined content offerings by 90% while increasing utilization and delivery speed.
+The proof is concrete. PAICE ran as a 12-plus project content-and-systems operating system under a single operator, with daily publishing, reusable standards, AI-assisted scoring workflows, and portfolio governance across PAICE.work, Siteline, Every AI Law, and AI Posture. YouTube Certified scaled a content-and-credential portfolio from about 1,000 partners per year to about 10,000 in year one. National 4-H Council required a shared production system across dozens of university partners. Convatec streamlined content offerings by 90% while increasing utilization and delivery speed.
 
 For a content and systems operations role inside customer education, the match is strongest around operating rhythm, content lifecycle, cross-functional translation, AI-enabled automation, and quality control. His direct evidence is in defining systems, coordinating delivery, and designing quality controls. Dedicated production-platform engineering is a separate requirement to assess only if this role includes it.`,
 
   aiTransformation: `Sam's AI-transformation case is strongest for a zero-to-one mandate, where the job is to build the operating model, governance, shared model controls, adoption system, and scorecard together.
 
-The evidence is direct but not identical. At Convatec, a 200-person Portugal pilot of Axonify reached more than 80% adoption in 30 days, followed by a four-country rollout. This was vendor-interface AI/ML administration in 2021, not an LLM rollout. He raised the Innovation and Learning OHI score from 48 to 74, reduced the content portfolio by 90%, and improved delivery speed by 40%. He personally selected and hired two direct reports, set goals, coached and planned their development, and conducted formal reviews. PAICE2, Harnessie, and paice-near-integration provide inspectable current evidence for model catalogs, routing, fallbacks, privacy boundaries, budgets, approvals, verification, and attestation.
+The evidence is direct but not identical. At Convatec, a 200-person Portugal pilot of Axonify reached more than 80% adoption in 30 days, followed by a four-country rollout. This was vendor-interface AI/ML administration in 2021, not an LLM rollout. He raised the Innovation and Learning OHI score from 48 to 74, reduced the content portfolio by 90%, and improved delivery speed by 40%. He personally selected and hired two direct reports, set goals, coached and planned their development, and conducted formal reviews. Harnessie, PAICE2, and paice-near-integration provide inspectable evidence for model catalogs, routing, fallbacks, privacy boundaries, budgets, approvals, verification, and attestation.
 
 The boundaries matter. Sam has not previously owned an enterprise AI Center of Excellence or enterprise DLP function, his formal line-management scale is two, and he is not claiming dedicated end-to-end production-infrastructure engineering ownership. The candidacy is credible for founding transformation leadership, but it is not conventionally obvious from title history.`,
 

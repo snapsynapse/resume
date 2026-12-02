@@ -19,13 +19,13 @@ The tailored two-page resume is the application input. This shared site is the d
 
 ## Summary
 
-Sam Rogers has 25 years building curriculum, certification, media, content operations, and learning systems that move capability into practice. He currently builds AI-enabled assessment and enablement infrastructure through PAICE.work PBC, a public benefit corporation, and runs Snap Synapse LLC as the independent consulting practice of more than two decades that has funded and shaped this work.
+Sam Rogers has 25 years building curriculum, certification, media, content operations, and learning systems that move capability into practice. He founded PAICE.work PBC, a public benefit corporation that built AI-enabled assessment and enablement infrastructure from 2025 and is winding down in December 2026, and he runs Snap Synapse LLC as the independent consulting practice of more than two decades that has funded and shaped this work.
 
 ## Why roles now
 
-The obvious question is why someone already running PAICE.work PBC and Snap Synapse LLC is also open to senior roles. The answer is mission alignment. Sam serves the Aggregated Intelligence thesis: human and AI capabilities can combine into systems that are more capable, more legible, and more trustworthy than either can be alone.
+The obvious question is why someone who runs Snap Synapse LLC and founded PAICE.work PBC is open to senior roles. The answer is mission alignment. Sam serves the Aggregated Intelligence thesis: human and AI capabilities can combine into systems that are more capable, more legible, and more trustworthy than either can be alone.
 
-PAICE.work PBC and Snap Synapse LLC are vehicles for that work, not the point of the work. They exist because the next phase of AI education, content operations, workflow quality, learning measurement, and organizational capability needs practical measurement infrastructure. If the fastest, highest-impact path is independent company-building, Sam will build independently. If the fastest, highest-impact path is inside an institution with greater reach, adoption pressure, and operating scale, he wants to be there.
+Snap Synapse LLC and PAICE.work PBC have been vehicles for that work, not the point of the work. Both were built because the next phase of AI education, content operations, workflow quality, learning measurement, and organizational capability needs practical measurement infrastructure. If the fastest, highest-impact path is independent company-building, Sam will build independently. If the fastest, highest-impact path is inside an institution with greater reach, adoption pressure, and operating scale, he wants to be there.
 
 Sam is open to roles where the work advances Aggregated Intelligence at speed and scale: content operations, AI education, certification, adaptive learning, behavioral measurement, workflow quality, or governance infrastructure that helps people and AI collaborate more safely in practice.
 
@@ -73,7 +73,7 @@ Open to senior lead or builder/operator roles where content operations, AI educa
 - Built and led the first YouTube Certified Online Training Program at Google.
 - Replaced a classroom certification program that certified about 1,000 partners per year with an online program reaching about 10,000 in year one.
 - Owned scripting, direction, production, post-production, certification exam, and LMS standup, and developed the program's global digital rights management track and its YouTube Analytics track.
-- The assessment-first sequencing from that 2013 build (design the test, then work backward through curriculum, production, LMS) is the same operating pattern running PAICE.work and AI Posture today.
+- The assessment-first sequencing from that 2013 build (design the test, then work backward through curriculum, production, LMS) is the same operating pattern he used to build PAICE.work and AI Posture in 2025 and 2026.
 - Shipped Harnessie, a brain-agnostic multi-agent harness that builds verification gates, quality control, and a tamper-evident audit trail into repeatable AI workflows. Walkthrough video: https://youtu.be/lszIRRHjSpI.
 - Presented AI in Legal Practice, a November 2026 lunch-and-learn for the whole office of an established Salt Lake City law firm (attorneys, paralegals, and IT), built around four checks for any AI answer: open it, read it, date it, own it. Every demo run is logged in a public testing record at https://snapsynapse.com/legal-ai/. The host invited a version for the Utah Bar Association. This was a Snap Synapse session, not law-firm employment.
 - Often advises clients not to buy anything new. For each LMS implementation he has done, he advised two other clients to re-implement the system they already had rather than switch, and made the same call at Convatec.

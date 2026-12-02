@@ -126,7 +126,7 @@ describe("Hero rotating title", () => {
     expect(screen.getByText("90% simpler · 40% faster")).toBeInTheDocument();
     expect(screen.getByText("80% adoption in 30 days")).toBeInTheDocument();
     expect(screen.getByText("Shipped open AI tooling")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Harnessie \(on PyPI\)/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Harnessie, Skill Provenance, and GuideCheck/ })).toHaveAttribute(
       "href",
       "https://github.com/snapsynapse",
     );
@@ -223,8 +223,8 @@ describe("Hero rotating title", () => {
     const onOpenChat = vi.fn();
     render(<Hero onOpenChat={onOpenChat} />);
 
-    const booking = screen.getByRole("link", { name: "Book a 25-minute call" });
-    expect(booking).toHaveAttribute("href", "https://cal.com/snapsynapse/25min");
+    const booking = screen.getByRole("link", { name: "Book 15-minute call" });
+    expect(booking).toHaveAttribute("href", "https://cal.com/snapsynapse/15min");
     expect(booking.compareDocumentPosition(screen.getByRole("button", { name: "Ask AI About Sam" }))).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     );

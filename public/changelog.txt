@@ -1,9 +1,13 @@
 # Sam Rogers Resume Changelog
 
+2026-12-02
+- PAICE.work PBC is now described as a finished body of work: what Sam built from 2025 is in the past tense, and the company is winding down in December 2026. Snap Synapse LLC remains operational. Projects moving to sunset are labeled as such and not described as shut down.
+- Snap Synapse experience now shows live facilitation in its first four highlights: train-the-trainer work for ATD, Training Magazine, and the eLearning Guild, and the November 2026 AI in Legal Practice session.
+
 2026-12-01
-- The homepage now shows one title, Head of Customer Education & AI Enablement, instead of rotating five. Links that name a target still show that target's titles.
-- The main button now books a 25-minute call; Ask AI About Sam sits beside it.
-- The fourth hero proof point now names shipped open AI tooling (Harnessie, Skill Provenance, Agentlink) and links to the public code.
+- The homepage now shows one title, Head of Customer Education & AI Enablement, instead of rotating five. Copy above the fold carries no parentheticals, semicolons, or em dashes. Links that name a target still show that target's titles.
+- The main button now books a 15-minute screening call; Ask AI About Sam sits beside it.
+- The fourth hero proof point now names shipped open AI tooling (Harnessie, Skill Provenance, GuideCheck) and links to the public code.
 - The Interview Decision Brief shows recruiters the summary and shortlist rationale first; the rest is one click away under More for hiring managers.
 - Each experience entry shows four highlights first, with the rest one click away. Convatec now leads with its measured results.
 - Added a customer-education target for customer and partner education roles.
