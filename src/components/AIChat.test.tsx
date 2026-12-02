@@ -99,7 +99,7 @@ describe("AIChat", () => {
     const fetchMock = vi.fn().mockImplementation(() => new Promise<Response>(() => {}));
     vi.stubGlobal("fetch", fetchMock);
     const { unmount } = render(<AIChat isOpen onClose={() => {}} />);
-    fireEvent.click(screen.getByRole("button", { name: /What's PAICE/i }));
+    fireEvent.click(screen.getByRole("button", { name: /What was PAICE/i }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
     const request = fetchMock.mock.calls[0][1] as RequestInit;
     unmount();
@@ -113,7 +113,7 @@ describe("AIChat", () => {
 
     render(<AIChat isOpen onClose={() => {}} />);
 
-    fireEvent.click(screen.getByRole("button", { name: /What's PAICE/i }));
+    fireEvent.click(screen.getByRole("button", { name: /What was PAICE/i }));
 
     await waitFor(() => {
       expect(screen.getByText(/Live AI is unavailable/)).toBeInTheDocument();
@@ -167,7 +167,7 @@ describe("AIChat", () => {
 
     render(<AIChat isOpen onClose={() => {}} />);
 
-    fireEvent.click(screen.getByRole("button", { name: /What's PAICE/i }));
+    fireEvent.click(screen.getByRole("button", { name: /What was PAICE/i }));
 
     await screen.findByText(/Rate limit: 5 requests per 60 seconds/);
     expect(screen.queryByText("Thinking...")).not.toBeInTheDocument();
@@ -207,7 +207,7 @@ describe("AIChat", () => {
 
     render(<AIChat isOpen onClose={() => {}} />);
 
-    fireEvent.click(screen.getByRole("button", { name: /What's PAICE/i }));
+    fireEvent.click(screen.getByRole("button", { name: /What was PAICE/i }));
 
     const message = await screen.findByText((_, node) =>
       Boolean(
@@ -235,7 +235,7 @@ describe("AIChat", () => {
 
     render(<AIChat isOpen onClose={() => {}} />);
 
-    fireEvent.click(screen.getByRole("button", { name: /What's PAICE/i }));
+    fireEvent.click(screen.getByRole("button", { name: /What was PAICE/i }));
     await screen.findAllByText("ok");
 
     const input = screen.getByLabelText("Ask a follow-up question") as HTMLInputElement;

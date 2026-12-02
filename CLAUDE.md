@@ -62,6 +62,7 @@ npm run eval:recruiter   # live recruiter evals; model-backed, held
 npm run refresh:ai-usage # regenerate the AI usage snapshot from the live dashboard (network)
 npm run presets:validate -- PRESETS_PATH  # schema-check the private presets JSON; never echoes values
 npm run presets:env -- PRESETS_PATH       # minified JSON on stdout; wrap it as the value in a `vercel api` PATCH file body (see Release path)
+npm run csp:rotate       # after a build fails only on a stale CSP hash: swaps the one stale inline-script hash in vercel.json, refuses anything wider
 ```
 
 Required env: `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` (defaults to `claude-opus-4-8` locally, should be explicit in production). Optional: Upstash Redis vars for rate limiting, `VITE_POSTHOG_*` for analytics, `ROLE_CONTEXT_PRESETS` or `ROLE_CONTEXT_PRESETS_FILE` for employer presets (unset means neutral site).
@@ -87,4 +88,5 @@ Live eval workflow (`.github/workflows/eval-live.yml`): configured for successfu
 - Commit, push, and deployment each need Sam's request. Model-backed verification remains held. Biography additions were released by Sam on 2026-10-18 for true and context-appropriate signals.
 - `npm run eval:audit` is offline and included in the full test suite. Its checks cover telemetry filtering, referenced-project typechecking, fit-result and request validation, streaming cancellation, and the scheduled-refresh dependency gate.
 - Read ROADMAP.md for open proposals. `handoffs/` is empty when no session work is queued. A deterministic pass does not establish live model quality or submitted-PDF acceptance.
-- Changing page copy that feeds inline JSON-LD changes the inline script hash. Rebuild and replace the stale sha256 in the `vercel.json` CSP, or `scripts/validate-metadata.mjs` fails with "inline script hash ... missing from vercel.json CSP". (Carried forward on 2026-12-01 from the unmerged `cc/memory-harvest-2026-11` branch.)
+- Changing page copy that feeds inline JSON-LD changes the inline script hash, and `scripts/validate-metadata.mjs` fails with "inline script hash ... missing from vercel.json CSP". Run `npm run build`, then `npm run csp:rotate`, then `npm run build` again. The script shares its hashing with the build check (`scripts/lib/csp-hashes.mjs`) and only performs a one-for-one swap. (Rule carried forward on 2026-12-01 from the unmerged `cc/memory-harvest-2026-11` branch.)
+- `src/test/accuracy-guards.test.ts` holds Sam's 2026-12 rulings as deterministic checks: PAICE wind-down tense, Snap Synapse status and date display, target-key parity, experience scan order, and the two approved booking links. `src/test/above-fold-copy.test.ts` keeps hero copy free of parentheticals, semicolons, and em dashes. Update a guard only when Sam changes the ruling behind it.

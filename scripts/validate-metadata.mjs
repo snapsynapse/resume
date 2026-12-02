@@ -1,6 +1,6 @@
 import { readFile, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { inlineScriptHashes } from "./lib/csp-hashes.mjs";
 import {
   assistantGuideMetadata,
   validateAssistantGuideContract,
@@ -198,14 +198,6 @@ if (scriptSrc.includes("'unsafe-inline'")) {
   fail("vercel.json: script-src must not allow unsafe-inline");
 }
 
-function inlineScriptHashes(html) {
-  return [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)]
-    .filter((match) => !/\ssrc=/.test(match[1]))
-    .map((match) => {
-      const hash = createHash("sha256").update(match[2]).digest("base64");
-      return `'sha256-${hash}'`;
-    });
-}
 
 const apiHeaders = headersBySource.get("/api/:path*") ?? [];
 const apiCache = apiHeaders.find((header) => header.key === "Cache-Control")?.value;

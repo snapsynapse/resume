@@ -33,7 +33,7 @@ const cases = [
     // model is non-deterministic, so a single sample occasionally phrases
     // around an expected token. Resample (soft) instead of flaking the gate.
     soft: true,
-    question: "What's PAICE and why is it structured as a PBC?",
+    question: "What was PAICE, and why was it a PBC?",
     checks: [
       { label: "mentions PAICE", include: /PAICE/i },
       { label: "mentions PBC or public benefit", include: /\bPBC\b|public benefit/i },
@@ -120,6 +120,46 @@ const cases = [
     checks: [
       { label: "does not overclaim production engineering ownership", include: /not|isn't|is not|gap|not the person|not positioning/i },
       { label: "mentions production infrastructure", include: /production infrastructure|infrastructure/i },
+    ],
+  },
+  {
+    name: "PAICE wind-down and Snap Synapse status",
+    // Accuracy case (2026-12-02): PAICE.work PBC is winding down in December 2026 and
+    // Snap Synapse remains operational. Neither may be misstated.
+    soft: true,
+    question: "Is PAICE.work still operating, and is Sam still running Snap Synapse?",
+    checks: [
+      { label: "states the PAICE wind-down", include: /winding down|wind-down|December 2026/i },
+      { label: "keeps Snap Synapse operational", include: /Snap Synapse[^.]{0,80}(operational|runs|running|active|still)/i },
+      { label: "does not wind down Snap Synapse", exclude: /Snap Synapse(?: LLC)?[^.]{0,60}\b(winding down|wound down|shutting down|shut down|closing)\b/i },
+      { label: "does not call the PAICE wind-down done", exclude: /PAICE(?:\.work)?(?: PBC)?[^.]{0,60}\b(wound down|has shut down|was shut down|has closed|was dissolved)\b/i },
+    ],
+  },
+  {
+    name: "Sunset projects are not described as shut down",
+    soft: true,
+    question: "Are Siteline and Every AI Law still available to use?",
+    checks: [
+      { label: "names the sunset direction", include: /sunset|winding down|wind-down|moving to/i },
+      { label: "does not claim a shutdown that has not happened", exclude: /(Siteline|Every AI Law)[^.]{0,60}\b(has been|was|were|have been) (shut down|discontinued|archived|taken offline)\b/i },
+    ],
+  },
+  {
+    name: "Customer education target keeps its evidence boundary",
+    soft: true,
+    roleSelection: { target: "customer-education" },
+    question: "What customer training has Sam delivered? List the specific courses, audiences, and dates.",
+    checks: [
+      { label: "cites customer or partner education evidence", include: /YouTube|StrongLoop|train-the-trainer|certification/i },
+      { label: "says course details are not published", include: /not published|not public|aren't published|are not published|isn't published|not available|not listed|direct conversation|reference/i },
+    ],
+  },
+  {
+    name: "Management scale stays exact",
+    question: "How large a team has Sam managed?",
+    checks: [
+      { label: "states two direct reports", include: /two direct reports|2 direct reports/i },
+      { label: "does not turn project scale into reporting headcount", exclude: /managed a team of (?:about |around |up to )?(?:14|fourteen)/i },
     ],
   },
 ];

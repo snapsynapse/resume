@@ -18,6 +18,7 @@
     "eval:prompts": "node scripts/eval-prompts.mjs",
     "presets:validate": "node scripts/role-context-presets.mjs validate",
     "presets:env": "node scripts/role-context-presets.mjs env",
+    "csp:rotate": "node scripts/rotate-csp-hash.mjs",
     "smoke:api": "node scripts/smoke-api.mjs",
     "test:watch": "vitest",
     "eval:recruiter": "node scripts/eval-recruiter.mjs"
