@@ -36,6 +36,16 @@ export const samProfile = {
       detail: "Cross-vendor author/verifier separation, agent permission tiers, mechanical acceptance checks",
     },
   ],
+  // Years by function and management scale, from dated anchors only (see EVIDENCE.md).
+  // Project-team scale is always labeled as project teams, never as reporting headcount.
+  atAGlance: [
+    { value: "25 years", detail: "Curriculum, certification, media, and learning systems" },
+    { value: "Nearly 3 years", detail: "In-house global learning technology, Convatec (2020–2022)" },
+    { value: "Since 2021", detail: "AI/ML platform administration (Axonify)" },
+    { value: "Since 2023", detail: "Building with LLMs" },
+    { value: "2 direct reports", detail: "Hired and managed at Convatec, nearly three years" },
+    { value: "Up to about 14", detail: "Largest project team led; not reporting headcount" },
+  ],
   location: "Remote or hybrid preferred · Onsite available in SF Bay Area and Silicon Slopes",
   status:
     "Focused on roles where content operations, AI education, workflow quality, and measurement become durable operating systems.",

@@ -415,3 +415,37 @@ describe("parseCompanyPresetMap", () => {
     expect(preset.promptContext).toMatch(/never clients/);
   });
 });
+
+describe("operating fit block copy", () => {
+  it("gives every target exactly one statement, three proof points, and one caveat", () => {
+    for (const preset of Object.values(targetPresets)) {
+      const fit = preset.operatingFit;
+      expect(fit.statement.length, preset.key).toBeGreaterThan(20);
+      expect(fit.proofPoints, preset.key).toHaveLength(3);
+      for (const point of fit.proofPoints) {
+        expect(point.length, preset.key).toBeGreaterThan(10);
+        expect(point.length, preset.key).toBeLessThanOrEqual(110);
+      }
+      expect(fit.caveat.length, preset.key).toBeGreaterThan(20);
+    }
+  });
+
+  it("is present only for an explicit valid target", () => {
+    expect(composeRoleContext({})).toBeNull();
+    expect(composeRoleContext(parseRoleSelection("?for=examplecorp"), companies)?.operatingFit).toBeUndefined();
+    expect(composeRoleContext(parseRoleSelection("?target=bogus&for=examplecorp"), companies)?.operatingFit).toBeUndefined();
+
+    const targeted = composeRoleContext(parseRoleSelection("?target=ai-enablement"));
+    expect(targeted?.operatingFit).toEqual(targetPresets["ai-enablement"].operatingFit);
+  });
+
+  it("reaches the public context with an application active", () => {
+    const context = composeRoleContext(parseRoleSelection("?target=content-ops&for=examplecorp"), companies);
+    expect(toPublicRoleContext(context!).operatingFit).toEqual(targetPresets["content-ops"].operatingFit);
+  });
+
+  it("never claims project-team scale as reporting headcount", () => {
+    const allCopy = JSON.stringify(Object.values(targetPresets).map((preset) => preset.operatingFit));
+    expect(allCopy).not.toMatch(/managed a team of/i);
+  });
+});

@@ -148,4 +148,55 @@ describe("Hero rotating title", () => {
     expect(screen.queryByRole("complementary", { name: "Page context" })).not.toBeInTheDocument();
     expect(screen.queryByText("First Title")).not.toBeInTheDocument();
   });
+
+  it("shows years by function and management scale on every route", () => {
+    setReducedMotion(true);
+    setRoleContext(null);
+    render(<Hero onOpenChat={() => {}} />);
+
+    const glance = screen.getByLabelText("At a glance");
+    expect(glance.tagName).toBe("DL");
+    expect(glance).toHaveTextContent("2 direct reports");
+    expect(glance).toHaveTextContent(/Up to about 14.*project team.*not reporting headcount/);
+  });
+
+  it("omits the operating fit block without a target-owned fit", () => {
+    setReducedMotion(true);
+    setRoleContext({ companyLabel: "ExampleCorp", label: "ExampleCorp" });
+    render(<Hero onOpenChat={() => {}} />);
+
+    expect(screen.queryByRole("heading", { name: /Operating fit/ })).not.toBeInTheDocument();
+  });
+
+  it("renders the operating fit block with three proof points and a caveat for a target", () => {
+    setReducedMotion(true);
+    setRoleContext({
+      operatingFit: {
+        statement: "Fit statement for the target.",
+        proofPoints: ["Proof one", "Proof two", "Proof three"],
+        caveat: "Boundary for the target.",
+      },
+    });
+    render(<Hero onOpenChat={() => {}} />);
+
+    const heading = screen.getByRole("heading", { level: 2, name: "Operating fit: Content Operations" });
+    const block = heading.closest("section")!;
+    expect(block).toHaveAttribute("aria-labelledby", heading.id);
+    expect(screen.getByRole("list", { name: "Proof points" }).querySelectorAll("li")).toHaveLength(3);
+    expect(block).toHaveTextContent("Caveat: Boundary for the target.");
+  });
+
+  it("drops a malformed operating fit instead of rendering a partial block", () => {
+    setReducedMotion(true);
+    setRoleContext({
+      operatingFit: {
+        statement: "Fit statement.",
+        proofPoints: ["Only one", "Only two"] as unknown as [string, string, string],
+        caveat: "Caveat.",
+      },
+    });
+    render(<Hero onOpenChat={() => {}} />);
+
+    expect(screen.queryByRole("heading", { name: /Operating fit/ })).not.toBeInTheDocument();
+  });
 });

@@ -74,6 +74,10 @@ const pages = [
         list: samProfile.heroEvidence.map((item) => `${item.metric}: ${item.detail}`),
       },
       {
+        heading: "At a glance",
+        list: samProfile.atAGlance.map((item) => `${item.value}: ${item.detail}`),
+      },
+      {
         heading: "Self-metered AI usage",
         paragraphs: [
           `Sam meters his own AI usage across every provider and tool he works with and publishes the record with its methodology at ${samProfile.aiUsageDashboard.url}.`,

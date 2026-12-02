@@ -1,6 +1,8 @@
 # Sam Rogers Resume Changelog
 
 2026-12-01
+- The homepage now shows an At a glance strip: years by function from dated anchors, two direct reports at Convatec, and a largest project team of about 14, labeled as project scale.
+- Links that name a target now show an Operating fit block for that target: one fit statement, three proof points, and one caveat. It does not appear on the default page or for company-only links.
 - PAICE.work PBC now shows 2025-2026. The company is winding down in December 2026; Snap Synapse LLC remains operational.
 
 2026-11-24

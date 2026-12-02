@@ -4,12 +4,26 @@ import { samProfile } from "@/data/sam-profile";
 import { track } from "@/lib/analytics";
 import { useRoleContext } from "@/lib/role-context-client";
 import RoleContextNotice from "@/components/RoleContextNotice";
+import type { OperatingFit } from "@/lib/role-context";
 
 interface HeroProps {
   onOpenChat: () => void;
 }
 
 const ROTATE_MS = 3000;
+
+// The server response is trusted but still shape-checked: render only a complete block.
+function isOperatingFit(value: unknown): value is OperatingFit {
+  if (!value || typeof value !== "object") return false;
+  const fit = value as Record<string, unknown>;
+  return (
+    typeof fit.statement === "string" &&
+    typeof fit.caveat === "string" &&
+    Array.isArray(fit.proofPoints) &&
+    fit.proofPoints.length === 3 &&
+    fit.proofPoints.every((point) => typeof point === "string")
+  );
+}
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 function usePrefersReducedMotion() {
@@ -32,6 +46,8 @@ function usePrefersReducedMotion() {
 
 const Hero = ({ onOpenChat }: HeroProps) => {
   const { roleContext } = useRoleContext();
+  const candidateFit: unknown = roleContext?.operatingFit;
+  const operatingFit = isOperatingFit(candidateFit) ? candidateFit : null;
   const titles = useMemo(
     () => roleContext?.heroTitles ?? samProfile.rotatingTitles ?? [samProfile.title],
     [roleContext?.heroTitles],
@@ -103,6 +119,42 @@ const Hero = ({ onOpenChat }: HeroProps) => {
               </li>
             ))}
           </ul>
+
+          {/* Years by function and management scale: the facts recruiters screen on first. */}
+          <dl
+            aria-label="At a glance"
+            className="mb-6 grid max-w-3xl grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-3 animate-slide-up stagger-3"
+          >
+            {samProfile.atAGlance.map((item) => (
+              <div key={item.value} className="min-w-0">
+                <dt className="font-semibold text-foreground">{item.value}</dt>
+                <dd className="text-muted-foreground break-words">{item.detail}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {/* Target-only fit block. Copy is owned by the target preset; nothing renders on the
+              default route or for company-only context. */}
+          {operatingFit && (
+            <section
+              aria-labelledby="operating-fit-heading"
+              className="mb-6 max-w-3xl rounded-2xl border border-accent/40 bg-secondary/60 p-4 text-sm animate-slide-up stagger-3"
+            >
+              <h2 id="operating-fit-heading" className="font-semibold text-foreground">
+                Operating fit{roleContext?.targetLabel ? `: ${roleContext.targetLabel}` : ""}
+              </h2>
+              <p className="mt-1 text-foreground break-words">{operatingFit.statement}</p>
+              <ul aria-label="Proof points" className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
+                {operatingFit.proofPoints.map((point) => (
+                  <li key={point} className="break-words">{point}</li>
+                ))}
+              </ul>
+              <p className="mt-2 text-muted-foreground break-words">
+                <span className="font-semibold text-foreground">Caveat: </span>
+                {operatingFit.caveat}
+              </p>
+            </section>
+          )}
 
           {/* CTA Button */}
           <button

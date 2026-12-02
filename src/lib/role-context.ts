@@ -15,11 +15,20 @@ export interface RoleSelection {
   company?: CompanyKey;
 }
 
+// Target-owned copy for the visible Operating fit block. Exactly three proof points and one
+// caveat, so the block stays scannable and always carries its own boundary.
+export interface OperatingFit {
+  statement: string;
+  proofPoints: [string, string, string];
+  caveat: string;
+}
+
 interface TargetPreset {
   key: TargetKey;
   label: string;
   heroTitles: string[];
   status: string;
+  operatingFit: OperatingFit;
   recruiterBrief: { summary: string; shortlistRationale: string };
   promptContext: string;
   suggestedQuestions: string[];
@@ -54,6 +63,8 @@ export interface ActiveRoleContext {
   locationContext?: string;
   heroTitles?: string[];
   status?: string;
+  // Present only when an explicit valid target is selected; never for company-only context.
+  operatingFit?: OperatingFit;
   promptContext: string;
   suggestedQuestions: string[];
   demoResponseKey?: "aiEducation" | "contentOps" | "aiTransformation" | "aiEnablement" | "aiEcosystems" | "learningPlatforms";
@@ -82,6 +93,15 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
       "Certification & Learning Measurement Manager",
       "Applied AI Education Lead",
     ],
+    operatingFit: {
+      statement: "AI education programs that have to scale delivery and prove that people learned.",
+      proofPoints: [
+        "YouTube Certified: about 1,000 to about 10,000 partners in year one (2013 to 2014)",
+        "National 4-H Council: one production system across dozens of university partners",
+        "Convatec: catalog 90% simpler, delivery 40% faster, Innovation and Learning OHI 48 to 74",
+      ],
+      caveat: "Program and system leadership, not ML research or production-infrastructure ownership.",
+    },
     status:
       "Focused on roles where AI education, content quality, curriculum systems, and learning measurement become core infrastructure.",
     promptContext:
@@ -108,6 +128,15 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
       "Learning Operations Program Manager",
       "Content Portfolio Governance Lead",
     ],
+    operatingFit: {
+      statement: "Content operations that need one repeatable operating rhythm across functions, partners, and vendors.",
+      proofPoints: [
+        "National 4-H Council: partner and vendor production orchestration",
+        "Convatec: content catalog 90% simpler while delivery got 40% faster",
+        "Harnessie: repeatable verification controls for AI-assisted workflows",
+      ],
+      caveat: "Formal line management is two direct reports; larger teams were project teams.",
+    },
     status:
       "Focused on roles that turn AI capability into human capability through content operations, education systems, workflow quality, and measurement.",
     promptContext:
@@ -133,6 +162,15 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
       "AI Center of Excellence Lead",
       "Zero-to-One AI Transformation Operator",
     ],
+    operatingFit: {
+      statement: "A bounded AI transformation function that pairs hands-on building with organizational adoption.",
+      proofPoints: [
+        "Convatec: measured 200-person pilot, then a four-country rollout",
+        "PAICE.work (2025 to 2026): inspectable governance frameworks and controls",
+        "Harnessie: multi-agent workflows with independent verification gates",
+      ],
+      caveat: "No prior enterprise AI Center of Excellence ownership, and no SOC 2, ISO 42001, or NIST AI RMF implementation.",
+    },
     status:
       "Focused on zero-to-one AI transformation roles that combine operating-model design, governance, adoption, measurement, and hands-on implementation.",
     promptContext:
@@ -159,6 +197,15 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
       "AI Adoption & Champions Program Manager",
       "AI Capability Building Lead",
     ],
+    operatingFit: {
+      statement: "AI enablement that turns a pilot into repeatable capability in every team.",
+      proofPoints: [
+        "Convatec: more than 80% adoption in 30 days across a 200-person pilot",
+        "Regional champions carried the rollout to four countries",
+        "Shared library of 70 skill bundles behind a validation gate",
+      ],
+      caveat: "The Convatec network was a champions network, not a standing AI Center of Excellence.",
+    },
     status:
       "Focused on company-wide AI enablement roles: a center of excellence built through influence, a champions network, layered training, a shared skills library, and adoption reported in the numbers executives already use.",
     promptContext:
@@ -185,6 +232,15 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
       "Partner Certification & Enablement Manager",
       "MCP, Skills & Agent Surfaces Practitioner",
     ],
+    operatingFit: {
+      statement: "Ecosystem roles that need shipped agent tooling and partner-program experience in one person.",
+      proofPoints: [
+        "Harnessie: open multi-agent harness on PyPI with verification gates and audit controls",
+        "Skill Provenance: version identity and integrity checks for agent skills",
+        "YouTube Certified: built and led the first online training program for the partner certification at Google",
+      ],
+      caveat: "No partnerships or developer-relations title, and Harnessie has no external user base yet.",
+    },
     status:
       "Focused on roles that partner with the agent ecosystem: MCP servers, agent skills and plugins, harness integrations, developer relations, and partner certification programs.",
     promptContext:
@@ -211,6 +267,15 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
       "Senior Manager, Learning Technology & Ecosystems",
       "LMS Ecosystem & Integrations Manager",
     ],
+    operatingFit: {
+      statement: "Learning-platform roles that need strategy, integrations, vendors, and adoption in one owner.",
+      proofPoints: [
+        "ADP: migration from Cornerstone OnDemand to Litmos",
+        "Convatec: DMS-to-LMS integration behind the cleanest compliance audit in company history",
+        "Convatec: Axonify configured from the ground up, more than 80% adoption in 30 days",
+      ],
+      caveat: "Configuration, administration, and integration leadership, not software engineering.",
+    },
     status:
       "Focused on roles that own the learning-technology ecosystem: platform strategy, LMS implementation and migration, integrations, vendors, governance, and adoption.",
     promptContext:
@@ -319,6 +384,7 @@ export function composeRoleContext(
     locationContext: application?.locationContext,
     heroTitles,
     status: target?.status,
+    operatingFit: target?.operatingFit,
     promptContext: promptParts.join("\n\n"),
     suggestedQuestions:
       application?.suggestedQuestions ?? target?.suggestedQuestions ?? [
