@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { MessageSquare } from "lucide-react";
+import { Calendar, MessageSquare } from "lucide-react";
 import { samProfile } from "@/data/sam-profile";
 import { track } from "@/lib/analytics";
 import { useRoleContext } from "@/lib/role-context-client";
@@ -11,6 +11,7 @@ interface HeroProps {
 }
 
 const ROTATE_MS = 3000;
+const BOOKING_URL = "https://cal.com/snapsynapse/25min";
 
 // The server response is trusted but still shape-checked: render only a complete block.
 function isOperatingFit(value: unknown): value is OperatingFit {
@@ -49,7 +50,7 @@ const Hero = ({ onOpenChat }: HeroProps) => {
   const candidateFit: unknown = roleContext?.operatingFit;
   const operatingFit = isOperatingFit(candidateFit) ? candidateFit : null;
   const titles = useMemo(
-    () => roleContext?.heroTitles ?? samProfile.rotatingTitles ?? [samProfile.title],
+    () => roleContext?.heroTitles ?? [samProfile.heroTitle],
     [roleContext?.heroTitles],
   );
   const [index, setIndex] = useState(0);
@@ -115,7 +116,18 @@ const Hero = ({ onOpenChat }: HeroProps) => {
             {samProfile.heroEvidence.map((item) => (
               <li key={item.metric} className="border-l-2 border-accent/60 pl-3">
                 <span className="block font-semibold text-foreground">{item.metric}</span>
-                <span className="text-muted-foreground">{item.detail}</span>
+                {"href" in item && item.href ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground underline decoration-accent/60 underline-offset-2 hover:text-foreground"
+                  >
+                    {item.detail}
+                  </a>
+                ) : (
+                  <span className="text-muted-foreground">{item.detail}</span>
+                )}
               </li>
             ))}
           </ul>
@@ -156,14 +168,27 @@ const Hero = ({ onOpenChat }: HeroProps) => {
             </section>
           )}
 
-          {/* CTA Button */}
-          <button
-            onClick={handleOpenChat}
-            className="group inline-flex items-center gap-3 px-8 py-4 bg-accent text-accent-foreground rounded-2xl font-medium transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-accent/20 animate-slide-up stagger-4"
-          >
-            <MessageSquare className="w-5 h-5" />
-            <span>Ask AI About Sam</span>
-          </button>
+          {/* Primary action books a call; the AI chat stays one click away as the secondary. */}
+          <div className="flex flex-wrap items-center gap-3 animate-slide-up stagger-4">
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track("booking_cta_clicked", { source: "hero" }, { immediate: true })}
+              className="group inline-flex items-center gap-3 px-8 py-4 bg-accent text-accent-foreground rounded-2xl font-medium transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-accent/20"
+            >
+              <Calendar className="w-5 h-5" aria-hidden="true" />
+              <span>Book a 25-minute call</span>
+            </a>
+            <button
+              type="button"
+              onClick={handleOpenChat}
+              className="inline-flex items-center gap-3 px-6 py-4 border border-border text-foreground rounded-2xl font-medium transition-all hover:bg-secondary"
+            >
+              <MessageSquare className="w-5 h-5" aria-hidden="true" />
+              <span>Ask AI About Sam</span>
+            </button>
+          </div>
         </div>
 
         {/* Portrait */}

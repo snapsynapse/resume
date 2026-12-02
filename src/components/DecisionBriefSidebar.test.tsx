@@ -79,6 +79,7 @@ describe("DecisionBriefSidebar", () => {
     ["ai-ecosystems", /AI ecosystems/i, /Harnessie/i],
     ["learning-platforms", /learning-platform/i, /Convatec/i],
     ["developer-education", /developer education/i, /Capital One/i],
+    ["customer-education", /customer and partner education|customer education/i, /YouTube/i],
   ])("aligns initial visible and copied recruiter evidence with %s", async (target, lane, proof) => {
     window.history.replaceState({}, "", `/?target=${target}`);
     const writeText = mockClipboard();
@@ -153,6 +154,7 @@ describe("DecisionBriefSidebar", () => {
     const writeText = mockClipboard();
     render(<DecisionBriefSidebar fitResult={null} hasJobDescription={false} />);
 
+    fireEvent.click(screen.getByRole("button", { name: /More for hiring managers/ }));
     expect(screen.getByText("Self-Metered AI Usage")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Copy AI usage record" }));
@@ -164,6 +166,23 @@ describe("DecisionBriefSidebar", () => {
     expect(copied).toContain("https://sam-rogers.com/ai-usage/");
     expect(copied).toContain(aiUsageSnapshot.asOf);
     expect(copied).toMatch(/Interview probe: .*recovery pipeline/i);
+  });
+
+  it("shows recruiters two copy blocks and keeps the rest behind a disclosure", () => {
+    render(<DecisionBriefSidebar fitResult={null} hasJobDescription={false} />);
+
+    expect(screen.getByRole("button", { name: "Copy recruiter summary" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Copy shortlist rationale" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Copy evidence bullets" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Copy gaps" })).not.toBeInTheDocument();
+
+    const more = screen.getByRole("button", { name: "More for hiring managers (4)" });
+    expect(more).toHaveAttribute("aria-expanded", "false");
+    expect(more).toHaveAttribute("aria-controls", "decision-brief-more");
+    fireEvent.click(more);
+    expect(screen.getByRole("button", { name: "Hide hiring-manager detail" })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: "Copy evidence bullets" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Copy interview probes" })).toBeInTheDocument();
   });
 
   it("collapses and re-expands a block on tap without copying", () => {
@@ -237,7 +256,15 @@ describe("DecisionBriefSidebar", () => {
     await waitFor(() => {
       expect(writeText).toHaveBeenCalledWith(expect.stringContaining("Recruiter Summary"));
     });
-    expect(writeText).toHaveBeenCalledWith(expect.stringContaining("Interview Probes"));
+    // Only what is visible: the two recruiter blocks, not the hiring-manager detail.
+    expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("Shortlist Rationale"));
+    expect(writeText).not.toHaveBeenCalledWith(expect.stringContaining("Interview Probes"));
+
+    fireEvent.click(screen.getByRole("button", { name: /More for hiring managers/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Copy all Interview Decision Brief blocks" }));
+    await waitFor(() => {
+      expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("Interview Probes"));
+    });
     expect(analyticsMock.track).toHaveBeenCalledWith("decision_brief_copied", {
       block: "copy-all",
       mode: "recruiter",

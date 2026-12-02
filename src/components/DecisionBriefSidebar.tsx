@@ -90,6 +90,8 @@ const aiUsageBlock: CopyBlock = {
   ],
 };
 
+const RECRUITER_PRIMARY_BLOCKS = 2;
+
 const recruiterBlocks: CopyBlock[] = [
   {
     id: "summary",
@@ -327,6 +329,10 @@ interface BriefBodyProps {
   onCopyBlock: (block: CopyBlock) => void;
   collapsedBlocks: ReadonlySet<BriefBlock>;
   onToggleBlock: (id: BriefBlock) => void;
+  // Blocks past this index sit behind the "More for hiring managers" disclosure.
+  primaryCount: number;
+  showMore: boolean;
+  onToggleMore: () => void;
   headerControl: ReactNode;
 }
 
@@ -341,145 +347,174 @@ const BriefBody = ({
   onCopyBlock,
   collapsedBlocks,
   onToggleBlock,
+  primaryCount,
+  showMore,
+  onToggleMore,
   headerControl,
-}: BriefBodyProps) => (
-  <div className="flex h-full flex-col">
-    <div className="border-b border-border px-4 py-4">
-      <div className="mb-3 flex items-start justify-between gap-3">
-        <div>
-          <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-            Interview Decision Brief
-          </p>
-          <h2 className="mt-1 font-serif text-2xl text-foreground">
-            Copy-ready evidence
-          </h2>
-        </div>
-        {headerControl}
-      </div>
-
-      <div className="grid grid-cols-2 rounded-lg border border-border bg-secondary p-1">
-        {(["recruiter", "hiring-manager"] as const).map((item) => (
-          <button
-            key={item}
-            type="button"
-            onClick={() => onModeChange(item)}
-            className={cn(
-              "rounded-md px-2 py-1.5 text-xs font-medium transition-colors",
-              mode === item
-                ? "bg-card text-foreground shadow-xs"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {item === "recruiter" ? "Recruiter" : "Hiring Manager"}
-          </button>
-        ))}
-      </div>
-
-      {hasJobDescription && !fitResult && (
-        <p className="mt-3 rounded-lg border border-border bg-secondary px-3 py-2 text-xs leading-relaxed text-muted-foreground">
-          Role context detected. Run fit assessment to update this brief from the
-          reviewed JD.
-        </p>
-      )}
-
-      <button
-        type="button"
-        onClick={onCopyAll}
-        aria-label="Copy all Interview Decision Brief blocks"
-        className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-3 py-2.5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
+}: BriefBodyProps) => {
+  const renderBlock = (block: CopyBlock) => {
+    const expanded = !collapsedBlocks.has(block.id);
+    const contentId = `decision-brief-content-${block.id}`;
+    return (
+      <div
+        key={block.id}
+        className="group rounded-lg border border-border bg-background p-3 text-left transition-colors duration-200 hover:border-accent focus-within:border-accent"
       >
-        {copiedBlock === "copy-all" ? (
-          <Check className="h-4 w-4" aria-hidden="true" />
-        ) : (
-          <Clipboard className="h-4 w-4" aria-hidden="true" />
-        )}
-        {copiedBlock === "copy-all" ? "Copied" : "Copy all visible blocks"}
-      </button>
-    </div>
-
-    <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
-      {blocks.map((block) => {
-        const expanded = !collapsedBlocks.has(block.id);
-        const contentId = `decision-brief-content-${block.id}`;
-        return (
-          <div
-            key={block.id}
-            className="group rounded-lg border border-border bg-background p-3 text-left transition-colors duration-200 hover:border-accent focus-within:border-accent"
+        <div className="flex items-start justify-between gap-2">
+          {/* Tap/click (and keyboard) toggle — replaces hover-only reveal so touch works. */}
+          <button
+            type="button"
+            onClick={() => onToggleBlock(block.id)}
+            aria-expanded={expanded}
+            aria-controls={contentId}
+            className="min-w-0 flex-1 rounded text-left focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent/30"
           >
-            <div className="flex items-start justify-between gap-2">
-              {/* Tap/click (and keyboard) toggle — replaces hover-only reveal so touch works. */}
-              <button
-                type="button"
-                onClick={() => onToggleBlock(block.id)}
-                aria-expanded={expanded}
-                aria-controls={contentId}
-                className="min-w-0 flex-1 rounded text-left focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent/30"
-              >
-                <span className="flex items-center gap-1.5">
-                  <ChevronDown
-                    className={cn(
-                      "h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform duration-200",
-                      expanded && "rotate-180",
-                    )}
-                    aria-hidden="true"
-                  />
-                  <span
-                    id={`decision-brief-${block.id}`}
-                    className="text-sm font-medium text-foreground"
-                  >
-                    {block.title}
-                  </span>
-                </span>
-                {block.badge && (
-                  <span className="ml-5 mt-1 inline-flex rounded-full bg-secondary px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-                    {block.badge}
-                  </span>
+            <span className="flex items-center gap-1.5">
+              <ChevronDown
+                className={cn(
+                  "h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform duration-200",
+                  expanded && "rotate-180",
                 )}
-              </button>
-              <button
-                type="button"
-                onClick={() => onCopyBlock(block)}
-                aria-label={block.copyLabel}
-                className="inline-flex shrink-0 cursor-copy items-center gap-1.5 rounded-lg border border-border bg-secondary px-2 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-accent focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent/30"
+                aria-hidden="true"
+              />
+              <span
+                id={`decision-brief-${block.id}`}
+                className="text-sm font-medium text-foreground"
               >
-                {copiedBlock === block.id ? (
-                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-                <span>{copiedBlock === block.id ? "Copied" : "Copy"}</span>
-              </button>
-            </div>
+                {block.title}
+              </span>
+            </span>
+            {block.badge && (
+              <span className="ml-5 mt-1 inline-flex rounded-full bg-secondary px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                {block.badge}
+              </span>
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => onCopyBlock(block)}
+            aria-label={block.copyLabel}
+            className="inline-flex shrink-0 cursor-copy items-center gap-1.5 rounded-lg border border-border bg-secondary px-2 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-accent focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent/30"
+          >
+            {copiedBlock === block.id ? (
+              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            <span>{copiedBlock === block.id ? "Copied" : "Copy"}</span>
+          </button>
+        </div>
+        <div
+          id={contentId}
+          className={cn(
+            "relative mt-2 overflow-hidden transition-[max-height] duration-300 ease-out",
+            expanded ? "max-h-[40rem]" : "max-h-10",
+          )}
+        >
+          <ul className="space-y-1.5 pb-1">
+            {block.display.map((item) => (
+              <li
+                key={item}
+                className="text-xs leading-relaxed text-muted-foreground"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+          {!expanded && (
             <div
-              id={contentId}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-linear-to-b from-background/0 to-background"
+            />
+          )}
+        </div>
+      </div>
+    );
+  };
+  const primary = blocks.slice(0, primaryCount);
+  const more = blocks.slice(primaryCount);
+
+  return (
+    <div className="flex h-full flex-col">
+      <div className="border-b border-border px-4 py-4">
+        <div className="mb-3 flex items-start justify-between gap-3">
+          <div>
+            <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+              Interview Decision Brief
+            </p>
+            <h2 className="mt-1 font-serif text-2xl text-foreground">
+              Copy-ready evidence
+            </h2>
+          </div>
+          {headerControl}
+        </div>
+
+        <div className="grid grid-cols-2 rounded-lg border border-border bg-secondary p-1">
+          {(["recruiter", "hiring-manager"] as const).map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={() => onModeChange(item)}
               className={cn(
-                "relative mt-2 overflow-hidden transition-[max-height] duration-300 ease-out",
-                expanded ? "max-h-[40rem]" : "max-h-10",
+                "rounded-md px-2 py-1.5 text-xs font-medium transition-colors",
+                mode === item
+                  ? "bg-card text-foreground shadow-xs"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
-              <ul className="space-y-1.5 pb-1">
-                {block.display.map((item) => (
-                  <li
-                    key={item}
-                    className="text-xs leading-relaxed text-muted-foreground"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              {!expanded && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-linear-to-b from-background/0 to-background"
-                />
-              )}
+              {item === "recruiter" ? "Recruiter" : "Hiring Manager"}
+            </button>
+          ))}
+        </div>
+
+        {hasJobDescription && !fitResult && (
+          <p className="mt-3 rounded-lg border border-border bg-secondary px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+            Role context detected. Run fit assessment to update this brief from the
+            reviewed JD.
+          </p>
+        )}
+
+        <button
+          type="button"
+          onClick={onCopyAll}
+          aria-label="Copy all Interview Decision Brief blocks"
+          className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-3 py-2.5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
+        >
+          {copiedBlock === "copy-all" ? (
+            <Check className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <Clipboard className="h-4 w-4" aria-hidden="true" />
+          )}
+          {copiedBlock === "copy-all" ? "Copied" : "Copy all visible blocks"}
+        </button>
+      </div>
+
+      <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
+        {primary.map(renderBlock)}
+        {more.length > 0 && (
+          <>
+            <button
+              type="button"
+              onClick={onToggleMore}
+              aria-expanded={showMore}
+              aria-controls="decision-brief-more"
+              className="inline-flex w-full items-center justify-between rounded-lg border border-dashed border-border px-3 py-2 text-left text-xs font-medium text-muted-foreground transition-colors hover:border-accent hover:text-foreground focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent/30"
+            >
+              <span>{showMore ? "Hide hiring-manager detail" : `More for hiring managers (${more.length})`}</span>
+              <ChevronDown
+                className={cn("h-3.5 w-3.5 transition-transform duration-200", showMore && "rotate-180")}
+                aria-hidden="true"
+              />
+            </button>
+            <div id="decision-brief-more" hidden={!showMore} className="space-y-3">
+              {showMore && more.map(renderBlock)}
             </div>
-          </div>
-        );
-      })}
+          </>
+        )}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 const DecisionBriefSidebar = ({
   fitResult,
@@ -495,6 +530,7 @@ const DecisionBriefSidebar = ({
   const [collapsedBlocks, setCollapsedBlocks] = useState<Set<BriefBlock>>(
     () => new Set(),
   );
+  const [showMore, setShowMore] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileReturnFocusRef = useRef<HTMLElement | null>(null);
 
@@ -542,7 +578,13 @@ const DecisionBriefSidebar = ({
   // When the block list changes (mode switch, fit result), start expanded again.
   useEffect(() => {
     setCollapsedBlocks(new Set());
+    setShowMore(false);
   }, [mode, fitResult]);
+
+  // Recruiters see the two copy blocks they forward; everything else waits behind a disclosure.
+  // Hiring-manager mode and JD-tailored fit results show every block.
+  const primaryCount = !fitResult && mode === "recruiter" ? RECRUITER_PRIMARY_BLOCKS : blocks.length;
+  const visibleBlocks = showMore ? blocks : blocks.slice(0, primaryCount);
 
   const toggleBlock = (id: BriefBlock) =>
     setCollapsedBlocks((current) => {
@@ -566,7 +608,7 @@ const DecisionBriefSidebar = ({
   };
 
   const copyAll = async () => {
-    await copyToClipboard(blocks.map(blockText).join("\n\n"));
+    await copyToClipboard(visibleBlocks.map(blockText).join("\n\n"));
     setCopiedBlock("copy-all");
     track("decision_brief_copied", {
       block: "copy-all",
@@ -586,6 +628,9 @@ const DecisionBriefSidebar = ({
     onCopyBlock: copyBlock,
     collapsedBlocks,
     onToggleBlock: toggleBlock,
+    primaryCount,
+    showMore,
+    onToggleMore: () => setShowMore((open) => !open),
   };
 
   return (

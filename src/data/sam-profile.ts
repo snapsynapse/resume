@@ -6,6 +6,9 @@ import { aiUsageSnapshot } from "./ai-usage-snapshot.ts";
 export const samProfile = {
   name: "Sam Rogers",
   title: "AI-Enabled Content Systems Operator",
+  // The one title the default hero shows, held still. Target links rotate their own titles;
+  // rotatingTitles below stays the employer-neutral list of target lanes for crawl surfaces.
+  heroTitle: "Head of Customer Education & AI Enablement",
   // Rotated in the Hero. Forward-pointing roles only — the roles Sam wants,
   // not the ones he already holds (those are listed in Experience below).
   // First item renders pre-hydration, so put the strongest standalone target there.
@@ -32,8 +35,9 @@ export const samProfile = {
       detail: "200-person Portugal pilot; later four-country rollout",
     },
     {
-      metric: "Governed multi-model practice",
-      detail: "Cross-vendor author/verifier separation, agent permission tiers, mechanical acceptance checks",
+      metric: "Shipped open AI tooling",
+      detail: "Harnessie (on PyPI), Skill Provenance, and Agentlink, with public code",
+      href: "https://github.com/snapsynapse",
     },
   ],
   // Years by function and management scale, from dated anchors only (see EVIDENCE.md).
@@ -128,6 +132,9 @@ export const samProfile = {
       role: "Global Learning Technology & Analytics Manager",
       period: "2020–2022",
       highlights: [
+        "Configured Axonify from the ground up in 2021 and administered its interface-exposed AI/ML controls. A 200-person Portugal pilot reached more than 80% adoption in 30 days, followed by rollout to global shared services across four countries. This was not an LLM rollout.",
+        "Streamlined content offerings by 90% while increasing utilization; improved delivery speed by 40%. Architected and led international DMS-to-LMS integration that produced the 2022 compliance audit, the cleanest in company history.",
+        "Raised Innovation and Learning Organizational Health Index (OHI) score from 48 to 74 in 18 months, exceeding business target.",
         "Personally selected and hired two direct reports, both technical specialists, and managed them for nearly three years: set goals, provided ongoing coaching and development planning, and conducted formal performance reviews.",
         "Owned learning-platform strategy as a declared responsibility of the role.",
         "Started as a champion and became co-lead of the Data Stewardship Council, which grew out of a biweekly forum he convened for frustrated stakeholders across the organization. Authored Convatec's first data-first proposal and its first knowledge graph proposal. Both were proposals, not built systems.",
@@ -135,9 +142,6 @@ export const samProfile = {
         "Supported design and delivery of a separate program for the top 100 leaders, run with the University of Michigan and paired with a compensation-structure rollout. Shaped design decisions by testing approaches and showing in the data which worked.",
         "Personally trained and briefed senior leadership and board members.",
         "Built learning analytics reports and dashboards in Power BI, Tableau, and Excel. Treats CSAT as a starting signal and pairs it with measures of what changed.",
-        "Raised Innovation and Learning Organizational Health Index (OHI) score from 48 to 74 in 18 months, exceeding business target.",
-        "Configured Axonify from the ground up in 2021 and administered its interface-exposed AI/ML controls. A 200-person Portugal pilot reached more than 80% adoption in 30 days, followed by rollout to global shared services across four countries. This was not an LLM rollout.",
-        "Streamlined content offerings by 90% while increasing utilization; improved delivery speed by 40%. Architected and led international DMS-to-LMS integration that produced the 2022 compliance audit, the cleanest in company history.",
         "Worked hands-on in the code of the DMS-to-LMS integration for under a year.",
       ],
       aiContext: {
@@ -764,6 +768,11 @@ The boundaries matter. His systems depth is configuration, administration, and i
 The teaching side runs through code and documentation. He wrote technical documentation for clients over more than three years in total, including documentation for the YouTube API, and built StrongLoop's first technical training programs for its developer platform. His current public work is written for agents as well as people: GuideCheck, llms.txt and assistant guides on his sites, and public repositories.
 
 The boundaries matter. Sam has never held a developer-relations, developer advocate, software engineer, or technical-writer title. The 2001 to 2007 code work predates modern team practice, and his recent engineering is solo portfolio work, shown in public repositories rather than benchmarked against a team. The three-plus-year documentation total is his own account; client documents are mostly behind client firewalls, so the public samples are his own repositories.`,
+  customerEducation: `Sam's customer-education case rests on programs that scaled and on training delivered to real audiences. He built and led the first YouTube Certified online training program at Google in 2013 and 2014, sequencing assessment first across curriculum, 90 videos in 8 weeks, the certification exam, and the LMS. Partner certification went from about 1,000 a year in the classroom to about 10,000 in year one.
+
+The delivery side is broad. He built the first technical training programs for StrongLoop's developer platform, delivered technical training for Silicon Valley Bank, ADP, AAA, StrongLoop, and Robert Half / Protiviti with virtual instructor-led delivery and virtual labs, and built end-user training on Salesforce, Workday, and ServiceNow. Most of his conference work for ATD, Training Magazine, and the eLearning Guild has been train-the-trainer. At Convatec, a 200-person Axonify pilot reached more than 80 percent adoption in 30 days, and a distributed support model cut learning support requests by 40 percent in 6 months.
+
+The boundaries matter. Specific client courses, audiences, and dates are not published. End-user training on enterprise systems is training, not administration of them. Formal line management is two direct reports.`,
   failure: `The cleanest documented one: Sam got fired (circa 2013) for refusing to ship a compliance course as pure liability theater. The client wanted a checkbox. Sam pushed back that a course that wouldn't change behavior was an institutional CYA maneuver dressed as L&D, and asked them to either fix the design or own it as a legal artifact rather than call it training. They picked someone else; he held the line and lost the engagement.
 
 The lesson he now acts on: name the five motivations behind any training request — true learning, information acquisition, behavior change, legal defense, propaganda — at scoping, so the disagreement happens before the build, not after.

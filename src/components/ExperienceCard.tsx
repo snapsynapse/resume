@@ -17,9 +17,16 @@ const CONTEXT_FIELDS: ReadonlyArray<{ key: keyof Role["aiContext"]; label: strin
 
 type ExperienceCardProps = Role & { index: number };
 
+// First view shows the scan; the rest of the role's highlights wait behind one toggle.
+export const SCAN_HIGHLIGHTS = 4;
+
 const ExperienceCard = ({ company, role, period, highlights, note, aiContext, index }: ExperienceCardProps) => {
   const [open, setOpen] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const panelId = useId();
+  const highlightsId = useId();
+  const hiddenCount = Math.max(0, highlights.length - SCAN_HIGHLIGHTS);
+  const shown = showAll ? highlights : highlights.slice(0, SCAN_HIGHLIGHTS);
 
   const toggle = () => {
     const next = !open;
@@ -40,14 +47,26 @@ const ExperienceCard = ({ company, role, period, highlights, note, aiContext, in
         <span className="font-mono text-sm text-muted-foreground">{period}</span>
       </header>
 
-      <ul className="mb-6 space-y-3 text-muted-foreground">
-        {highlights.map((line) => (
+      <ul id={highlightsId} className="mb-6 space-y-3 text-muted-foreground">
+        {shown.map((line) => (
           <li key={line} className="flex items-start gap-3">
             <span aria-hidden="true" className="mt-1.5 text-accent">→</span>
             <span>{line}</span>
           </li>
         ))}
       </ul>
+
+      {hiddenCount > 0 ? (
+        <button
+          type="button"
+          onClick={() => setShowAll((all) => !all)}
+          aria-expanded={showAll}
+          aria-controls={highlightsId}
+          className="-mt-3 mb-6 text-sm text-primary underline-offset-2 hover:underline"
+        >
+          {showAll ? "Show fewer highlights" : `Show ${hiddenCount} more highlight${hiddenCount === 1 ? "" : "s"}`}
+        </button>
+      ) : null}
 
       {note ? (
         <p className="mb-6 border-l-2 border-accent/40 pl-3 text-sm italic text-muted-foreground">{note}</p>
