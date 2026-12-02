@@ -51,7 +51,8 @@ describe("Interview Decision Brief keyboard controls", () => {
     await user.keyboard(key);
     await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining("Recruiter Summary"));
-    expect(writeText).toHaveBeenCalledWith(expect.stringContaining("Interview Probes"));
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining("Shortlist Rationale"));
+    expect(writeText).not.toHaveBeenCalledWith(expect.stringContaining("Interview Probes"));
     expect(copyAll).toHaveFocus();
     expect(analyticsMock.track).toHaveBeenCalledWith("decision_brief_copied", {
       block: "copy-all", mode: "recruiter", fitVerdict: undefined,
@@ -114,10 +115,11 @@ describe("Interview Decision Brief keyboard controls", () => {
   it("contains forward and reverse Tab focus in the mobile dialog and closes on Escape", async () => {
     const { user, dialog } = await openMobileBrief();
     const close = within(dialog).getByRole("button", { name: "Close Interview Decision Brief" });
-    const lastCopy = within(dialog).getByRole("button", { name: "Copy interview probes" });
+    // With the hiring-manager detail closed, the disclosure toggle is the last stop.
+    const lastStop = within(dialog).getByRole("button", { name: /More for hiring managers/ });
 
     await user.tab({ shift: true });
-    expect(lastCopy).toHaveFocus();
+    expect(lastStop).toHaveFocus();
     await user.tab();
     expect(close).toHaveFocus();
     for (let step = 0; step < 18; step += 1) {
@@ -127,6 +129,19 @@ describe("Interview Decision Brief keyboard controls", () => {
 
     await user.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  });
+
+  it("opens the hiring-manager detail from the keyboard and keeps focus on the toggle", async () => {
+    const { user, dialog } = await openMobileBrief();
+    const more = within(dialog).getByRole("button", { name: /More for hiring managers/ });
+    more.focus();
+    await user.keyboard("{Enter}");
+
+    const toggle = within(dialog).getByRole("button", { name: "Hide hiring-manager detail" });
+    expect(toggle).toHaveFocus();
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await user.tab();
+    expect(within(dialog).getByRole("button", { name: "Best Evidence" })).toHaveFocus();
   });
 
   it.each([

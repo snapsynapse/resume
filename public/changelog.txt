@@ -1,6 +1,12 @@
 # Sam Rogers Resume Changelog
 
 2026-12-01
+- The homepage now shows one title, Head of Customer Education & AI Enablement, instead of rotating five. Links that name a target still show that target's titles.
+- The main button now books a 25-minute call; Ask AI About Sam sits beside it.
+- The fourth hero proof point now names shipped open AI tooling (Harnessie, Skill Provenance, Agentlink) and links to the public code.
+- The Interview Decision Brief shows recruiters the summary and shortlist rationale first; the rest is one click away under More for hiring managers.
+- Each experience entry shows four highlights first, with the rest one click away. Convatec now leads with its measured results.
+- Added a customer-education target for customer and partner education roles.
 - EVIDENCE.md is now the single public ledger that outside artifacts cite. Every row has a stable ID and anchor, for example EVIDENCE.md#code-capital-one.
 - Added a Code-facing work section: Capital One (2001-2007, an internal ASP and PHP CMS and learning-system code changes), client WordPress work, YouTube API and analytics work, Energy Utility Group (around 2020), the Convatec integration code, public repositories, and launch-week model API tests.
 - Added more than three years of client technical documentation and the 2020 RunBuggy knowledge base, which Sam implemented and administered. RunBuggy moved out of the end-user training line.

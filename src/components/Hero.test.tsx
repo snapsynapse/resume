@@ -125,7 +125,11 @@ describe("Hero rotating title", () => {
     expect(screen.getByText("10x reach")).toBeInTheDocument();
     expect(screen.getByText("90% simpler · 40% faster")).toBeInTheDocument();
     expect(screen.getByText("80% adoption in 30 days")).toBeInTheDocument();
-    expect(screen.getByText("Governed multi-model practice")).toBeInTheDocument();
+    expect(screen.getByText("Shipped open AI tooling")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Harnessie \(on PyPI\)/ })).toHaveAttribute(
+      "href",
+      "https://github.com/snapsynapse",
+    );
   });
 
   it("shows the tailored-link notice when a role selection is active", () => {
@@ -198,5 +202,33 @@ describe("Hero rotating title", () => {
     render(<Hero onOpenChat={() => {}} />);
 
     expect(screen.queryByRole("heading", { name: /Operating fit/ })).not.toBeInTheDocument();
+  });
+
+  it("holds one stable title on the default page instead of rotating", () => {
+    setReducedMotion(false);
+    vi.useFakeTimers();
+    setRoleContext(null);
+    const { container } = render(<Hero onOpenChat={() => {}} />);
+
+    act(() => {
+      vi.advanceTimersByTime(9000);
+    });
+
+    expect(container.querySelector(".sr-only")).toHaveTextContent("Head of Customer Education & AI Enablement");
+    expect(screen.queryByText("Director, AI Education & Enablement")).not.toBeInTheDocument();
+  });
+
+  it("makes booking a call the primary action and keeps the AI chat as secondary", () => {
+    setReducedMotion(true);
+    const onOpenChat = vi.fn();
+    render(<Hero onOpenChat={onOpenChat} />);
+
+    const booking = screen.getByRole("link", { name: "Book a 25-minute call" });
+    expect(booking).toHaveAttribute("href", "https://cal.com/snapsynapse/25min");
+    expect(booking.compareDocumentPosition(screen.getByRole("button", { name: "Ask AI About Sam" }))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    screen.getByRole("button", { name: "Ask AI About Sam" }).click();
+    expect(onOpenChat).toHaveBeenCalledOnce();
   });
 });

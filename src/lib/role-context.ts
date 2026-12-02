@@ -1,4 +1,4 @@
-export type TargetKey = "ai-education" | "content-ops" | "ai-transformation" | "ai-enablement" | "ai-ecosystems" | "learning-platforms" | "developer-education";
+export type TargetKey = "ai-education" | "content-ops" | "ai-transformation" | "ai-enablement" | "ai-ecosystems" | "learning-platforms" | "developer-education" | "customer-education";
 
 // Company keys are a validated shape, not an enum. The set of live keys is private
 // server-side data (see api/role-context-store.ts) and never ships to the client.
@@ -32,7 +32,7 @@ interface TargetPreset {
   recruiterBrief: { summary: string; shortlistRationale: string };
   promptContext: string;
   suggestedQuestions: string[];
-  demoResponseKey: "aiEducation" | "contentOps" | "aiTransformation" | "aiEnablement" | "aiEcosystems" | "learningPlatforms" | "developerEducation";
+  demoResponseKey: "aiEducation" | "contentOps" | "aiTransformation" | "aiEnablement" | "aiEcosystems" | "learningPlatforms" | "developerEducation" | "customerEducation";
 }
 
 export interface CompanyApplicationPreset {
@@ -67,7 +67,7 @@ export interface ActiveRoleContext {
   operatingFit?: OperatingFit;
   promptContext: string;
   suggestedQuestions: string[];
-  demoResponseKey?: "aiEducation" | "contentOps" | "aiTransformation" | "aiEnablement" | "aiEcosystems" | "learningPlatforms" | "developerEducation";
+  demoResponseKey?: "aiEducation" | "contentOps" | "aiTransformation" | "aiEnablement" | "aiEcosystems" | "learningPlatforms" | "developerEducation" | "customerEducation";
 }
 
 // The client-facing view of a role context. promptContext never leaves the server.
@@ -324,9 +324,44 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
     ],
     demoResponseKey: "developerEducation",
   },
+  "customer-education": {
+    key: "customer-education",
+    label: "Customer Education",
+    recruiterBrief: {
+      summary: "Sam Rogers builds customer and partner education: certification, product training, and the delivery that makes it stick. He built and led the first YouTube Certified online training program at Google, taking partner certification from about 1,000 a year to about 10,000 in year one; built StrongLoop's first technical training programs; and runs train-the-trainer workshops for audiences of hundreds.",
+      shortlistRationale: "Shortlist Sam for customer education roles that need certification, product training, live facilitation, and measured adoption in one owner. Probe the YouTube Certified build, the StrongLoop and client training delivery, and Convatec adoption measurement. Client courses, audiences, and dates are not published, and formal line management is two direct reports.",
+    },
+    heroTitles: [
+      "Head of Customer Education & AI Enablement",
+      "Senior Manager, Customer Education",
+      "Partner Certification & Training Lead",
+      "Customer Training & Enablement Program Manager",
+    ],
+    operatingFit: {
+      statement: "Customer and partner education that has to scale, certify, and show up as adoption in the product.",
+      proofPoints: [
+        "YouTube Certified: about 1,000 to about 10,000 partners in year one (2013 to 2014)",
+        "StrongLoop: the first technical training programs for its developer platform",
+        "Convatec: more than 80% adoption in 30 days across a 200-person pilot",
+      ],
+      caveat: "Client training courses, audiences, and dates are not published; formal line management is two direct reports.",
+    },
+    status:
+      "Focused on customer and partner education roles: certification, product training, enablement content, live facilitation, and adoption measured in the product.",
+    promptContext:
+      "Use the customer education lens when the visitor asks fit questions. This reader is hiring someone to teach customers and partners a product well enough that they adopt it, so lead with programs that scaled and with training delivered to real audiences, in this order: built and led the first YouTube Certified online training program at Google (2013 to 2014), sequencing assessment first across curriculum, 90 videos in 8 weeks, the certification exam, and the LMS, which took partner certification from about 1,000 a year in the classroom to about 10,000 in year one; built the first technical training programs for StrongLoop's developer platform; delivered technical training for Silicon Valley Bank, ADP, AAA, StrongLoop, and Robert Half / Protiviti, much of it compliance-driven work in financial settings, with virtual instructor-led delivery and virtual labs, and trained and briefed executives at AAA and ADP; built end-user training on Salesforce for Robert Half, Workday for AAA NCNU, and ServiceNow for Sunrun; most conference work for ATD, Training Magazine, the eLearning Guild, and similar associations has been train-the-trainer, with workshops for audiences of hundreds and on occasion thousands; presented AI in Legal Practice in November 2026, a Snap Synapse lunch-and-learn for the whole office of an established Salt Lake City law firm, and the host invited a version for the Utah Bar Association; at Convatec, an Axonify pilot of 200 people in Portugal reached more than 80 percent adoption in 30 days before a four-country rollout, and a distributed support model cut learning support requests by 40 percent in 6 months. Treat adoption in the product, not course completion, as the outcome the role cares about. Preserve these boundaries: specific client courses, audiences, and dates are not published, so do not invent them; end-user training on Salesforce, Workday, and ServiceNow is training, not administration of those systems; the Utah Bar version is invited, not delivered, and the law-firm session is not legal employment; the Axonify adoption figure is scoped to the 200-person pilot and was vendor-interface AI/ML administration in 2021, not an LLM rollout; formal line management is two direct reports.",
+    suggestedQuestions: [
+      "Is Sam a fit to lead a customer education function?",
+      "How did Sam scale YouTube partner certification tenfold?",
+      "How does Sam measure whether customer training changes product adoption?",
+      "What live facilitation and train-the-trainer work has Sam done?",
+      "Where is the fit transferable rather than identical?",
+    ],
+    demoResponseKey: "customerEducation",
+  },
 };
 
-const TARGET_KEYS: readonly TargetKey[] = ["ai-education", "content-ops", "ai-transformation", "ai-enablement", "ai-ecosystems", "learning-platforms", "developer-education"];
+const TARGET_KEYS: readonly TargetKey[] = ["ai-education", "content-ops", "ai-transformation", "ai-enablement", "ai-ecosystems", "learning-platforms", "developer-education", "customer-education"];
 
 function isTargetKey(value: unknown): value is TargetKey {
   return typeof value === "string" && (TARGET_KEYS as readonly string[]).includes(value);
