@@ -281,6 +281,11 @@ const BLOCKED_LITERAL_HASHES = new Set<string>([
   "4536faf305f8553013fff3859219b8bdc0683bdbeeb00159618153e228248dee",
   "ec0e436990118cccf8dd923d5a0c931f1e6c33226edca199090d481508399491",
   "d7618e0f953bf494f39f5870f0dbd7f3ce312d24254009bf19df71323ac46fbf",
+  // Added 2026-12-02: two new pipeline entries (employer label and applied-for title each).
+  "e876b6b92561a45728c7127d349901c992a031cd6ebfe086b683d62bf2c0227f",
+  "f319c604692b7c0981329ca41a3c19bf61be61edfddc3f922bf3af94c4a4f44c",
+  "651b2c67d53613630734935b1b7ac642f500543630d5833c277383eb12e5f182",
+  "ce7b25547961a0c57edc06dfdb2955c52eabbd4b6bc9a6326d166e7ca4312c39",
 ]);
 
 // Allowlist of hashes that match by design (contexts where the literal is legitimate, e.g. a
