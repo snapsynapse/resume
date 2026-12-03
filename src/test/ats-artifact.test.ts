@@ -23,6 +23,14 @@ describe("ATS text artifact outcome eval", () => {
     expect(evaluation.checks.find((check) => check.name === "section_contract")?.status).toBe("fail");
   });
 
+  it("requires dates for each role rather than counting a split tenure twice", () => {
+    const artifact = readFileSync(join(process.cwd(), "public/resume.txt"), "utf8");
+    const undated = artifact.replace("Principal Consultant, 2004-Present", "Principal Consultant");
+    expect(undated).not.toBe(artifact);
+    const evaluation = evaluateAtsArtifact(undated);
+    expect(evaluation.checks.find((check) => check.name === "experience_parseability")?.status).toBe("fail");
+  });
+
   it("fails placeholder contamination and thin experience evidence", () => {
     const artifact = readFileSync(join(process.cwd(), "public/resume.txt"), "utf8");
     const thin = artifact.replace(

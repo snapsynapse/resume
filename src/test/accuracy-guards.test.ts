@@ -112,11 +112,11 @@ describe("target key parity", () => {
 });
 
 describe("Snap Synapse date display", () => {
-  // Sam's ruling (2026-10-27): resume surfaces show "2004-2020, 2023-Present"; LinkedIn keeps
-  // the continuous date. No explanatory line is added anywhere.
-  const RESUME_PERIOD = "2004-2020, 2023-Present";
+  // Sam's ruling (2026-12-03) supersedes the split-date presentation.
+  // Public authority: EVIDENCE.md#snap-synapse-continuity.
+  const RESUME_PERIOD = "2004-Present";
 
-  it("shows the split period on every resume surface that dates the role", () => {
+  it("shows the continuous period on every resume surface that dates the role", () => {
     const snap = samProfile.experience.find((role) => role.company === "Snap Synapse LLC");
     expect(snap?.period).toBe(RESUME_PERIOD);
     for (const file of ["public/resume.txt", "public/llms-full.txt"]) {
@@ -124,8 +124,14 @@ describe("Snap Synapse date display", () => {
     }
   });
 
-  it("never shows a continuous 2004-to-present date", () => {
-    expect(linesMatching(/2004\s*[-–—]\s*(?:present|current|now)/i, currentFactSurfaces)).toEqual([]);
+  it("does not restore the superseded split dates on current fact surfaces", () => {
+    expect(linesMatching(/2004\s*[-–—]\s*2020\s*[,;]\s*2023\s*[-–—]\s*present/i, currentFactSurfaces)).toEqual([]);
+  });
+
+  it("preserves the reduced activity explanation in recruiter guidance", () => {
+    const guidance = samProfile.recruiterFAQ.map(({ a }) => a).join("\n");
+    expect(guidance).toContain("without actively soliciting new business");
+    expect(guidance).not.toMatch(/went dormant for years/i);
   });
 });
 

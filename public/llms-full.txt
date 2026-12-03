@@ -68,7 +68,7 @@ Open to senior lead or builder/operator roles where content operations, AI educa
 - Created agentic tooling infrastructure and workflows using modern developer tools, local LLMs, and multi-model AI orchestration, including PAICE2 model cascades, operational monitoring, confidential routing, and administrative controls.
 - Public products and institutional commercial packaging are implemented; significant paying-customer or realized product-revenue traction is not established.
 
-### Snap Synapse LLC - Principal Consultant, 2004-2020, 2023-Present
+### Snap Synapse LLC - Principal Consultant, 2004-Present
 
 - Built and led the first YouTube Certified Online Training Program at Google.
 - Replaced a classroom certification program that certified about 1,000 partners per year with an online program reaching about 10,000 in year one.
