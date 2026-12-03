@@ -124,7 +124,7 @@ describe("Snap Synapse date display", () => {
     }
   });
 
-  it("does not restore the superseded split dates on current fact surfaces", () => {
+  it("excludes the superseded split dates from current fact surfaces", () => {
     expect(linesMatching(/2004\s*[-–—]\s*2020\s*[,;]\s*2023\s*[-–—]\s*present/i, currentFactSurfaces)).toEqual([]);
   });
 
