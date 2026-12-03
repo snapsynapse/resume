@@ -49,13 +49,13 @@ export function evaluateAtsArtifact(text) {
   const roles = experience.match(/^### .+$/gm) ?? [];
   const bullets = experience.match(/^- .+$/gm) ?? [];
   const roleBlocks = experience.split(/^### .+$/m).slice(1);
-  const datedRoles = roleBlocks.filter((block) =>
+  const allRolesDated = roleBlocks.every((block) =>
     /\b(?:19|20)\d{2}-(?:Present|(?:19|20)\d{2})\b/.test(block.split(/^- /m)[0]),
   );
   checks.push(result(
     "experience_parseability",
-    roles.length >= 3 && bullets.length >= 12 && datedRoles.length === roles.length,
-    `${roles.length} roles, ${bullets.length} bullets; ${datedRoles.length} dated roles`,
+    roles.length >= 3 && bullets.length >= 12 && allRolesDated,
+    `${roles.length} roles, ${bullets.length} bullets; all roles dated: ${allRolesDated}`,
   ));
 
   const targetSection = text.slice(
