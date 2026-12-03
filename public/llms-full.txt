@@ -70,8 +70,6 @@ Open to senior lead or builder/operator roles where content operations, AI educa
 
 ### Snap Synapse LLC - Principal Consultant, 2004-Present
 
-- During full-time employment at Convatec, maintained limited speaking and consulting without actively soliciting new business.
-
 - Built and led the first YouTube Certified Online Training Program at Google.
 - Replaced a classroom certification program that certified about 1,000 partners per year with an online program reaching about 10,000 in year one.
 - Owned scripting, direction, production, post-production, certification exam, and LMS standup, and developed the program's global digital rights management track and its YouTube Analytics track.
@@ -93,6 +91,7 @@ Open to senior lead or builder/operator roles where content operations, AI educa
 - End-to-end video production at scale: pre-production through studio direction (including directing SMEs on camera at Google HQ), post-production, distribution, and digital rights management. Produced and co-hosted a daily livestream show for years.
 - Published frameworks: SNAP Methodology, Engineering Trust series, Signals & Subtractions (weekly field notes on AI adoption and L&D transformation).
 - Operates a governed multi-model development practice: cross-vendor author/verifier separation, server-boundary permission tiers for agents, and mechanical acceptance checks stated before work (https://sam-rogers.com/facilitator-in-the-machine).
+- During full-time employment at Convatec, maintained limited speaking and consulting without actively soliciting new business.
 
 ### Convatec - Global Learning Technology and Analytics Manager, 2020-2022
 

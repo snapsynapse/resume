@@ -41,8 +41,6 @@ Founder, 2025-2026
 
 Principal Consultant, 2004-Present
 
-- During full-time employment at Convatec, maintained limited speaking and consulting without actively soliciting new business.
-
 - Built and led the first YouTube Certified Online Training Program at Google, replacing a classroom program that certified about 1,000 partners per year with an online program that reached about 10,000 in year one, including the program's global digital rights management and YouTube Analytics tracks. The assessment-first sequencing from that build is the same playbook he used to build PAICE.work and AI Posture in 2025 and 2026.
 - Shipped Harnessie, a brain-agnostic multi-agent harness that builds verification gates, quality control, and a tamper-evident audit trail into repeatable AI workflows. Walkthrough video: https://youtu.be/lszIRRHjSpI.
 - Presented AI in Legal Practice, a November 2026 lunch-and-learn for the whole office of an established Salt Lake City law firm (attorneys, paralegals, and IT), built around four checks for any AI answer: open it, read it, date it, own it. Every demo run is logged in a public testing record at https://snapsynapse.com/legal-ai/. The host invited a version for the Utah Bar Association. This was a Snap Synapse session, not law-firm employment.
@@ -59,6 +57,7 @@ Principal Consultant, 2004-Present
 - Operates as a translator between engineering, operations, legal, sales, support, and external communities during technical platform launches and organizational change initiatives. In Sam's words: "I dive in the deep end of the pool with the technical folks, and translate to everyone else."
 - Pivoted toward AI governance, AI product, and civic-infrastructure operators in mid-2025.
 - Refocused the practice on AI adoption for teams in 2026, offered as a 90-minute session, a day, two days a week by the month, or a quoted project.
+- During full-time employment at Convatec, maintained limited speaking and consulting without actively soliciting new business.
 
 ### Convatec
 
