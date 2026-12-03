@@ -122,12 +122,8 @@ const outdatedSolicitationPatterns = [
   /cal\.com\/paice/i,
 ];
 
+// Retired target keys. Retired applied-for titles are blocked by hash in pii-scan.test.ts.
 const outdatedAnthropicRolePatterns = [
-  /Lead, Talent Development & Enablement/i,
-  /Certification Development Lead/i,
-  /L&D Systems Architect/i,
-  /Applied AI Enablement Lead/i,
-  /Forward-Deployed Enablement Lead/i,
   /anthropic-leadtd/i,
   /anthropic-certdev/i,
   /anthropic-applied/i,

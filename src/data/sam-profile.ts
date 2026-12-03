@@ -16,7 +16,7 @@ export const samProfile = {
     "AI-Enabled Content Systems Operator",
     "Director, AI Education & Enablement",
     "Head of Content & Curriculum Operations",
-    "Senior Manager, Customer Education",
+    "Customer Education & Certification Manager",
     "Certification & Assessment Program Manager",
   ],
   subtitle:

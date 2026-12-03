@@ -159,7 +159,7 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
     heroTitles: [
       "Director, AI Transformation",
       "Head of AI Governance & Adoption",
-      "AI Center of Excellence Lead",
+      "Enterprise AI Rollout Lead",
       "Zero-to-One AI Transformation Operator",
     ],
     operatingFit: {
@@ -297,7 +297,7 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
       shortlistRationale: "Shortlist Sam for developer education roles that teach through code and documentation. Probe the Capital One code work, the StrongLoop training, the YouTube API documentation, and his public repositories and agent-ready docs. He has no developer-relations or technical-writer title, and his documentation total is self-reported.",
     },
     heroTitles: [
-      "Developer Education Lead",
+      "Head of Developer Education",
       "Technical Curriculum & API Documentation Lead",
       "Agent-Ready Documentation Practitioner",
       "Developer Education Program Manager",
@@ -333,7 +333,7 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
     },
     heroTitles: [
       "Head of Customer Education & AI Enablement",
-      "Senior Manager, Customer Education",
+      "Customer Education & Certification Manager",
       "Partner Certification & Training Lead",
       "Customer Training & Enablement Program Manager",
     ],

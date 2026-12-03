@@ -10,21 +10,13 @@ describe("samProfile role positioning", () => {
       "AI-Enabled Content Systems Operator",
       "Director, AI Education & Enablement",
       "Head of Content & Curriculum Operations",
-      "Senior Manager, Customer Education",
+      "Customer Education & Certification Manager",
       "Certification & Assessment Program Manager",
     ]);
     expect(samProfile.status).not.toMatch(/Anthropic|OpenAI/i);
   });
 
-  it("does not revive old Anthropic target roles", () => {
-    const profileText = JSON.stringify(samProfile);
-
-    expect(profileText).not.toMatch(/Lead, Talent Development & Enablement/i);
-    expect(profileText).not.toMatch(/Certification Development Lead/i);
-    expect(profileText).not.toMatch(/L&D Systems Architect/i);
-    expect(profileText).not.toMatch(/Applied AI Enablement Lead/i);
-    expect(profileText).not.toMatch(/Forward-Deployed Enablement Lead/i);
-  });
+  // Retired applied-for titles are blocked repo-wide by hash in src/test/pii-scan.test.ts.
 
   it("keeps the AI education demo response employer-neutral", () => {
     expect(demoResponses.aiEducation).not.toMatch(/Anthropic|Claude|constitutional/i);
