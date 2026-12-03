@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { demoResponses, samProfile } from "./sam-profile";
 import { aiUsageSnapshot } from "./ai-usage-snapshot";
+import { targetPresets } from "@/lib/role-context";
 
 describe("samProfile role positioning", () => {
   it("keeps the default role positioning employer-neutral", () => {
@@ -10,25 +11,18 @@ describe("samProfile role positioning", () => {
       "AI-Enabled Content Systems Operator",
       "Director, AI Education & Enablement",
       "Head of Content & Curriculum Operations",
-      "Senior Manager, Customer Education",
+      "Customer Education & Certification Manager",
       "Certification & Assessment Program Manager",
     ]);
     expect(samProfile.status).not.toMatch(/Anthropic|OpenAI/i);
   });
 
-  it("does not revive old Anthropic target roles", () => {
-    const profileText = JSON.stringify(samProfile);
-
-    expect(profileText).not.toMatch(/Lead, Talent Development & Enablement/i);
-    expect(profileText).not.toMatch(/Certification Development Lead/i);
-    expect(profileText).not.toMatch(/L&D Systems Architect/i);
-    expect(profileText).not.toMatch(/Applied AI Enablement Lead/i);
-    expect(profileText).not.toMatch(/Forward-Deployed Enablement Lead/i);
-  });
+  // Retired applied-for titles are blocked repo-wide by hash in src/test/pii-scan.test.ts.
 
   it("keeps the AI education demo response employer-neutral", () => {
     expect(demoResponses.aiEducation).not.toMatch(/Anthropic|Claude|constitutional/i);
-    expect(demoResponses).not.toHaveProperty("anthropic");
+    const targetKeys = new Set<string>(Object.values(targetPresets).map((preset) => preset.demoResponseKey));
+    expect(Object.keys(demoResponses).filter((key) => !["default", "paice", "failure"].includes(key) && !targetKeys.has(key))).toEqual([]);
   });
 
   it("keeps employer-specific context out of the default system prompt", () => {

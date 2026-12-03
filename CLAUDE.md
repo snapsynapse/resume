@@ -82,9 +82,10 @@ Live eval workflow (`.github/workflows/eval-live.yml`): configured for successfu
 - A plain Vite preview has no API handlers. To view a tailored page locally, serve `dist/` with a small stub that imports `api/role-context.ts` and points `ROLE_CONTEXT_PRESETS_FILE` at the fake fixture.
 - Delivery receipts live in ignored `private/review-<date>/`.
 
-## Operating checkpoint (2026-10-18)
+## Operating checkpoint (2026-12-02)
 
-- The 2026-10-14 audit repairs shipped on 2026-10-15; four more releases shipped on 2026-10-18 (current Production `cfa81af` or later). Inspect Git, provider state, and the ignored receipts in `private/review-<date>/` before asserting current synchronization or deployment state.
+- Production runs `d88bf82` or later (2026-12-02). Earlier delivery receipts live in ignored `private/review-<date>/`. Inspect Git and provider state before asserting current synchronization or deployment state.
+- `src/test/pii-scan.test.ts` blocks, by hash, every applied-for title and every pipeline employer name that is not already a public reference. When new applications enter the private pipeline or presets, add their hashes the same way (compute locally, never print or commit the value). A public title or label that legitimately matches gets an exact-line entry in `ALLOWED_LINE_HASHES`, not a removed hash.
 - Commit, push, and deployment each need Sam's request. Model-backed verification remains held. Biography additions were released by Sam on 2026-10-18 for true and context-appropriate signals.
 - `npm run eval:audit` is offline and included in the full test suite. Its checks cover telemetry filtering, referenced-project typechecking, fit-result and request validation, streaming cancellation, and the scheduled-refresh dependency gate.
 - Read ROADMAP.md for open proposals. `handoffs/` is empty when no session work is queued. A deterministic pass does not establish live model quality or submitted-PDF acceptance.

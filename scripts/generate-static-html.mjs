@@ -65,7 +65,7 @@ const pages = [
         heading: "Profile",
         paragraphs: [
           "Sam Rogers builds AI-enabled education, certification, assessment, and content systems that turn complex products into measurable human capability.",
-          "He founded PAICE.work PBC, a public benefit corporation, in 2025 to build AI-enabled measurement and education infrastructure, and is winding it down in December 2026.",
+          "He founded PAICE.work PBC, a public benefit corporation, in 2025 to build AI-enabled measurement and education infrastructure, and wound it down in December 2026.",
           "He also runs Snap Synapse LLC, an independent consulting practice of more than two decades behind technical enablement, certification, curriculum, media, and learning systems work for organizations including Google/YouTube, National 4-H Council, StrongLoop, Deloitte, Robert Half / Protiviti, Sunrun, and Convatec.",
         ],
       },

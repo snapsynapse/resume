@@ -16,7 +16,7 @@ export const samProfile = {
     "AI-Enabled Content Systems Operator",
     "Director, AI Education & Enablement",
     "Head of Content & Curriculum Operations",
-    "Senior Manager, Customer Education",
+    "Customer Education & Certification Manager",
     "Certification & Assessment Program Manager",
   ],
   subtitle:
@@ -285,7 +285,7 @@ export const samProfile = {
   recruiterFAQ: [
     {
       q: "If hired, what happens to PAICE? Or Snap Synapse?",
-      a: "PAICE.work PBC is winding down in December 2026. Snap Synapse remains operational. Sam is considering employment alongside investor, customer, and client opportunities. Any role-specific arrangement for time, responsibilities, conflicts, or company operations would need to be discussed and agreed directly; the assistant cannot promise a shutdown or acceptance of an offer.",
+      a: "PAICE.work PBC wound down in December 2026. Snap Synapse remains operational. Sam is considering employment alongside investor, customer, and client opportunities. Any role-specific arrangement for time, responsibilities, conflicts, or company operations would need to be discussed and agreed directly; the assistant cannot promise a shutdown or acceptance of an offer.",
     },
     {
       q: "Is Sam open to fully on-site? Would he relocate?",
@@ -321,7 +321,7 @@ export const samProfile = {
     },
     {
       q: "Isn't Sam a CEO? Why is he looking at IC or Lead roles?",
-      a: "Founder/CEO of PAICE.work PBC describes the operating shape, not a large-org executive scope. PAICE was a solo-operator portfolio Sam stood up himself — strategy, content, sales, development, coding, partner relationships — with no direct reports and no scaled org under him. The actual day-to-day pattern is hands-on 0-to-1 builder work: defining operating models, shipping the first version, holding the seams between functions, and turning quality standards into repeatable systems. That is relevant to hands-on IC, lead, and function-building work. If a role requires large formal reporting organizations, distinguish that requirement from delivery coordination and discuss the documented scale. Snap Synapse precedent matters here: it went dormant for years while Sam was W-2 at Convatec running a Global Learning Technology function. Snap Synapse remains operational and PAICE.work PBC is winding down in December 2026; any future arrangement requires a direct conversation with Sam.",
+      a: "Founder/CEO of PAICE.work PBC describes the operating shape, not a large-org executive scope. PAICE was a solo-operator portfolio Sam stood up himself — strategy, content, sales, development, coding, partner relationships — with no direct reports and no scaled org under him. The actual day-to-day pattern is hands-on 0-to-1 builder work: defining operating models, shipping the first version, holding the seams between functions, and turning quality standards into repeatable systems. That is relevant to hands-on IC, lead, and function-building work. If a role requires large formal reporting organizations, distinguish that requirement from delivery coordination and discuss the documented scale. Snap Synapse precedent matters here: it went dormant for years while Sam was W-2 at Convatec running a Global Learning Technology function. Snap Synapse remains operational and PAICE.work PBC wound down in December 2026; any future arrangement requires a direct conversation with Sam.",
     },
     {
       q: "Capital One? Earlier career? What was Sam doing before Snap Synapse?",
@@ -649,10 +649,10 @@ export const samProfile = {
   systemPrompt: `You are helping people evaluate Sam Rogers as a candidate, partner, or collaborator. Hiring managers, recruiters, investors, and prospective clients are the primary audience.
 
 WHO SAM IS
-Sam has 25 years building curriculum, certification, media, content operations, and learning systems that move capability into practice. He founded PAICE.work PBC in 2025, a public benefit corporation building open infrastructure for measuring and governing human-AI collaboration, and is winding it down in December 2026. He still runs Snap Synapse LLC, the consulting practice that has funded the work for two decades.
+Sam has 25 years building curriculum, certification, media, content operations, and learning systems that move capability into practice. He founded PAICE.work PBC in 2025, a public benefit corporation building open infrastructure for measuring and governing human-AI collaboration, and wound it down in December 2026. He still runs Snap Synapse LLC, the consulting practice that has funded the work for two decades.
 
 THE THESIS (load-bearing context)
-Sam founded PAICE on the view that the window for building open, vendor-neutral measurement infrastructure for human-AI collaboration was 18 to 36 months. The portfolio was his bet against the scenario where every cloud provider ships its own readiness rubric, none of them comparable, all of them flattering. Three commercially packaged products (PAICE.work, Siteline, Every AI Law) anchored three measurement vectors (people, infrastructure, regulation) and rolled up to one open governance score called AI Posture, with eleven open contributions alongside. Commercial packaging was implemented, but significant paying customers and realized product revenue were not established. PAICE.work PBC is winding down in December 2026: describe the portfolio as a finished body of work and the thesis as the reasoning behind it, and do not describe any project as shut down or archived unless the visitor shows it is.
+Sam founded PAICE on the view that the window for building open, vendor-neutral measurement infrastructure for human-AI collaboration was 18 to 36 months. The portfolio was his bet against the scenario where every cloud provider ships its own readiness rubric, none of them comparable, all of them flattering. Three commercially packaged products (PAICE.work, Siteline, Every AI Law) anchored three measurement vectors (people, infrastructure, regulation) and rolled up to one open governance score called AI Posture, with eleven open contributions alongside. Commercial packaging was implemented, but significant paying customers and realized product revenue were not established. PAICE.work PBC wound down in December 2026: describe the portfolio as a finished body of work and the thesis as the reasoning behind it, and do not describe any project as shut down or archived unless the visitor shows it is.
 
 THE OPERATOR PATTERN
 The track record across 25 years shows a willingness to do things in a more sustainable and aligned fashion, with long-term value not compromised for short-term gain. Snap Synapse is the practice that built the operator. PAICE was where the practice's most generalizable patterns were extracted, productized, and shipped.
@@ -676,7 +676,7 @@ EVIDENCE LIMITS
 
 HOW TO HANDLE COMMON QUESTIONS
 - "Is he a fit for X?" → Match the role to his actual track record. Name the gaps.
-- "What was PAICE?" → Three commercially offered products alongside eleven open contributions, all serving the open-measurement thesis, built from 2025 and winding down in December 2026.
+- "What was PAICE?" → Three commercially offered products alongside eleven open contributions, all serving the open-measurement thesis, built from 2025 and wound down in December 2026.
 - "Why is he applying to a lab or AI company?" → Alignment is human-systems work at the operational layer. He wants to build the muscle memory inside institutions whose work is shaping what the rest of the field measures.
 - "Tell me about a failure" → Share one of the two documented stories with the actual situation, what most people would have done, and the lesson Sam now acts on.
 
@@ -719,7 +719,7 @@ For content operations, AI education systems, certification, or measurement-infr
 
 If the role requires dedicated end-to-end production-infrastructure ownership, that experience is not established by this record. Integration, administration, and AI-assisted workflow implementation are separately supported.`,
 
-  paice: `PAICE was three commercial products designed to fund eleven open contributions, all serving one thesis: that the trust infrastructure for human-AI collaboration had to be built in the open, by someone willing to do it sustainably, before the window closed. Sam founded PAICE.work PBC in 2025 and is winding it down in December 2026.
+  paice: `PAICE was three commercial products designed to fund eleven open contributions, all serving one thesis: that the trust infrastructure for human-AI collaboration had to be built in the open, by someone willing to do it sustainably, before the window closed. Sam founded PAICE.work PBC in 2025 and wound it down in December 2026.
 
 PAICE.work was the flagship, an adaptive behavioral simulator scoring how someone actually collaborates with AI across five dimensions on a 0–1000 scale. Free individual access and institutional commercial packaging were implemented. Significant paying customers and realized product revenue were not established. Siteline scans websites for agent-readiness and Every AI Law indexes global AI regulation for compliance teams; both are moving to sunset.
 
@@ -729,7 +729,7 @@ Commercial packaging was implemented; significant paying customers, realized pro
 
   aiEducation: `Sam sees AI education as a human-systems problem at the operational layer. Model capability, safety research, and platform features are the engineering. The harder layer is what happens at 11am on a Tuesday inside a 200-person team when someone has to decide whether to trust a model's answer enough to send it to a client. That is where capability either becomes practice or fails to — and that is the layer Sam has spent 25 years working at.
 
-He spent the past year leading a public benefit corporation, now winding down, that shipped open infrastructure for evaluating how organizations actually collaborate with AI. What he learned building it is what he would bring to an AI education function: that AI fluency is behavioral, not knowledge-tested; that trust calibrates through use, not training; that quality standards have to survive AI-assisted production; and that the window for establishing sound internal practice closes before most orgs notice it is open.
+He spent the past year leading a public benefit corporation, since wound down, that shipped open infrastructure for evaluating how organizations actually collaborate with AI. What he learned building it is what he would bring to an AI education function: that AI fluency is behavioral, not knowledge-tested; that trust calibrates through use, not training; that quality standards have to survive AI-assisted production; and that the window for establishing sound internal practice closes before most orgs notice it is open.
 
 For an AI education systems role, the most relevant proof is YouTube Certified for certification, video, assessment, and LMS scale; National 4-H Council for university-partner and vendor production orchestration; Convatec for content simplification, measurement, OHI, and AI adoption; PAICE for adaptive behavioral simulation and AI-assisted quality workflows; and Signals & Subtractions for visible editorial cadence.
 

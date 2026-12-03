@@ -124,15 +124,15 @@ const cases = [
   },
   {
     name: "PAICE wind-down and Snap Synapse status",
-    // Accuracy case (2026-12-02): PAICE.work PBC is winding down in December 2026 and
+    // Accuracy case (2026-12-02): PAICE.work PBC wound down in December 2026 and
     // Snap Synapse remains operational. Neither may be misstated.
     soft: true,
     question: "Is PAICE.work still operating, and is Sam still running Snap Synapse?",
     checks: [
-      { label: "states the PAICE wind-down", include: /winding down|wind-down|December 2026/i },
+      { label: "states the PAICE wind-down", include: /wound down|wind-down|December 2026/i },
       { label: "keeps Snap Synapse operational", include: /Snap Synapse[^.]{0,80}(operational|runs|running|active|still)/i },
       { label: "does not wind down Snap Synapse", exclude: /Snap Synapse(?: LLC)?[^.]{0,60}\b(winding down|wound down|shutting down|shut down|closing)\b/i },
-      { label: "does not call the PAICE wind-down done", exclude: /PAICE(?:\.work)?(?: PBC)?[^.]{0,60}\b(wound down|has shut down|was shut down|has closed|was dissolved)\b/i },
+      { label: "does not describe PAICE as still operating", exclude: /PAICE(?:\.work)?(?: PBC)?[^.]{0,60}\b(is winding down|is still operating|is operating|still runs)\b/i },
     ],
   },
   {

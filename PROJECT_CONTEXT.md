@@ -24,7 +24,9 @@ Documentation is deliberately dense, precise, and non-promotional — favors bou
 
 ## Current status
 
-As of 2026-10-18, Production runs `cfa81af` and the suite is 29 test files and 380 tests, all passing. That day's releases added the availability update, confirmed training evidence, the 1200x630 social card, the applied-title-only hero on application links, a cookieless `page_viewed` count with a `tailored` boolean, and the 2x2 hero evidence grid.
+As of 2026-12-02, Production runs `d88bf82` or later and the suite is 33 test files and about 425 tests, all passing. Releases on 2026-12-01 and 2026-12-02 added the per-target operating-fit block, the At a glance strip, a customer-education target, a 15-minute booking button, a shorter recruiter path in the Decision Brief, accuracy guards for Sam's 2026-12 rulings, and `npm run csp:rotate`. The PII scan blocks, by hash, every applied-for title and every employer name in the private pipeline that is not already a public client, tool, or provider reference.
+
+Earlier: on 2026-10-18, Production ran `cfa81af` with 380 tests. Those releases added the availability update, confirmed training evidence, the 1200x630 social card, the applied-title-only hero on application links, a cookieless `page_viewed` count with a `tailored` boolean, and the 2x2 hero evidence grid.
 
 History: the audit repairs shipped at `ca151d25d3b05017b18679a6c2fe6298ceab07e1` on 2026-10-15. Exact-head CI then passed 370 tests and all deterministic gates; production GET-only acceptance matched 33 build files and verified routes, public contexts, headers, and API method guards. The owning receipt is ignored `private/review-2026-10-15/audit-release/production-delivery.json`; `ops/audit-mitigations-2026-10-14.md` preserves the preceding local repair checkpoint. Inspect Git and provider state before asserting present synchronization or deployment identity. The scheduled usage refresh enforces the dependency audit before publishing.
 

@@ -46,8 +46,8 @@ function linesMatching(pattern: RegExp, files: string[]): string[] {
 }
 
 describe("PAICE wind-down accuracy", () => {
-  // PAICE.work PBC winds down in December 2026. What Sam built there is past tense; the
-  // company itself is "winding down" until the wind-down is actually done.
+  // Sam's ruling (2026-12-02): PAICE.work PBC wound down in December 2026. Everything about
+  // PAICE is past tense, including the company itself.
   it.each([
     ["present-tense building", /currently builds[^.]*PAICE/i],
     ["present-tense running", /already running PAICE|\brunning PAICE|\bruns PAICE/i],
@@ -57,9 +57,9 @@ describe("PAICE wind-down accuracy", () => {
     expect(linesMatching(pattern, currentFactSurfaces)).toEqual([]);
   });
 
-  it("does not describe the PAICE.work PBC wind-down as already done", () => {
-    const done = /PAICE(?:\.work)?(?: PBC)?[^.]{0,60}\b(?:wound down|has shut down|was shut down|has closed|was dissolved|has been dissolved)\b/i;
-    expect(linesMatching(done, currentFactSurfaces)).toEqual([]);
+  it("does not describe the PAICE.work PBC wind-down as still in progress", () => {
+    const ongoing = /PAICE(?:\.work)?(?: PBC)?[^.]{0,60}\b(?:is winding|winding (?:it )?down in|now winding down)\b|winding (?:it )?down in December 2026/i;
+    expect(linesMatching(ongoing, currentFactSurfaces)).toEqual([]);
   });
 
   it("never describes Snap Synapse as winding down", () => {
@@ -69,9 +69,9 @@ describe("PAICE wind-down accuracy", () => {
 
   it("states the wind-down where the assistant and fit analysis read it", () => {
     for (const file of ["api/recruiter-guidance.ts", "api/analyze-fit.ts"]) {
-      expect(read(file), file).toMatch(/winding (?:it )?down in December 2026/);
+      expect(read(file), file).toMatch(/wound (?:it )?down in December 2026/);
     }
-    expect(samProfile.systemPrompt).toMatch(/PAICE\.work PBC is winding down in December 2026/);
+    expect(samProfile.systemPrompt).toMatch(/PAICE\.work PBC wound down in December 2026/);
   });
 });
 

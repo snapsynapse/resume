@@ -18,7 +18,7 @@ The tailored two-page resume is the application input. This shared site is the d
 
 ## Who this site is about
 
-Sam Rogers has 25 years building curriculum, certification, media, content operations, and learning systems that move capability into practice. He founded PAICE.work PBC, a public benefit corporation that built AI-enabled assessment and enablement infrastructure from 2025 and is winding down in December 2026, and he runs Snap Synapse LLC as an independent consulting practice of more than two decades. The consulting work covers technical enablement, certification, curriculum, media, content operations, AI workflow quality, and learning systems for organizations including Google/YouTube, National 4-H Council, StrongLoop, Deloitte, Robert Half / Protiviti, Sunrun, and Convatec.
+Sam Rogers has 25 years building curriculum, certification, media, content operations, and learning systems that move capability into practice. He founded PAICE.work PBC, a public benefit corporation that built AI-enabled assessment and enablement infrastructure from 2025 and wound down in December 2026, and he runs Snap Synapse LLC as an independent consulting practice of more than two decades. The consulting work covers technical enablement, certification, curriculum, media, content operations, AI workflow quality, and learning systems for organizations including Google/YouTube, National 4-H Council, StrongLoop, Deloitte, Robert Half / Protiviti, Sunrun, and Convatec.
 
 ## Why roles now
 

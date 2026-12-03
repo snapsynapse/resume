@@ -69,7 +69,7 @@ describe("API validation", () => {
     for (const prompt of [chatPrompt, fitPrompt]) {
       expect(prompt).toContain("Assess responsibilities and required evidence, not title prestige");
       expect(prompt).toContain("Snap Synapse remains operational");
-      expect(prompt).toContain("PAICE.work PBC is winding down in December 2026");
+      expect(prompt).toContain("PAICE.work PBC wound down in December 2026");
       expect(prompt).toContain("Willingness, start date, exclusivity");
       expect(prompt).toContain("Missing evidence is unknown");
       expect(prompt).not.toContain("pretending the window isn't closing");
