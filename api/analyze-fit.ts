@@ -121,7 +121,7 @@ ${skillsSummary}
 
 ${aiUsageSummary}
 
-THESIS: Sam founded PAICE.work PBC in 2025 and is winding it down in December 2026; he runs Snap Synapse LLC. 25 years building curriculum, certification, media, content operations, and learning systems that move capability into practice. Built AI-enabled assessment and enablement infrastructure for human-AI collaboration. Best suited to senior lead and builder/operator roles where content operations, AI education, workflow quality, certification, assessment, and learning measurement become durable operating systems.
+THESIS: Sam founded PAICE.work PBC in 2025 and wound it down in December 2026; he runs Snap Synapse LLC. 25 years building curriculum, certification, media, content operations, and learning systems that move capability into practice. Built AI-enabled assessment and enablement infrastructure for human-AI collaboration. Best suited to senior lead and builder/operator roles where content operations, AI education, workflow quality, certification, assessment, and learning measurement become durable operating systems.
 
 EVIDENCE LANES (strengths to consider when scoring the verdict):
 - Strongest documented role families: content operations; customer education systems; AI education systems; curriculum production systems; certification and learning measurement; content portfolio governance; knowledge management and discoverability; developer education; adaptive / interactive learning products; partner / ecosystem / technical-partner education; founding or 0-to-1 program roles for products Sam can credibly teach.

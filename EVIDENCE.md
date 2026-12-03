@@ -101,7 +101,7 @@ Two handling rules apply anywhere this artifact is cited on this site:
 | Gap | Why it is stated |
 |---|---|
 | Deep production infrastructure engineering ownership | Sam uses AI-assisted development and technical architecture judgment, but he is not positioning himself as the senior engineer who owns production infrastructure end to end. |
-| Institutional fundraising track record | PAICE.work PBC was a founder-led public benefit corporation and is winding down in December 2026; no institutional funding round was closed. |
+| Institutional fundraising track record | PAICE.work PBC was a founder-led public benefit corporation and wound down in December 2026; no institutional funding round was closed. |
 | A software engineer title, or modern team software engineering practice | Sam has code-facing work since 2001 (see [Code-facing work](#code-facing-work)) but has never held a software engineer title. The 2001 to 2007 work predates modern team practice, and his recent engineering is solo portfolio work: the evidence is the public repositories with their tests and CI, not a benchmark against a team. Replaced on 2026-12-01 the earlier gap "software engineering on learning platforms beyond configuration, administration, and integration", which the Capital One code work contradicted. |
 | Formal direct-report scale | Sam completed the hiring, goal-setting, coaching, development-planning, and formal-review cycle for two Convatec direct reports. Broader partner, vendor, delivery-team, and cross-functional leadership is substantial but separately labeled. |
 
