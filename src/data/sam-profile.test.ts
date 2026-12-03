@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { demoResponses, samProfile } from "./sam-profile";
 import { aiUsageSnapshot } from "./ai-usage-snapshot";
+import { targetPresets } from "@/lib/role-context";
 
 describe("samProfile role positioning", () => {
   it("keeps the default role positioning employer-neutral", () => {
@@ -20,7 +21,8 @@ describe("samProfile role positioning", () => {
 
   it("keeps the AI education demo response employer-neutral", () => {
     expect(demoResponses.aiEducation).not.toMatch(/Anthropic|Claude|constitutional/i);
-    expect(demoResponses).not.toHaveProperty("anthropic");
+    const targetKeys = new Set<string>(Object.values(targetPresets).map((preset) => preset.demoResponseKey));
+    expect(Object.keys(demoResponses).filter((key) => !["default", "paice", "failure"].includes(key) && !targetKeys.has(key))).toEqual([]);
   });
 
   it("keeps employer-specific context out of the default system prompt", () => {

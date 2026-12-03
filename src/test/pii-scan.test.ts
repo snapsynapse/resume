@@ -136,6 +136,29 @@ const SHAPE_PATTERNS: ShapePattern[] = [
 // Do not commit the literal alongside the hash.
 
 const BLOCKED_LITERAL_HASHES = new Set<string>([
+  // Backfilled 2026-12-02: every pipeline employer name that does not already appear on a
+  // public surface as a client, tool, or provider reference, plus retired target-key slugs.
+  "8e3f5e915594cdb4ef687b3c65e4706ffa0abefadc91934f0add9ce4570e4700",
+  "2894a4ec5dd0f105fba9bc8192042285b23e2e42cacb79133435a4fd2eaa01b5",
+  "ec99ce30dc2316d9362882f1588cd4b034a332f82641e9cb773f61306151f9de",
+  "e214fdf90c1468b95bee38c2a584e4fad2814619d8c92dd2a6c30eec0adcfa73",
+  "04ab4cf5826130b16024008488b9dbaf1069eeb2bffb23f5f8720c8f75ddea68",
+  "9bdb70301490848088357655e73b821dc34aedf2f7d5a8ef596248767e6531a2",
+  "c9fd53f3265ef99703dc177a8a07849da6c3797fd3cb7992d3b800fc47c65b05",
+  "53b69ef92c836777382b9551b7f44ec0ccbd1ebe0f643a15b3df206465e6adbc",
+  "9d96d9d5b1addd7e7e6119a23b1e5b5f68545312bfecb21d1cdc6af22b8628b8",
+  "670d6bd161a7255a9c23a3439ce370ff93edafea7702274bd82ac03186e9581e",
+  "297e057d5c1d7e4406ffa82c00cebc602a13e7e040db4e7c4f4e8c5c1bb5bb29",
+  "c6d23c17cfe50d9bfa8351ca2141f9ee4e9e09fe8a8daa89c350514c1b808f76",
+  "8c6e8e8b9a0eb98305639756502e98756b16f2ee31ce90c2df072ca2e354ec08",
+  "e73b79a0b10f8cdb6ac7dbe4c0a5e25776e1148784b86cf98f7d6719d472af69",
+  "96eebba49dbbf422d245f02290f9d4ed0eb02da9daa6bbceefb162800ff42481",
+  "7331374f7091259f57ba778220a7b53e74277f71e603205aaca793aa10f7596c",
+  "dfff30d188055f20aaa1610f29102805528465bbad91709ded764e8899f5ad2b",
+  "9e70c1f6c84aaf4ba04c92f9e53179e40e2fc074442b356e5bbfbde3ab9adec7",
+  "1c3abc98ce4f7a01d369c124415bda7c3da2519822c3ba7df1e863c4f312753e",
+  "6439e11f08d1beb4c428ac21af60f589d4159799e1443d899d4578116aeacacf",
+  "80c2cf6c838c5e6821c887ac50c93bb373c846b6446fad57335ca775f1fd2a11",
   // Backfilled 2026-12-02: every applied-for title in the private pipeline, open or closed,
   // so a retired pursuit's title cannot come back as public hero copy.
   "d4b4ead3e797bf06cfa8317fd3d0b006a7463885283558cc34b048de7c8b46d2",

@@ -122,13 +122,6 @@ const outdatedSolicitationPatterns = [
   /cal\.com\/paice/i,
 ];
 
-// Retired target keys. Retired applied-for titles are blocked by hash in pii-scan.test.ts.
-const outdatedAnthropicRolePatterns = [
-  /anthropic-leadtd/i,
-  /anthropic-certdev/i,
-  /anthropic-applied/i,
-];
-
 const guideContractMutations: Array<[string, (guide: string) => string]> = [
   ["missing metadata close", (guide) => guide.replace("[/assistant-guide-metadata]", "")],
   ["empty duplicate metadata field", (guide) => guide.replace("profile-version: 0.4.0", "profile-version: 0.4.0\nprofile-version:")],
@@ -198,7 +191,7 @@ describe("public resume surfaces", () => {
   it.each(defaultPublicPositioningFiles)("keeps default public artifacts employer-neutral in %s", (file) => {
     const content = readFileSync(join(root, file), "utf8");
 
-    expect(content).not.toMatch(/Anthropic.*Head of Content|OpenAI.*Customer Education/i);
+    expect(content).not.toMatch(/\?(?:company|for)=[a-z0-9-]+/i);
   });
 
   it("keeps employer application content out of the public role-context module", () => {
@@ -273,12 +266,7 @@ describe("public resume surfaces", () => {
     );
   });
 
-  it.each(activePositioningFiles)("does not revive old Anthropic role targets in %s", (file) => {
-    const content = readFileSync(join(root, file), "utf8");
-    for (const pattern of outdatedAnthropicRolePatterns) {
-      expect(content).not.toMatch(pattern);
-    }
-  });
+  // Retired target keys and applied-for titles are blocked repo-wide by hash in pii-scan.test.ts.
 
   it("does not send exact text-derived length telemetry keys", () => {
     for (const file of analyticsSourceFiles) {
