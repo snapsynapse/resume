@@ -16,11 +16,16 @@ name: Live API eval
 on:
   deployment_status:
 
+# Read-only token: the job only checks out the repo and calls the live site.
+permissions: {}
+
 jobs:
   live-eval:
     # Only on a successful Production deploy.
     if: github.event.deployment_status.state == 'success' && github.event.deployment_status.environment == 'Production'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     env:
       EVAL_BASE_URL: ${{ vars.EVAL_BASE_URL || 'https://resume.sam-rogers.com' }}
       # Employer-specific prompt-boundary cases live outside the repo (README "Target and
