@@ -123,11 +123,25 @@ const expectedRateLimits = new Map([
   [
     "/api/chat",
     [
-      { window: "60 s", max_requests: 5 },
-      { window: "1 h", max_requests: 50 },
+      { window: "60 s", max_requests: 5, scope: "per_client" },
+      { window: "1 h", max_requests: 50, scope: "per_client" },
+      { window: "1 h", max_requests: 600, scope: "all_clients" },
     ],
   ],
-  ["/api/analyze-fit", [{ window: "1 h", max_requests: 10 }]],
+  [
+    "/api/analyze-fit",
+    [
+      { window: "1 h", max_requests: 10, scope: "per_client" },
+      { window: "1 h", max_requests: 100, scope: "all_clients" },
+    ],
+  ],
+  ["/api/role-context", [{ window: "60 s", max_requests: 30, scope: "per_client" }]],
+]);
+// The AI-backed POST endpoints fail closed in production; the zero-cost lookup fails open.
+const expectedMissingConfig = new Map([
+  ["/api/chat", "fail_open_local_dev_fail_closed_production"],
+  ["/api/analyze-fit", "fail_open_local_dev_fail_closed_production"],
+  ["/api/role-context", "fail_open"],
 ]);
 
 for (const endpoint of apiManifest.endpoints ?? []) {
@@ -149,8 +163,11 @@ for (const endpoint of apiManifest.endpoints ?? []) {
       fail(`api-manifest.json: ${endpoint.path} missing required env ${envName}`);
     }
   }
-  if (rateLimit.missing_config_behavior !== "fail_open_local_dev_fail_closed_production") {
-    fail(`api-manifest.json: ${endpoint.path} must disclose fail_open_local_dev_fail_closed_production`);
+  if (rateLimit.missing_config_behavior !== expectedMissingConfig.get(endpoint.path)) {
+    fail(`api-manifest.json: ${endpoint.path} must disclose ${expectedMissingConfig.get(endpoint.path)}`);
+  }
+  if (!(rateLimit.limits ?? []).some((limit) => limit.scope === "all_clients") && endpoint.method === "POST") {
+    fail(`api-manifest.json: ${endpoint.path} must publish an all_clients ceiling`);
   }
   const actualLimits = JSON.stringify(rateLimit.limits ?? []);
   if (actualLimits !== JSON.stringify(expected)) {

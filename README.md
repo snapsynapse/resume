@@ -196,7 +196,7 @@ This is a public resume site, not an enterprise system. The security posture is 
 Controls include:
 - CSP, `nosniff`, referrer policy, permissions policy, and frame-ancestor restrictions in `vercel.json`.
 - `Cache-Control: no-store` on API responses.
-- API rate limiting: burst and sustained windows on chat, a sustained window on fit analysis.
+- API rate limiting: burst and sustained per-client windows on chat, a sustained per-client window on fit analysis, an all-clients hourly ceiling on each AI endpoint that caps total spend across every address, and a per-client window on the role-context lookup.
 - Production fail-closed behavior when rate limiting is not configured.
 - Structured fit-analysis schema with bounded verdict values.
 - Prompt-boundary tests for private information, false credentials, sensitive job material, production-infrastructure overclaiming, role-positioning drift, and JD prompt injection.
@@ -255,7 +255,7 @@ Optional rate limiting:
 UPSTASH_REDIS_REST_URL=
 UPSTASH_REDIS_REST_TOKEN=
 ```
-Without Upstash, the API routes run locally but skip rate limiting. In production, missing Upstash configuration fails closed with HTTP 503 so public endpoints do not run without cost controls.
+Without Upstash, the API routes run locally but skip rate limiting. In production, missing Upstash configuration fails closed with HTTP 503 on the AI-backed endpoints so they do not run without cost controls. The zero-cost `/api/role-context` lookup fails open. Limit values live in `api/limit-specs.ts`; `/api/limits` and `public/api-manifest.json` publish the same values and the build checks the manifest against them.
 Optional employer application presets (server-side only, never `VITE_`-prefixed):
 ```sh
 ROLE_CONTEXT_PRESETS=

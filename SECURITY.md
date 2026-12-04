@@ -20,7 +20,7 @@ Please include:
 | `/api/chat` | Answer questions about Sam Rogers' resume, evidence, gaps, and role fit. | None | Chat messages and optional role context. | No intentional storage by this app. |
 | `/api/analyze-fit` | Compare a pasted job description against Sam's profile. | None | Pasted job description. | No intentional storage by this app. |
 | `/api/limits` | Publish machine-readable API limit discovery. | None | None. | No user-submitted data. |
-| `/api/role-context` | Return the public-safe part of a tailored application context for a `company` and `target` pair. | None | Two URL query parameters. | Nothing stored; no-store response. |
+| `/api/role-context` | Return the public-safe part of a tailored application context for a `company` and `target` pair. | None | Two URL query parameters. | Nothing stored; no-store response. Per-client rate limit. |
 
 The two AI-backed endpoints send user-supplied text to the configured cloud LLM provider for analysis. The current production provider is Anthropic. Visitors should not submit confidential, proprietary, regulated, or unreleased role data.
 
@@ -36,8 +36,9 @@ The scanner ([src/lib/jd-review.ts](src/lib/jd-review.ts)) is deterministic and 
 - API keys are server-side only and must never use a `VITE_` prefix.
 - Request bodies are bounded by character limits before upstream model calls.
 - Chat history is capped at 20 messages per request.
-- Rate limiting uses Upstash Redis when configured.
-- Production fails closed with HTTP 503 if Upstash rate-limit configuration is missing.
+- Rate limiting uses Upstash Redis when configured. Each AI-backed endpoint enforces per-client windows and one all-clients ceiling (600 chat requests and 100 fit requests per hour, keyed on a fixed identifier), so total upstream spend is capped however many client addresses an abuser rotates through. Per-client windows are checked first, so one abusive client is throttled on its own key before it draws down the shared window.
+- `/api/role-context` enforces a per-client window of 30 lookups per minute. The lookup is free and holds no prompt text, so it fails open when the limiter is missing or unavailable rather than taking tailored links down.
+- Production fails closed with HTTP 503 if Upstash rate-limit configuration is missing for the AI-backed endpoints.
 - Non-success API responses follow [Graceful Boundaries](https://gracefulboundaries.dev/) Level 2. They include `error`, `detail`, and `why`; 429 responses also include `limit` and `retryAfterSeconds`; `/api/limits` publishes discovery metadata.
 - `/.well-known/assistant-guide.txt` follows [GuideCheck](https://guidecheck.org/) Level 3 for human-verifiable assistant instructions, approval gates, and sensitive-context handling.
 - API responses set `Cache-Control: no-store` and `X-Content-Type-Options: nosniff`.
@@ -59,7 +60,7 @@ A tailored link carries `?company=<key>&target=<target>`. What happens to those 
 - `/api/chat`: receives the same selection in the request body, resolves it server-side, and folds the entry's prompt delta into the system prompt. The prompt delta, requisition id, and posting URL never reach the browser. The prompt delta, like all chat content, is sent to the cloud LLM provider, so it must contain only material that would be acceptable if disclosed.
 - Nothing about the selection is persisted by this app. The parameters are positioning selectors for the reader, not identifiers.
 
-Residual: the `company` key space is enumerable in principle. Guessing a real key reveals that a preset exists for that employer, and its public-safe fields, nothing more. The endpoint returns the same shape and status for real and unknown keys, does not list keys, and holds no prompt text, so the exposure from a correct guess is bounded to what the tailored link's intended reader already sees.
+Residual: the `company` key space is enumerable in principle. Guessing a real key reveals that a preset exists for that employer, and its public-safe fields, nothing more. The endpoint returns the same shape and status for real and unknown keys, does not list keys, and holds no prompt text, so the exposure from a correct guess is bounded to what the tailored link's intended reader already sees. The per-client window on the lookup (30 per minute) makes a dictionary pass slow rather than impossible; a key that must not be guessable should carry a random suffix.
 
 ## Reveal-resistant PII evals
 

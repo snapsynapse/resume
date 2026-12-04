@@ -890,3 +890,160 @@ describe("chat rate limiter outage posture", () => {
     warn.mockRestore();
   });
 });
+
+// Both AI endpoints share one all-clients window on top of the per-client windows.
+// The limiter mock records which key each window was asked about, so the tests can
+// prove the global window is keyed on a fixed identifier and checked after the
+// per-client windows.
+describe("all-clients ceiling", () => {
+  const envKeys = [
+    "UPSTASH_REDIS_REST_URL",
+    "UPSTASH_REDIS_REST_TOKEN",
+    "NODE_ENV",
+    "VERCEL_ENV",
+    "ANTHROPIC_API_KEY",
+  ] as const;
+  const savedEnv: Record<string, string | undefined> = {};
+
+  beforeEach(() => {
+    for (const k of envKeys) savedEnv[k] = process.env[k];
+    vi.resetModules();
+    process.env.UPSTASH_REDIS_REST_URL = "https://example.upstash.io";
+    process.env.UPSTASH_REDIS_REST_TOKEN = "token";
+    process.env.ANTHROPIC_API_KEY = "test-key";
+    process.env.NODE_ENV = "production";
+  });
+
+  afterEach(() => {
+    for (const k of envKeys) {
+      if (savedEnv[k] === undefined) delete process.env[k];
+      else process.env[k] = savedEnv[k];
+    }
+    vi.resetModules();
+    vi.clearAllMocks();
+  });
+
+  type Decision = { success: boolean; reset: number };
+  // decide(prefix, key) answers each window; calls records every (prefix, key) pair.
+  async function loadWithLimiter(decide: (prefix: string, key: string) => Decision) {
+    const calls: Array<[string, string]> = [];
+    vi.doMock("@upstash/redis", () => ({ Redis: { fromEnv: () => ({}) } }));
+    vi.doMock("@upstash/ratelimit", () => ({
+      Ratelimit: class {
+        prefix: string;
+        constructor(opts: { prefix: string }) {
+          this.prefix = opts.prefix;
+        }
+        static slidingWindow() {
+          return {};
+        }
+        limit = async (key: string) => {
+          calls.push([this.prefix, key]);
+          return decide(this.prefix, key);
+        };
+      },
+    }));
+    const chat = await import("../../api/chat");
+    const fit = await import("../../api/analyze-fit");
+    const roleContext = await import("../../api/role-context");
+    return { chat: chat.handleChatRequest, fit: fit.handleAnalyzeFitRequest, roleContext: roleContext.handleRoleContextRequest, calls };
+  }
+
+  const ok = { success: true, reset: Date.now() + 1000 };
+  const chatReq = () =>
+    new Request("https://sam-rogers.com/api/chat", {
+      method: "POST",
+      headers: { "x-forwarded-for": "198.51.100.7" },
+      body: JSON.stringify({ messages: [{ role: "user", content: "hi there" }] }),
+    });
+  const fitReq = () =>
+    new Request("https://sam-rogers.com/api/analyze-fit", {
+      method: "POST",
+      headers: { "x-forwarded-for": "198.51.100.7" },
+      body: JSON.stringify({ jobDescription: "A role that needs certification design, assessment, and learning measurement systems." }),
+    });
+
+  it("keys the global window on a fixed identifier, not the client address", async () => {
+    anthropicMocks.stream.mockReturnValue((async function* () {})());
+    const { chat, calls } = await loadWithLimiter(() => ok);
+    const res = await chat(chatReq());
+    expect(res.status).toBe(200);
+    expect(calls).toEqual([
+      ["rl:burst", "198.51.100.7"],
+      ["rl:hour", "198.51.100.7"],
+      ["rl:chat-global", "all-clients"],
+    ]);
+  });
+
+  it("returns 429 naming the shared ceiling when only the global chat window is exhausted", async () => {
+    const { chat } = await loadWithLimiter((prefix) =>
+      prefix === "rl:chat-global" ? { success: false, reset: Date.now() + 1800_000 } : ok,
+    );
+    const res = await chat(chatReq());
+    expect(res.status).toBe(429);
+    const body = await res.json();
+    expect(body.error).toBe("rate_limited");
+    expect(body.limit).toMatch(/600 requests per 1 hour .* across all clients/);
+    expect(body.retryAfterSeconds).toBeGreaterThan(0);
+    expect(res.headers.get("Retry-After")).toBe(String(body.retryAfterSeconds));
+    expect(anthropicMocks.stream).not.toHaveBeenCalled();
+  });
+
+  it("reports the per-client window, not the shared one, when both are exhausted", async () => {
+    const { chat } = await loadWithLimiter((prefix) =>
+      prefix === "rl:burst" || prefix === "rl:chat-global"
+        ? { success: false, reset: Date.now() + 30_000 }
+        : ok,
+    );
+    const res = await chat(chatReq());
+    expect(res.status).toBe(429);
+    await expect(res.json()).resolves.toMatchObject({
+      limit: "5 requests per 60 seconds for /api/chat.",
+    });
+  });
+
+  it("caps fit assessments across all clients", async () => {
+    const { fit, calls } = await loadWithLimiter((prefix) =>
+      prefix === "rl:fit-global" ? { success: false, reset: Date.now() + 60_000 } : ok,
+    );
+    const res = await fit(fitReq());
+    expect(res.status).toBe(429);
+    await expect(res.json()).resolves.toMatchObject({
+      limit: "100 requests per 1 hour for /api/analyze-fit across all clients.",
+    });
+    expect(calls).toEqual([
+      ["rl:fit", "198.51.100.7"],
+      ["rl:fit-global", "all-clients"],
+    ]);
+    expect(anthropicMocks.create).not.toHaveBeenCalled();
+  });
+
+  it("rate-limits /api/role-context per client and fails open when the limiter is down", async () => {
+    const limited = await loadWithLimiter(() => ({ success: false, reset: Date.now() + 10_000 }));
+    const res = await limited.roleContext(
+      new Request("https://sam-rogers.com/api/role-context?target=content-ops", {
+        method: "GET",
+        headers: { "x-forwarded-for": "198.51.100.7" },
+      }),
+    );
+    expect(res.status).toBe(429);
+    await expect(res.json()).resolves.toMatchObject({
+      limit: "30 requests per 60 seconds for /api/role-context.",
+    });
+    expect(limited.calls).toEqual([["rl:role-context", "198.51.100.7"]]);
+
+    vi.resetModules();
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const broken = await loadWithLimiter(() => {
+      throw new Error("redis down");
+    });
+    const open = await broken.roleContext(
+      new Request("https://sam-rogers.com/api/role-context?target=content-ops", { method: "GET" }),
+    );
+    expect(open.status).toBe(200);
+    await expect(open.json()).resolves.toMatchObject({ selection: { target: "content-ops" } });
+    expect(warn).toHaveBeenCalled();
+    warn.mockRestore();
+  });
+});
+

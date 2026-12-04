@@ -7,7 +7,8 @@
       "url": "https://gracefulboundaries.dev/",
       "conformance_level": 2,
       "limits_discovery": "https://resume.sam-rogers.com/api/limits",
-      "maintainer_note": "Sam Rogers authored and maintains the Graceful Boundaries specification."
+      "maintainer_note": "Sam Rogers authored and maintains the Graceful Boundaries specification.",
+      "ceiling_note": "Each AI-backed endpoint carries an all_clients window keyed on a fixed identifier, so total requests are capped regardless of how many client addresses are in use."
     },
     "guidecheck": {
       "url": "https://guidecheck.org/",
@@ -34,10 +35,23 @@
     {
       "path": "/api/role-context",
       "method": "GET",
-      "purpose": "Return the public-safe part of a tailored application context for a company and target query pair (`for` and `role` accepted as aliases): selection, labels, hero titles (the applied-for title alone when an application matches), status, suggested questions, source role, and location context. Prompt context never leaves the server. An unknown key returns the same target-only context as a typo, so the endpoint does not enumerate employers. The parameters are reader-facing positioning selectors, not identifiers; nothing is logged or stored.",
+      "purpose": "Return the public-safe part of a tailored application context for a company and target query pair (`for` and `role` accepted as aliases): selection, labels, hero titles (the applied-for title alone when an application matches), status, suggested questions, source role, and location context. Prompt context never leaves the server. An unknown key returns the same target-only context as a typo, so the endpoint does not enumerate employers. The parameters are reader-facing positioning selectors, not identifiers; nothing is logged or stored. A per-client window slows dictionary guessing of company keys.",
       "authentication": "none",
       "rate_limit": {
-        "enabled": "none"
+        "enabled": "conditional",
+        "provider": "Upstash Redis",
+        "required_env": [
+          "UPSTASH_REDIS_REST_URL",
+          "UPSTASH_REDIS_REST_TOKEN"
+        ],
+        "limits": [
+          {
+            "window": "60 s",
+            "max_requests": 30,
+            "scope": "per_client"
+          }
+        ],
+        "missing_config_behavior": "fail_open"
       },
       "intended_client": "interactive resume UI"
     },
@@ -56,11 +70,18 @@
         "limits": [
           {
             "window": "60 s",
-            "max_requests": 5
+            "max_requests": 5,
+            "scope": "per_client"
           },
           {
             "window": "1 h",
-            "max_requests": 50
+            "max_requests": 50,
+            "scope": "per_client"
+          },
+          {
+            "window": "1 h",
+            "max_requests": 600,
+            "scope": "all_clients"
           }
         ],
         "missing_config_behavior": "fail_open_local_dev_fail_closed_production"
@@ -82,7 +103,13 @@
         "limits": [
           {
             "window": "1 h",
-            "max_requests": 10
+            "max_requests": 10,
+            "scope": "per_client"
+          },
+          {
+            "window": "1 h",
+            "max_requests": 100,
+            "scope": "all_clients"
           }
         ],
         "missing_config_behavior": "fail_open_local_dev_fail_closed_production"

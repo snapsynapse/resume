@@ -1,7 +1,5 @@
 import { recruiterGuidance } from "./recruiter-guidance.js";
 import Anthropic from "@anthropic-ai/sdk";
-import { Ratelimit } from "@upstash/ratelimit";
-import { Redis } from "@upstash/redis";
 import { samProfile } from "../src/data/sam-profile.js";
 import {
   composeRoleContext,
@@ -19,39 +17,15 @@ import {
   missingAnthropicConfigResponse,
   missingRateLimitConfigResponse,
 } from "./config.js";
+import { boundaryResponse, rateLimitResponse } from "./boundaries.js";
+import { createLimiters, enforceLimiters } from "./rate-limit.js";
+import { CHAT_LIMITS } from "./limit-specs.js";
+import { withVercelAdapter } from "./vercel-adapter.js";
 
 const MAX_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 8000;
-import { boundaryResponse, rateLimitResponse } from "./boundaries.js";
-import { withVercelAdapter } from "./vercel-adapter.js";
 
-// Two sliding windows. Burst protection + sustained-use cap.
-// Missing Upstash config is allowed in local dev, but production fails closed below.
-const redis = hasUpstashConfig ? Redis.fromEnv() : null;
-
-const burstLimiter = redis
-  ? new Ratelimit({
-      redis,
-      limiter: Ratelimit.slidingWindow(5, "60 s"),
-      analytics: true,
-      prefix: "rl:burst",
-    })
-  : null;
-
-const sustainedLimiter = redis
-  ? new Ratelimit({
-      redis,
-      limiter: Ratelimit.slidingWindow(50, "1 h"),
-      analytics: true,
-      prefix: "rl:hour",
-    })
-  : null;
-
-function getClientIp(req: Request): string {
-  const xff = req.headers.get("x-forwarded-for");
-  if (xff) return xff.split(",")[0].trim();
-  return req.headers.get("x-real-ip") ?? "unknown";
-}
+const chatLimiters = createLimiters(CHAT_LIMITS);
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -207,59 +181,6 @@ function gracefulBoundary(detail: string, retryAfterSeconds: number, limit: stri
   });
 }
 
-// Limiter outage posture. Mirrors the missing-config 503 shape from config.ts:
-// public AI endpoints fail closed in production when limits cannot be enforced.
-function rateLimitUnavailableResponse(): Response {
-  return boundaryResponse({
-    status: 503,
-    error: "rate_limit_unavailable",
-    detail:
-      "Rate limiting is temporarily unavailable, so this public AI endpoint is failing closed until it recovers.",
-    why: "Public AI endpoints must fail closed in production when cost-control and abuse-control limits cannot be enforced.",
-  });
-}
-
-// Enforce burst + sustained limits. Redis outages become a fail-closed 503 in
-// production and a fail-open console warning in development, rather than an
-// unhandled rejection surfacing as a bare 500.
-async function enforceRateLimits(req: Request): Promise<Response | null> {
-  if (!burstLimiter || !sustainedLimiter) return null;
-  const ip = getClientIp(req);
-  let burst: Awaited<ReturnType<typeof burstLimiter.limit>>;
-  let sustained: Awaited<ReturnType<typeof sustainedLimiter.limit>>;
-  try {
-    [burst, sustained] = await Promise.all([
-      burstLimiter.limit(ip),
-      sustainedLimiter.limit(ip),
-    ]);
-  } catch (err) {
-    if (isProductionRuntime()) {
-      console.error("Rate limiter error:", err);
-      return rateLimitUnavailableResponse();
-    }
-    console.warn("Rate limiter unavailable, failing open in development:", err);
-    return null;
-  }
-
-  if (!burst.success) {
-    const retryAfter = Math.max(1, Math.ceil((burst.reset - Date.now()) / 1000));
-    return gracefulBoundary(
-      "Slow down. You are sending messages faster than the burst limit allows. Try again in a moment.",
-      retryAfter,
-      "5 requests per 60 seconds for /api/chat.",
-    );
-  }
-  if (!sustained.success) {
-    const retryAfter = Math.max(1, Math.ceil((sustained.reset - Date.now()) / 1000));
-    return gracefulBoundary(
-      "You have hit the hourly cap for this conversation. Try again later, or email hire@sam-rogers.com to keep talking.",
-      retryAfter,
-      "50 requests per 1 hour for /api/chat.",
-    );
-  }
-  return null;
-}
-
 // role must be user|assistant and content a non-empty string within the cap.
 // Garbage/system roles otherwise reach Anthropic and surface as an opaque 502.
 function validateChatMessages(messages: ChatMessage[]): Response | null {
@@ -314,7 +235,7 @@ export async function handleChatRequest(req: Request): Promise<Response> {
     return missingAnthropicConfigResponse();
   }
 
-  const limited = await enforceRateLimits(req);
+  const limited = await enforceLimiters(req, chatLimiters, "fail-closed-in-production");
   if (limited) return limited;
 
   let body: unknown;

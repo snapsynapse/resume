@@ -1,5 +1,9 @@
 # Sam Rogers Resume Changelog
 
+2026-12-03
+- The chat and fit-assessment APIs now carry an all-clients hourly ceiling (600 chat requests, 100 fit assessments) in addition to the per-client windows, so total model spend is capped regardless of how many addresses a caller uses. /api/limits and api-manifest.json publish the new windows.
+- The role-context lookup now has a per-client limit of 30 requests per minute, which slows dictionary guessing of tailored-link company keys. It fails open because the lookup is free and holds no prompt text.
+
 2026-12-02
 - PAICE.work PBC is now described as a finished body of work: what Sam built from 2025 is in the past tense, and the company is winding down in December 2026. Snap Synapse LLC remains operational. Projects moving to sunset are labeled as such and not described as shut down.
 - Snap Synapse experience now shows live facilitation in its first four highlights: train-the-trainer work for ATD, Training Magazine, and the eLearning Guild, and the November 2026 AI in Legal Practice session.

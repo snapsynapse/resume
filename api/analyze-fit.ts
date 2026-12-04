@@ -1,7 +1,5 @@
 import { recruiterGuidance } from "./recruiter-guidance.js";
 import Anthropic from "@anthropic-ai/sdk";
-import { Ratelimit } from "@upstash/ratelimit";
-import { Redis } from "@upstash/redis";
 import { samProfile } from "../src/data/sam-profile.js";
 import { isFitResult } from "../src/lib/fit-result.js";
 import { explicitAiOfficerContext } from "./explicit-role-context.js";
@@ -14,25 +12,11 @@ import {
   missingRateLimitConfigResponse,
 } from "./config.js";
 import { boundaryResponse, rateLimitResponse } from "./boundaries.js";
+import { createLimiters, enforceLimiters } from "./rate-limit.js";
+import { FIT_LIMITS } from "./limit-specs.js";
 import { withVercelAdapter } from "./vercel-adapter.js";
 
-const redis = hasUpstashConfig ? Redis.fromEnv() : null;
-
-// Heavier rate limit on fit analysis — each call is a large structured generation.
-const fitLimiter = redis
-  ? new Ratelimit({
-      redis,
-      limiter: Ratelimit.slidingWindow(10, "1 h"),
-      analytics: true,
-      prefix: "rl:fit",
-    })
-  : null;
-
-function getClientIp(req: Request): string {
-  const xff = req.headers.get("x-forwarded-for");
-  if (xff) return xff.split(",")[0].trim();
-  return req.headers.get("x-real-ip") ?? "unknown";
-}
+const fitLimiters = createLimiters(FIT_LIMITS);
 
 function gracefulBoundary(detail: string, retryAfterSeconds: number, limit: string) {
   return rateLimitResponse({
@@ -145,47 +129,6 @@ INSTRUCTIONS:
 - Use the record_fit_assessment tool. Do not return markdown or prose outside the tool call.`;
 }
 
-// Limiter outage posture. Mirrors the missing-config 503 shape from config.ts:
-// public AI endpoints fail closed in production when limits cannot be enforced.
-function rateLimitUnavailableResponse(): Response {
-  return boundaryResponse({
-    status: 503,
-    error: "rate_limit_unavailable",
-    detail:
-      "Rate limiting is temporarily unavailable, so this public AI endpoint is failing closed until it recovers.",
-    why: "Public AI endpoints must fail closed in production when cost-control and abuse-control limits cannot be enforced.",
-  });
-}
-
-// Enforce the fit limit. Redis outages become a fail-closed 503 in production
-// and a fail-open console warning in development, rather than an unhandled
-// rejection surfacing as a bare 500.
-async function enforceRateLimit(req: Request): Promise<Response | null> {
-  if (!fitLimiter) return null;
-  const ip = getClientIp(req);
-  let success: boolean;
-  let reset: number;
-  try {
-    ({ success, reset } = await fitLimiter.limit(ip));
-  } catch (err) {
-    if (isProductionRuntime()) {
-      console.error("Rate limiter error:", err);
-      return rateLimitUnavailableResponse();
-    }
-    console.warn("Rate limiter unavailable, failing open in development:", err);
-    return null;
-  }
-  if (!success) {
-    const retryAfter = Math.max(1, Math.ceil((reset - Date.now()) / 1000));
-    return gracefulBoundary(
-      "Fit assessments are capped at 10 per hour. Try again later or email hire@sam-rogers.com with the JD directly.",
-      retryAfter,
-      "10 requests per 1 hour for /api/analyze-fit.",
-    );
-  }
-  return null;
-}
-
 function getAnthropicClient(): Anthropic {
   return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 }
@@ -220,7 +163,7 @@ export async function handleAnalyzeFitRequest(req: Request): Promise<Response> {
     return missingAnthropicConfigResponse();
   }
 
-  const limited = await enforceRateLimit(req);
+  const limited = await enforceLimiters(req, fitLimiters, "fail-closed-in-production");
   if (limited) return limited;
 
   let body: unknown;
