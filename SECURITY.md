@@ -106,6 +106,7 @@ Future hardening:
 - Dependency audit is enforced in CI with `npm audit --audit-level=high`.
 - `dependency-audit.yml` runs the same audit against the committed lockfile daily, read-only and without installing packages, so a newly published advisory surfaces before an unrelated change trips over it.
 - Dependabot is configured for grouped security updates only (npm and GitHub Actions); routine version-update PRs are off.
+- Every workflow declares `permissions: {}` at the top and grants each job only what it uses. The CI, daily audit, and live-eval jobs hold `contents: read`, so a compromised dependency install script running under the workflow token cannot push, post statuses, or read secrets it was not given. Third-party actions are pinned to commit SHAs.
 - The scheduled usage-refresh workflow enforces the dependency audit before its publishing step, alongside the other deterministic checks.
 - `main` requires the `checks` status. The refresh workflow's own push never triggers `ci.yml`, so its publish job posts `checks` = success on its commit, linked to the run whose gate passed, via a temporary `refresh-staging/<run id>` branch. Only that job holds `statuses: write`, and `refresh-gate.test.ts` pins the order: gate, staging push, status, main.
 - `npm run typecheck` explicitly checks every referenced application, API, and tooling project. Offline fixture tests prove deliberate type errors fail the gate.

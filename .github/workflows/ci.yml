@@ -6,9 +6,15 @@ on:
   pull_request:
     branches: [main]
 
+# The workflow token can only read the repository. npm ci runs third-party install
+# scripts, so nothing in this job may write back to the repo or post statuses.
+permissions: {}
+
 jobs:
   checks:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
