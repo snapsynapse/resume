@@ -189,6 +189,8 @@ The implementation must remain cookieless and should not require a cookie banner
 - `respect_dnt: true`
 `page_viewed` carries one custom property, `tailored` (true when the URL held a recognized target or a well-formed company selector), plus PostHog's path-only URL properties. It never carries the company key, the target key, or the applied-for title, so it shows whether tailored links are being opened, not which employer opened one. Referrers are reduced to their origin, because a job-board or ATS path often names the employer.
 
+The sanitizer that enforces this also runs as the SDK's `sanitize_properties` hook, so it must let posthog-js's own transport keys (`token`, `distinct_id`) through; a regression test in `src/lib/analytics.test.ts` pins that after a 2026-10-18 release stripped them and PostHog rejected every event until 2026-12-09.
+
 Current explicit events cover page views, chat opens, chat message send/response outcomes, fit-assessment starts/completions/failures, job-description review panel opened/skipped/completed, booking clicks, email clicks, footer link clicks, section navigation clicks, experience-context toggles, AI usage dashboard clicks, and Interview Decision Brief copy actions.
 Chat and fit-assessment text-size events use character-length buckets, not exact lengths. Job-description review events carry only a flag count, a character-length bucket, and an edited boolean. Interview Decision Brief copy events carry only metadata such as block id, mode, and fit verdict. They never include copied text, scanned text, flagged terms, placeholders, JD content, or any company, client, employee, or project names.
 ## Security And Compliance Posture

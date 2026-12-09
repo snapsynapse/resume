@@ -25,6 +25,13 @@ const EVENT_PROPERTY_KEYS = [
   "block", "fitVerdict", "section", "expanded", "link", "tailored",
 ] as const;
 const allowedEventProperties = new Set<string>(EVENT_PROPERTY_KEYS);
+// posthog-js stores the project token and the distinct id inside `properties` without a `$`
+// prefix. The sanitizer below also runs as the SDK's `sanitize_properties` hook on every
+// outgoing event, so these must pass through or PostHog rejects the request as unauthenticated
+// (HTTP 401, no event stored, no ingestion warning). That silent drop ran from 2026-10-18 to
+// 2026-12-09. Neither key carries employer context: the token is public in the bundle and the
+// distinct id is the cookieless sentinel.
+const POSTHOG_CORE_KEYS = new Set<string>(["token", "distinct_id"]);
 type AnalyticsProperties = Partial<Record<(typeof EVENT_PROPERTY_KEYS)[number], string | number | boolean | null>>;
 type TrackOptions = {
   immediate?: boolean;
@@ -97,9 +104,10 @@ export const referrerOrigin = (value: unknown): unknown => {
 export const sanitizeAnalyticsProperties = (properties: Properties): Properties => {
   // Custom application properties are allowlisted. In particular, context labels,
   // employer selectors, and submitted text cannot ride alongside coarse metadata.
-  // PostHog's own $ properties retain the URL sanitization below.
+  // PostHog's own $ properties retain the URL sanitization below, and the SDK's core
+  // transport keys (token, distinct_id) pass through so the event is not rejected.
   const sanitized: Properties = Object.fromEntries(Object.entries(properties).filter(
-    ([name]) => name.startsWith("$") || allowedEventProperties.has(name),
+    ([name]) => name.startsWith("$") || allowedEventProperties.has(name) || POSTHOG_CORE_KEYS.has(name),
   ));
   for (const key of URL_PROPERTY_KEYS) {
     if (key in sanitized) {

@@ -77,6 +77,28 @@ describe("analytics URL sanitizer", () => {
     expect(JSON.stringify(sanitized)).not.toMatch(/examplecorp|Example Application Role/i);
   });
 
+  it("keeps the posthog-js transport keys so PostHog accepts the event", () => {
+    // Regression: from 2026-10-18 to 2026-12-09 the allowlist stripped `token` and
+    // `distinct_id`, PostHog answered 401, and no event was stored. This mirrors the
+    // property bag posthog-js hands to `sanitize_properties` in cookieless mode.
+    const sanitized = sanitizeAnalyticsProperties({
+      token: "phc_public_project_token",
+      distinct_id: "$posthog_cookieless",
+      $lib: "web",
+      $cookieless_mode: true,
+      $current_url: "https://resume.example.com/?company=examplecorp&target=content-ops",
+      tailored: true,
+      company: "examplecorp",
+    });
+    expect(sanitized.token).toBe("phc_public_project_token");
+    expect(sanitized.distinct_id).toBe("$posthog_cookieless");
+    expect(sanitized.$lib).toBe("web");
+    expect(sanitized.$cookieless_mode).toBe(true);
+    expect(sanitized.tailored).toBe(true);
+    expect(sanitized.$current_url).toBe("https://resume.example.com/");
+    expect(sanitized).not.toHaveProperty("company");
+  });
+
   it("drops unknown fields and nested application context without changing allowed metadata", () => {
     const sanitized = sanitizeAnalyticsProperties({
       source: "initial", flagCount: 2, edited: true,
