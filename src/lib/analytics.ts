@@ -1,4 +1,4 @@
-import type { PostHog, Properties } from "posthog-js/dist/module.no-external";
+import type { CaptureResult, PostHog, PostHogConfig, Properties } from "posthog-js/dist/module.no-external";
 
 type AnalyticsEvent =
   | "ai_chat_opened"
@@ -25,13 +25,6 @@ const EVENT_PROPERTY_KEYS = [
   "block", "fitVerdict", "section", "expanded", "link", "tailored",
 ] as const;
 const allowedEventProperties = new Set<string>(EVENT_PROPERTY_KEYS);
-// posthog-js stores the project token and the distinct id inside `properties` without a `$`
-// prefix. The sanitizer below also runs as the SDK's `sanitize_properties` hook on every
-// outgoing event, so these must pass through or PostHog rejects the request as unauthenticated
-// (HTTP 401, no event stored, no ingestion warning). That silent drop ran from 2026-10-18 to
-// 2026-12-09. Neither key carries employer context: the token is public in the bundle and the
-// distinct id is the cookieless sentinel.
-const POSTHOG_CORE_KEYS = new Set<string>(["token", "distinct_id"]);
 type AnalyticsProperties = Partial<Record<(typeof EVENT_PROPERTY_KEYS)[number], string | number | boolean | null>>;
 type TrackOptions = {
   immediate?: boolean;
@@ -101,47 +94,78 @@ export const referrerOrigin = (value: unknown): unknown => {
   }
 };
 
-export const sanitizeAnalyticsProperties = (properties: Properties): Properties => {
-  // Custom application properties are allowlisted. In particular, context labels,
-  // employer selectors, and submitted text cannot ride alongside coarse metadata.
-  // PostHog's own $ properties retain the URL sanitization below, and the SDK's core
-  // transport keys (token, distinct_id) pass through so the event is not rejected.
-  const sanitized: Properties = Object.fromEntries(Object.entries(properties).filter(
-    ([name]) => name.startsWith("$") || allowedEventProperties.has(name) || POSTHOG_CORE_KEYS.has(name),
-  ));
+// URL-shaped PostHog properties lose their query string and hash; referrers keep only their
+// origin. Applied to the event's own properties and to the `$set` / `$set_once` buckets, which
+// carry the initial URL and referrer as person properties. Keys are never removed here.
+export const stripUrlProperties = (properties: Properties): Properties => {
+  const stripped: Properties = { ...properties };
   for (const key of URL_PROPERTY_KEYS) {
-    if (key in sanitized) {
-      sanitized[key] = REFERRER_KEYS.has(key) ? referrerOrigin(sanitized[key]) : stripUrlParams(sanitized[key]);
+    if (key in stripped) {
+      stripped[key] = REFERRER_KEYS.has(key) ? referrerOrigin(stripped[key]) : stripUrlParams(stripped[key]);
     }
   }
-  // `$set` / `$set_once` carry the initial URL and referrer on person properties.
   for (const bucket of ["$set", "$set_once"] as const) {
-    const nested = sanitized[bucket];
+    const nested = stripped[bucket];
     if (nested && typeof nested === "object" && !Array.isArray(nested)) {
-      sanitized[bucket] = sanitizeAnalyticsProperties(nested as Properties);
+      stripped[bucket] = stripUrlProperties(nested as Properties);
     }
   }
-  return sanitized;
+  return stripped;
 };
+
+// Applied to the properties this application passes to `track()`, before they reach the SDK.
+// Custom application properties are allowlisted: context labels, employer selectors, and
+// submitted text cannot ride alongside coarse metadata. PostHog's own $ properties pass and
+// get the URL stripping. This function must not run on the SDK's assembled event: posthog-js
+// stores `token` and `distinct_id` in properties without a $ prefix, and from 2026-10-18 to
+// 2026-12-09 this allowlist, wired as `sanitize_properties`, stripped both, so PostHog rejected
+// every event with HTTP 401 and stored nothing. The SDK hook is `stripOutgoingEventUrls` below.
+export const sanitizeAnalyticsProperties = (properties: Properties): Properties => {
+  const allowed: Properties = Object.fromEntries(Object.entries(properties).filter(
+    ([name]) => name.startsWith("$") || allowedEventProperties.has(name),
+  ));
+  for (const bucket of ["$set", "$set_once"] as const) {
+    const nested = allowed[bucket];
+    if (nested && typeof nested === "object" && !Array.isArray(nested)) {
+      allowed[bucket] = sanitizeAnalyticsProperties(nested as Properties);
+    }
+  }
+  return stripUrlProperties(allowed);
+};
+
+// The SDK's `before_send` hook. It only strips URLs; it never removes a key, so the SDK's
+// transport fields survive whatever posthog-js adds in a future version.
+export const stripOutgoingEventUrls = (event: CaptureResult | null): CaptureResult | null => {
+  if (!event) return event;
+  const next: CaptureResult = { ...event, properties: stripUrlProperties(event.properties ?? {}) };
+  if (next.$set) next.$set = stripUrlProperties(next.$set);
+  if (next.$set_once) next.$set_once = stripUrlProperties(next.$set_once);
+  return next;
+};
+
+// The production init options, exported so the contract test in `analytics.contract.test.ts`
+// drives the real posthog-js with exactly this configuration.
+export const postHogInitOptions = (overrides: Partial<PostHogConfig> = {}): Partial<PostHogConfig> => ({
+  api_host: host,
+  defaults: "2026-01-30",
+  autocapture: false,
+  capture_pageview: false,
+  capture_pageleave: false,
+  disable_session_recording: true,
+  cookieless_mode: "always",
+  person_profiles: "identified_only",
+  respect_dnt: true,
+  before_send: stripOutgoingEventUrls,
+  debug: analyticsDebugEnabled(),
+  ...overrides,
+});
 
 export const initAnalytics = () => {
   warnIfMisconfigured();
   if (!enabled || clientPromise) return;
 
   clientPromise = import("posthog-js/dist/module.no-external").then(({ default: posthog }) => {
-    posthog.init(key, {
-      api_host: host,
-      defaults: "2026-01-30",
-      autocapture: false,
-      capture_pageview: false,
-      capture_pageleave: false,
-      disable_session_recording: true,
-      cookieless_mode: "always",
-      person_profiles: "identified_only",
-      respect_dnt: true,
-      sanitize_properties: sanitizeAnalyticsProperties,
-      debug: analyticsDebugEnabled(),
-    });
+    posthog.init(key, postHogInitOptions());
     client = posthog;
     return posthog;
   });

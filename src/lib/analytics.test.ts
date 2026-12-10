@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sanitizeAnalyticsProperties, stripUrlParams } from "./analytics";
+import { sanitizeAnalyticsProperties, stripOutgoingEventUrls, stripUrlParams } from "./analytics";
 
 describe("analytics URL sanitizer", () => {
   it("strips query string and hash from a URL, keeping origin and path", () => {
@@ -77,26 +77,38 @@ describe("analytics URL sanitizer", () => {
     expect(JSON.stringify(sanitized)).not.toMatch(/examplecorp|Example Application Role/i);
   });
 
-  it("keeps the posthog-js transport keys so PostHog accepts the event", () => {
-    // Regression: from 2026-10-18 to 2026-12-09 the allowlist stripped `token` and
-    // `distinct_id`, PostHog answered 401, and no event was stored. This mirrors the
-    // property bag posthog-js hands to `sanitize_properties` in cookieless mode.
-    const sanitized = sanitizeAnalyticsProperties({
-      token: "phc_public_project_token",
-      distinct_id: "$posthog_cookieless",
-      $lib: "web",
-      $cookieless_mode: true,
-      $current_url: "https://resume.example.com/?company=examplecorp&target=content-ops",
-      tailored: true,
-      company: "examplecorp",
+  it("the SDK hook strips URLs but never removes a key", () => {
+    // Regression: from 2026-10-18 to 2026-12-09 the allowlist ran as the SDK hook and
+    // stripped `token` and `distinct_id`, PostHog answered 401, and no event was stored.
+    // The hook is now `stripOutgoingEventUrls`, which only rewrites URL values.
+    const event = stripOutgoingEventUrls({
+      event: "page_viewed",
+      uuid: "00000000-0000-4000-8000-000000000000",
+      timestamp: new Date(0),
+      properties: {
+        token: "phc_public_project_token",
+        distinct_id: "$posthog_cookieless",
+        $lib: "web",
+        $cookieless_mode: true,
+        $current_url: "https://resume.example.com/?company=examplecorp&target=content-ops",
+        $referrer: "https://jobs.example.com/examplecorp/123",
+        tailored: true,
+        some_future_sdk_key: "kept",
+      },
+      $set_once: { $initial_current_url: "https://resume.example.com/?company=examplecorp" },
     });
-    expect(sanitized.token).toBe("phc_public_project_token");
-    expect(sanitized.distinct_id).toBe("$posthog_cookieless");
-    expect(sanitized.$lib).toBe("web");
-    expect(sanitized.$cookieless_mode).toBe(true);
-    expect(sanitized.tailored).toBe(true);
-    expect(sanitized.$current_url).toBe("https://resume.example.com/");
-    expect(sanitized).not.toHaveProperty("company");
+    expect(event).not.toBeNull();
+    const props = event!.properties;
+    expect(props.token).toBe("phc_public_project_token");
+    expect(props.distinct_id).toBe("$posthog_cookieless");
+    expect(props.$lib).toBe("web");
+    expect(props.$cookieless_mode).toBe(true);
+    expect(props.tailored).toBe(true);
+    expect(props.some_future_sdk_key).toBe("kept");
+    expect(props.$current_url).toBe("https://resume.example.com/");
+    expect(props.$referrer).toBe("https://jobs.example.com");
+    expect(event!.$set_once).toEqual({ $initial_current_url: "https://resume.example.com/" });
+    expect(stripOutgoingEventUrls(null)).toBeNull();
   });
 
   it("drops unknown fields and nested application context without changing allowed metadata", () => {

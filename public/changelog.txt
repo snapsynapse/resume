@@ -1,7 +1,7 @@
 # Sam Rogers Resume Changelog
 
 2026-12-09
-- Fixed analytics capture. Since 2026-10-18 the property allowlist had stripped the PostHog project token and cookieless distinct id from every outgoing event, so PostHog rejected each request (HTTP 401) and stored nothing. The two SDK transport keys now pass through; the allowlist for application properties and the URL stripping are unchanged. Visit counts between 2026-10-18 and 2026-12-09 do not exist and cannot be recovered.
+- Fixed analytics capture. Since 2026-10-18 the property allowlist had stripped the PostHog project token and cookieless distinct id from every outgoing event, so PostHog rejected each request (HTTP 401) and stored nothing. The allowlist now runs only on this app's own properties; the SDK hook only strips URLs and never removes a key. A contract test drives the real posthog-js and checks the outgoing request. Visit counts between 2026-10-18 and 2026-12-09 do not exist and cannot be recovered.
 
 2026-12-03
 - The chat and fit-assessment APIs now carry an all-clients hourly ceiling (600 chat requests, 100 fit assessments) in addition to the per-client windows, so total model spend is capped regardless of how many addresses a caller uses. /api/limits and api-manifest.json publish the new windows.

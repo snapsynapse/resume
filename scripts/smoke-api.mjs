@@ -104,5 +104,32 @@ try {
   fail("POST /api/analyze-fit returns 200", error.message);
 }
 
+// Telemetry wiring, GET only: the deployed bundle must embed a PostHog project token and the
+// response CSP must allow both PostHog hosts, or every capture is blocked or unauthenticated
+// with nothing recording the loss. No event is sent. Added 2026-12-09 after a release stripped
+// the token from every event for seven weeks.
+try {
+  const home = await fetch(`${baseUrl}/`);
+  const csp = home.headers.get("content-security-policy") ?? "";
+  const connect = csp.split(";").map((part) => part.trim()).find((part) => part.startsWith("connect-src ")) ?? "";
+  for (const origin of ["https://us.i.posthog.com", "https://us-assets.i.posthog.com"]) {
+    if (connect.includes(origin)) pass(`CSP connect-src allows ${origin}`);
+    else fail(`CSP connect-src allows ${origin}`, connect ? connect.slice(0, 200) : "no connect-src directive in response");
+  }
+  const html = await home.text();
+  const entry = html.match(/<script[^>]+src="(\/assets\/index-[^"]+\.js)"/)?.[1];
+  if (!entry) {
+    fail("deployed homepage names an entry script");
+  } else {
+    const js = await (await fetch(`${baseUrl}${entry}`)).text();
+    if (/phc_[A-Za-z0-9]{20,}/.test(js)) pass("deployed bundle embeds a PostHog project token");
+    else fail("deployed bundle embeds a PostHog project token", "no phc_ token in the entry script: VITE_POSTHOG_KEY was unset at build time");
+    if (js.includes("us.i.posthog.com")) pass("deployed bundle targets the PostHog API host");
+    else fail("deployed bundle targets the PostHog API host");
+  }
+} catch (error) {
+  fail("telemetry wiring reachable", error.message);
+}
+
 if (failures > 0) process.exit(1);
 console.log("API smoke passed.");
