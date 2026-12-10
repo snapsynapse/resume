@@ -67,6 +67,7 @@ Learning and Development, Instructional Design, Curriculum Development, Content 
 
 ## Portfolio surfaces
 
+- [Runnable Jev cookbook](https://github.com/snapsynapse/screening-candidates-jev-cookbook): technical teaching and evaluation example with offline replay. Claim boundaries: https://github.com/snapsynapse/resume/blob/main/EVIDENCE.md#jev-cookbook
 - [PAICE Portfolio](https://paice.foundation/)
 - [Snap Synapse tools](https://snapsynapse.com/tools/)
 - [Harnessie](https://harnessie.com/)

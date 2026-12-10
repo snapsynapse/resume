@@ -33,6 +33,7 @@ Source for Sam Rogers' AI-enabled resume site (live at https://resume.sam-rogers
 
 ## Conventions
 
+- When changing cookbook evidence or fit-specific interview questions, read README.md's "Copy workflow before novelty" and "Evidence Discipline" sections and the `jev-cookbook` rows in EVIDENCE.md. Desktop acceptance and deferred mobile work are scoped in ROADMAP.md; local checks do not establish deployment or model-output quality.
 - New target roles should be data additions in `role-context.ts`, `sam-profile.ts`, and the mirrored `TARGET_KEYS` in `scripts/role-context-presets.mjs`, not site rewrites. See INTENT.md's "Target Preset Checklist."
 - Default public positioning stays employer-neutral; tailored context comes via `?company=<key>&target=<target>` URL params (`for` and `role` are accepted aliases). Context is chosen only by the link; there is no referrer detection.
 - Never commit employer presets. Application entries (employer label, applied-for title, optional `heroTitle`, req id, posting URL, prompt delta) live in a private JSON outside the repo, loaded server-side from `ROLE_CONTEXT_PRESETS` (raw JSON) or `ROLE_CONTEXT_PRESETS_FILE` (path). Never `VITE_`-prefix them. The repo carries only the fake fixture. Do not name a pursued employer or applied-for title in any tracked file, including tests, evals, docs, and changelog entries; `pii-scan.test.ts` carries hashes of them and fails CI for any path in its `SCAN_ROOTS` (source, public, scripts, workflows, docs, ops, and the top-level project docs).

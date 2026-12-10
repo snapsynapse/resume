@@ -62,6 +62,7 @@ function getLocalStorage() {
 }
 
 const evidenceBullets = [
+  `${samProfile.publicArtifacts.jevCookbook.pitch} Work sample: ${samProfile.publicArtifacts.jevCookbook.url}`,
   "Built YouTube Certified Online Training Program across certification, video, assessment, and LMS delivery; scaled from about 1,000 partners/year to about 10,000 in year one.",
   "Managed National 4-H Council learning and content-production work across dozens of university partners, SMEs, designers, developers, media vendors, and delivery stakeholders.",
   "Owned Convatec content portfolio health: streamlined content offerings by 90% while increasing utilization and improving delivery speed by 40%.",
@@ -141,8 +142,9 @@ const recruiterBlocks: CopyBlock[] = [
     title: "Interview Probes",
     copyLabel: "Copy interview probes",
     content:
-      "- Walk us through the YouTube certification build from assessment design through video, curriculum, and LMS launch.\n- How did you coordinate the National 4-H university-partner and vendor production system?\n- How did you streamline Convatec content offerings by 90% while improving delivery speed?\n- Where should AI accelerate content operations, and where does human judgment remain non-negotiable?\n- How do you measure whether content actually changes capability?",
+      `- ${samProfile.publicArtifacts.jevCookbook.interviewProbe}\n- Walk us through the YouTube certification build from assessment design through video, curriculum, and LMS launch.\n- How did you coordinate the National 4-H university-partner and vendor production system?\n- How did you streamline Convatec content offerings by 90% while improving delivery speed?\n- Where should AI accelerate content operations, and where does human judgment remain non-negotiable?\n- How do you measure whether content actually changes capability?`,
     display: [
+      samProfile.publicArtifacts.jevCookbook.interviewProbe,
       "Walk through the YouTube certification build.",
       "How did National 4-H partner/vendor orchestration work?",
       "How did Convatec content simplification work?",
@@ -169,8 +171,9 @@ const hiringManagerBlocks: CopyBlock[] = [
     title: "Evidence Map",
     copyLabel: "Copy evidence map",
     content:
-      "- Scale: YouTube certification 10x reach across video, assessment, curriculum, and LMS.\n- Orchestration: National 4-H university partners, SMEs, designers, developers, vendors, and delivery stakeholders.\n- Operations: Convatec content portfolio streamlined 90% while delivery speed improved 40%.\n- Quality systems: PAICE adaptive assessment workflows and Harnessie verification gates.\n- Editorial cadence: Signals & Subtractions and public field notes.",
+      `- Technical teaching and evaluation: ${samProfile.publicArtifacts.jevCookbook.title}, with saved answers that replay offline. ${samProfile.publicArtifacts.jevCookbook.url}\n- Scale: YouTube certification 10x reach across video, assessment, curriculum, and LMS.\n- Orchestration: National 4-H university partners, SMEs, designers, developers, vendors, and delivery stakeholders.\n- Operations: Convatec content portfolio streamlined 90% while delivery speed improved 40%.\n- Quality systems: PAICE adaptive assessment workflows and Harnessie verification gates.\n- Editorial cadence: Signals & Subtractions and public field notes.`,
     display: [
+      `Technical teaching and evaluation: ${samProfile.publicArtifacts.jevCookbook.title}. ${samProfile.publicArtifacts.jevCookbook.url}`,
       "Scale: YouTube certification 10x reach across video, assessment, curriculum, and LMS.",
       "Orchestration: National 4-H university partners, SMEs, vendors, and delivery stakeholders.",
       "Operations: Convatec content portfolio streamlined 90% with faster delivery.",
@@ -211,8 +214,9 @@ const hiringManagerBlocks: CopyBlock[] = [
     title: "First-Call Questions",
     copyLabel: "Copy first-call questions",
     content:
-      "- What should this audience be able to do after the content works?\n- What evidence would prove the content changes capability?\n- Which content workflows should AI accelerate, and which require human judgment?\n- What should be certified versus merely explained?\n- Which parts of this role require deep engineering ownership?",
+      `- ${samProfile.publicArtifacts.jevCookbook.interviewProbe}\n- What should this audience be able to do after the content works?\n- What evidence would prove the content changes capability?\n- Which content workflows should AI accelerate, and which require human judgment?\n- What should be certified versus merely explained?\n- Which parts of this role require deep engineering ownership?`,
     display: [
+      samProfile.publicArtifacts.jevCookbook.interviewProbe,
       "What should the audience be able to do?",
       "What evidence would prove the content changes capability?",
       "Where should AI accelerate, and where should human judgment hold?",
@@ -236,6 +240,16 @@ function blockText(block: CopyBlock) {
 }
 
 function buildFitBlocks(fitResult: FitResult, mode: BriefMode): CopyBlock[] {
+  // Open requirements lead the conversation. Questions use only the returned
+  // evidence and gaps, so they need no extra model call or inferred qualifications.
+  const interviewProbes = [
+    ...fitResult.gaps.slice(0, 3).map((gap) =>
+      `What experience or evidence can you share to clarify "${gap.area}"? Open point: ${gap.note}`,
+    ),
+    ...fitResult.matches.slice(0, 2).map((match) =>
+      `For "${match.requirement}", walk us through your contribution and how you checked the result. Evidence to discuss: ${match.evidence}`,
+    ),
+  ];
   const recommendationTitle =
     fitResult.verdict === "weak"
       ? "Not Recommended For This Req"
@@ -284,15 +298,13 @@ function buildFitBlocks(fitResult: FitResult, mode: BriefMode): CopyBlock[] {
       id: "interview-probes",
       title: "Interview Probes",
       copyLabel: "Copy interview probes",
-      content:
-        "- Ask for the strongest example behind the matched evidence.\n- Probe the named gaps directly.\n- Ask what Sam would own versus where he would need specialist support.\n- Ask what measurable outcome would prove the role is working.",
-      display: [
-        "Ask for the strongest example behind the matched evidence.",
-        "Probe the named gaps directly.",
-        "Ask what Sam would own versus where specialist support is needed.",
-        "Ask what measurable outcome would prove the role is working.",
-      ],
-      badge: "Updated from JD",
+      content: interviewProbes.length
+        ? interviewProbes.map((question) => `- ${question}`).join("\n")
+        : "No requirement-specific questions are available because the assessment returned no matches or open requirements.",
+      display: interviewProbes.length
+        ? interviewProbes
+        : ["No requirement-specific questions are available because the assessment returned no matches or open requirements."],
+      badge: "From fit assessment",
     },
   ];
 }
@@ -408,7 +420,7 @@ const BriefBody = ({
           id={contentId}
           className={cn(
             "relative mt-2 overflow-hidden transition-[max-height] duration-300 ease-out",
-            expanded ? "max-h-[40rem]" : "max-h-10",
+            expanded ? "max-h-none" : "max-h-10",
           )}
         >
           <ul className="space-y-1.5 pb-1">

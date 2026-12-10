@@ -3,6 +3,16 @@
 
 import { aiUsageSnapshot } from "./ai-usage-snapshot.ts";
 
+const jevCookbook = {
+  title: "Screening candidates against a job posting",
+  format: "Jev cookbook with a runnable offline replay",
+  url: "https://github.com/snapsynapse/screening-candidates-jev-cookbook",
+  pitch:
+    "Built a runnable teaching example in which Jev answers narrow questions about claims and passages, while code handles attribution, dates, weights, and routing. Tested on four blind evaluation sets and two outside red-team passes. Saved answers replay without an API key. Evidence coverage is not an ability score, and the workflow leaves hiring decisions to a reviewer.",
+  interviewProbe:
+    "Which screening failure did the Jev cookbook's red-team review uncover, what did you change, and what does the saved replay establish or leave unverified?",
+};
+
 export const samProfile = {
   name: "Sam Rogers",
   title: "AI-Enabled Content Systems Operator",
@@ -357,9 +367,11 @@ export const samProfile = {
   ],
 
   publicArtifacts: {
+    jevCookbook,
     // Catalog the AI can reference when asked "what has Sam shipped?" / "where can I read his thinking?".
     // Used by buildSystemPrompt in api/chat.ts. Not rendered on the page.
     leadWith: [
+      jevCookbook,
       {
         title: "PAICE.work",
         format: "Adaptive behavioral simulator + open governance framework",

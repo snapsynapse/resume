@@ -58,6 +58,10 @@ Open to senior lead or builder/operator roles where content operations, AI educa
 
 ## Core evidence
 
+### Runnable teaching and evaluation example
+
+Sam built Screening candidates against a job posting, a public Jev cookbook with saved answers that replay offline without an API key: https://github.com/snapsynapse/screening-candidates-jev-cookbook. It illustrates narrow model questions combined with code-owned attribution, date checks, weights, and routing. Evidence coverage is not an ability score. Use https://github.com/snapsynapse/resume/blob/main/EVIDENCE.md#jev-cookbook for claim boundaries; the separate self-review row applies to one saved posting and evidence packet, not independently verified qualifications or a general fit score.
+
 ### PAICE.work PBC - Founder, 2025-2026
 
 - Built PAICE.work: adaptive behavioral simulator scoring human-AI collaboration across five dimensions on a 0-1000 scale.

@@ -10,6 +10,9 @@ The active site is functional. Items below are not promises of enterprise comple
 - Make AI behavior inspectable through tests and public documentation.
 - Avoid adding workflow features that increase tracking, lock-in, or data collection.
 
+## Prepared For Review
+- **Cookbook evidence and desktop brief (2026-12-09)**: the shared profile supplies the public Jev cookbook to chat, fit analysis, and both brief modes. Fit-specific interview questions use the returned gaps and matches, with open requirements first and no additional model call. Expanded evidence blocks have no height cap. Local Comet checks at 1440x900 and 1280x900 verified full evidence visibility, keyboard activation, and copied text; synthetic fit responses establish UI behavior, not model quality. Production delivery remains separate.
+
 ## Recently Delivered
 - **Accuracy guards and CSP rotation (2026-12-02)**: `src/test/accuracy-guards.test.ts` turns the 2026-12 rulings into deterministic checks (PAICE wind-down tense, Snap Synapse status and its then-current split date display (replaced on 2026-12-03 by the continuous 2004-Present ruling; the guard now checks that), target-key parity across `role-context.ts`, the preset script, demo responses, Decision Brief tests, and README, routing for parked targets, experience scan order, and the two approved booking links). Each guard was confirmed to fail on the pre-rewrite text. `npm run csp:rotate` replaces a single stale inline-script hash after a copy change and refuses anything wider. Four live eval cases (PAICE status, sunset projects, customer-education evidence boundary, management scale) are defined in `scripts/eval-prompts.mjs` but not run while model-backed verification is held.
 - **PAICE wind-down accuracy and visible facilitation (2026-12-02)**: present-tense PAICE claims across the chat prompt, demo responses, fit-analysis prompt, Decision Brief, static pages, no-JS fallback, machine-readable text files, and EVIDENCE.md now describe a finished body of work, with PAICE.work PBC wound down in December 2026 and PAICE2, Siteline, and Every AI Law labeled as moving to sunset rather than shut down. Sam's own quoted manifesto and dated changelog history were left as written. The Snap Synapse date display kept the earlier split presentation under Sam's 2026-10-27 ruling; his 2026-12-03 ruling replaced it with the continuous 2004-Present display on every current surface (`EVIDENCE.md#snap-synapse-continuity`). A facilitation line now sits in the first four Snap Synapse highlights.
@@ -37,6 +40,7 @@ The active site is functional. Items below are not promises of enterprise comple
 - **Local API eval note** — `README.md` now clarifies that Vite serves the frontend only; `vercel dev` or a deployed URL is required for `/api/chat`, `/api/analyze-fit`, `smoke:api`, and `eval:prompts`.
 
 ## Keyboard Acceptance
+- **Desktop priority and deferred mobile IDs (2026-12-09)**: desktop hiring workflows are the current acceptance target. The existing desktop and mobile brief instances duplicate block IDs while the mobile dialog is open. Mobile keyboard checks passed, but unique IDs and screen-reader verification remain deferred; full mobile accessibility acceptance is not claimed.
 - **Keyboard copy smoke check**: six deterministic keyboard tests cover Tab/Shift-Tab, Enter/Space copying, mobile focus containment, and return focus after Escape or close-button activation. The brief returns focus to the stable navigation menu button when the invoking menu item unmounts. Broader browser/accessibility acceptance remains separate from this deterministic coverage.
 
 ## Measurement And Ops
@@ -46,7 +50,7 @@ The active site is functional. Items below are not promises of enterprise comple
 - **Visual regression snapshots** — capture mobile, tablet, and desktop states for hero, Interview Decision Brief sidebar, mobile menu, chat modal, and fit assessment.
 
 ## Deferred Pending Evidence
-- **Ledger rows awaiting a live source** (2026-12-01): a row for the public candidate-screening cookbook, added only once its repository and its page both return 200; the snapsynapse.com testimonials page gets the matching Convatec attribution fix in its own repository.
+- **External testimonial attribution**: the snapsynapse.com testimonials page gets the matching Convatec attribution fix in its own repository. The cookbook ledger entries already exist in EVIDENCE.md.
 - **Developer education application preset**: the `developer-education` target is in the repository; the matching company entry goes in the private presets JSON, validated with `npm run presets:validate`, and reaches Production through the `ROLE_CONTEXT_PRESETS` update in the release path. Confirm the tailored link live before relying on it.
 - **Forwardable recruiter brief and portable evidence pack** — two sample briefs, a portable evidence pack, a comparison worksheet, and a proposed two-part recruiter study were prepared on 2026-10-15 and await Sam's review. Materials and the full study design live in ignored `private/review-2026-10-15/recruiter-delivery-review/`. No participants, model runs, or implementation are authorized; Study B also needs the model-verification hold released. The samples predate the 2026-10-18 evidence additions and need a refresh first.
 

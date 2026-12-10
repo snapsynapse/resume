@@ -72,6 +72,9 @@ describe("API validation", () => {
       expect(prompt).toContain("PAICE.work PBC wound down in December 2026");
       expect(prompt).toContain("Willingness, start date, exclusivity");
       expect(prompt).toContain("Missing evidence is unknown");
+      expect(prompt).toContain("https://github.com/snapsynapse/screening-candidates-jev-cookbook");
+      expect(prompt).toContain("Saved answers replay without an API key");
+      expect(prompt).toContain("Evidence coverage is not an ability score");
       expect(prompt).not.toContain("pretending the window isn't closing");
       expect(prompt).not.toContain("Identify 1–3 honest gaps");
     }

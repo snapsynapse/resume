@@ -24,6 +24,10 @@ Documentation is deliberately dense, precise, and non-promotional — favors bou
 
 ## Current status
 
+Local candidate, 2026-12-09: public cookbook evidence is shared by chat, fit analysis, and both brief modes. Fit-specific interview questions are assembled locally from gaps and matches, and expanded evidence is no longer height-limited. Desktop browser acceptance passed at 1440x900 and 1280x900; the existing mobile duplicate-ID issue is deferred. See ROADMAP.md "Prepared For Review" and README.md "Evidence Discipline". These are local implementation and UI checks; production identity and model-backed quality remain separate.
+
+### Earlier checkpoints
+
 As of 2026-12-02, Production runs `d88bf82` or later and the suite is 33 test files and about 425 tests, all passing. Releases on 2026-12-01 and 2026-12-02 added the per-target operating-fit block, the At a glance strip, a customer-education target, a 15-minute booking button, a shorter recruiter path in the Decision Brief, accuracy guards for Sam's 2026-12 rulings, and `npm run csp:rotate`. The PII scan blocks, by hash, every applied-for title and every employer name in the private pipeline that is not already a public client, tool, or provider reference.
 
 Earlier: on 2026-10-18, Production ran `cfa81af` with 380 tests. Those releases added the availability update, confirmed training evidence, the 1200x630 social card, the applied-title-only hero on application links, a cookieless `page_viewed` count with a `tailored` boolean, and the 2x2 hero evidence grid.
