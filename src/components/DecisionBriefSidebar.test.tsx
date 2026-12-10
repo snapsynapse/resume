@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import DecisionBriefSidebar from "./DecisionBriefSidebar";
 import type { FitResult } from "./FitAssessment";
 import { aiUsageSnapshot } from "@/data/ai-usage-snapshot";
+import { samProfile } from "@/data/sam-profile";
 
 const analyticsMock = vi.hoisted(() => ({
   track: vi.fn(),
@@ -123,6 +124,45 @@ describe("DecisionBriefSidebar", () => {
     expect(screen.getByText("Best Use Case")).toBeInTheDocument();
   });
 
+  it("copies open questions before matched evidence and replaces them when the assessment changes", async () => {
+    const writeText = mockClipboard();
+    const { rerender } = render(<DecisionBriefSidebar fitResult={fitResult} hasJobDescription />);
+    const probes = () => document.getElementById("decision-brief-content-interview-probes")!;
+    expect(probes()).toHaveTextContent("Direct ML infrastructure");
+    expect(probes()).toHaveTextContent("Would need specialist engineering support.");
+    expect(probes()).toHaveTextContent("Built and scaled YouTube certification.");
+    fireEvent.click(screen.getByRole("button", { name: "Copy interview probes" }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
+    const copied = writeText.mock.calls[0][0] as string;
+    expect(copied.indexOf("Direct ML infrastructure")).toBeLessThan(copied.indexOf("Certification architecture"));
+
+    rerender(<DecisionBriefSidebar fitResult={{ ...fitResult, gaps: [{ area: "Dated technical writing", note: "Duration needs corroboration." }] }} hasJobDescription />);
+    expect(probes()).toHaveTextContent("Dated technical writing");
+    expect(probes()).not.toHaveTextContent("Direct ML infrastructure");
+    fireEvent.click(screen.getByRole("button", { name: "Copy interview probes" }));
+    await waitFor(() => expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("Duration needs corroboration.")));
+  });
+
+  it("asks about supported work without inventing gaps, and labels an empty assessment", () => {
+    const { rerender } = render(<DecisionBriefSidebar fitResult={{ ...fitResult, gaps: [] }} hasJobDescription />);
+    const probes = () => document.getElementById("decision-brief-content-interview-probes")!;
+    expect(probes()).toHaveTextContent("Certification architecture");
+    expect(probes()).not.toHaveTextContent("Open point:");
+    rerender(<DecisionBriefSidebar fitResult={{ ...fitResult, gaps: [], matches: [] }} hasJobDescription />);
+    expect(probes()).toHaveTextContent("No requirement-specific questions are available");
+    expect(probes()).not.toHaveTextContent("Certification architecture");
+  });
+
+  it("makes the cookbook and its review question available in the neutral brief", async () => {
+    const writeText = mockClipboard();
+    render(<DecisionBriefSidebar fitResult={null} hasJobDescription={false} />);
+    fireEvent.click(screen.getByRole("button", { name: /More for hiring managers/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Copy evidence bullets" }));
+    await waitFor(() => expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining(samProfile.publicArtifacts.jevCookbook.url)));
+    fireEvent.click(screen.getByRole("button", { name: "Copy interview probes" }));
+    await waitFor(() => expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining(samProfile.publicArtifacts.jevCookbook.interviewProbe)));
+  });
+
   it("renders expanded recruiter copy blocks by default on desktop and tablet surfaces", () => {
     render(<DecisionBriefSidebar fitResult={null} hasJobDescription={false} />);
 
@@ -146,7 +186,7 @@ describe("DecisionBriefSidebar", () => {
     expect(toggle).toHaveAttribute("aria-controls", "decision-brief-content-summary");
 
     const region = document.getElementById("decision-brief-content-summary");
-    expect(region).toHaveClass("max-h-[40rem]");
+    expect(region).toHaveClass("max-h-none");
     expect(region?.querySelector(".bg-linear-to-b")).not.toBeInTheDocument();
   });
 
@@ -193,7 +233,7 @@ describe("DecisionBriefSidebar", () => {
     const region = document.getElementById("decision-brief-content-summary");
 
     expect(toggle).toHaveAttribute("aria-expanded", "true");
-    expect(region).toHaveClass("max-h-[40rem]");
+    expect(region).toHaveClass("max-h-none");
 
     fireEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -207,7 +247,7 @@ describe("DecisionBriefSidebar", () => {
 
     fireEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "true");
-    expect(region).toHaveClass("max-h-[40rem]");
+    expect(region).toHaveClass("max-h-none");
 
     // Toggling expansion must never trigger a clipboard copy.
     expect(writeText).not.toHaveBeenCalled();

@@ -1,6 +1,8 @@
 # Sam Rogers Resume Changelog
 
 2026-12-09
+- Added the public Jev cookbook to chat, fit analysis, and recruiter and hiring-manager briefs as a runnable teaching and evaluation example. Claim boundaries remain in EVIDENCE.md.
+- Fit-specific interview questions now use the assessment's open requirements and matched evidence, with open requirements first and no extra model call. Expanded brief blocks show all evidence instead of clipping long content.
 - Fixed analytics capture. Since 2026-10-18 the property allowlist had stripped the PostHog project token and cookieless distinct id from every outgoing event, so PostHog rejected each request (HTTP 401) and stored nothing. The allowlist now runs only on this app's own properties; the SDK hook only strips URLs and never removes a key. A contract test drives the real posthog-js and checks the outgoing request. Visit counts between 2026-10-18 and 2026-12-09 do not exist and cannot be recovered.
 
 2026-12-03

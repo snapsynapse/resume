@@ -103,6 +103,11 @@ ${experienceSummary}
 SKILLS:
 ${skillsSummary}
 
+PUBLIC WORK SAMPLE:
+${samProfile.publicArtifacts.jevCookbook.title}: ${samProfile.publicArtifacts.jevCookbook.url}
+${samProfile.publicArtifacts.jevCookbook.pitch}
+Use this when the role calls for technical education, AI education, evaluation, or workflow quality. It does not establish employment tenure, learner adoption, or independent verification of the author's qualifications.
+
 ${aiUsageSummary}
 
 THESIS: Sam founded PAICE.work PBC in 2025 and wound it down in December 2026; he runs Snap Synapse LLC. 25 years building curriculum, certification, media, content operations, and learning systems that move capability into practice. Built AI-enabled assessment and enablement infrastructure for human-AI collaboration. Best suited to senior lead and builder/operator roles where content operations, AI education, workflow quality, certification, assessment, and learning measurement become durable operating systems.

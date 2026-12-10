@@ -33,6 +33,12 @@
       "description": "Open source for the downstream evidence artifact, including tests, prompt boundaries, and implementation decisions."
     },
     {
+      "name": "Runnable Jev cookbook",
+      "url": "https://github.com/snapsynapse/screening-candidates-jev-cookbook",
+      "type": "evidence-artifact",
+      "description": "Public teaching and evaluation example with saved answers that replay offline without an API key. Evidence coverage is not an ability score. Claim boundaries: https://github.com/snapsynapse/resume/blob/main/EVIDENCE.md#jev-cookbook"
+    },
+    {
       "name": "Evidence ledger",
       "url": "https://github.com/snapsynapse/resume/blob/main/EVIDENCE.md",
       "type": "evidence-ledger",

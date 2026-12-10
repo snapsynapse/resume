@@ -37,6 +37,7 @@ This is intentional. Recruiters and hiring teams should not need special tooling
 ### Copy workflow before novelty
 The Interview Decision Brief sidebar exists because recruiters often need to copy short blocks into ATS notes, Slack threads, hiring-manager summaries, and interview packets. It is pinned at desktop widths (1024px and up) where copy-paste workflows are realistic, opens as a bottom-sheet dialog from the header menu on smaller screens, is expanded by default, and is remembered locally.
 The sidebar does not include contact or booking actions. Its job is evidence transfer, not conversion. It gives recruiters and hiring managers reusable language while preserving the main resume as the source of context.
+Fit-specific interview questions are assembled in the browser from up to three named gaps followed by up to two matched requirements and their evidence. This adds no model call. Expanded blocks show their full text; the height limit applies only when a reader collapses a block. Desktop hiring workflows are the acceptance priority; remaining mobile accessibility work is tracked in ROADMAP.md.
 ### Honest fit before persuasion
 The fit assessment is deliberately framed as an assessment, not a sales funnel. It can return strong, moderate, or weak fit, names gaps, and distinguishes transferable evidence from missing experience.
 This matters for compliance and IT review because it shows the AI layer is expected to constrain claims, not maximize candidate appeal.
@@ -213,6 +214,7 @@ Important limits:
 ## Evidence Discipline
 The resume makes claims about certification scale, learning systems, AI adoption, compliance systems, PAICE, AI Posture, and governance-oriented work. Claims that need more context than a public page can carry are mapped in [EVIDENCE.md](EVIDENCE.md).
 The intent is bounded substantiation. This repo should show enough evidence structure to support vetting without dumping client material, private employer records, or sensitive artifacts into a public repository.
+The public [Jev cookbook](https://github.com/snapsynapse/screening-candidates-jev-cookbook) is available to chat, fit analysis, and the Interview Decision Brief as a technical teaching and evaluation example. Its saved answers replay offline without an API key. [EVIDENCE.md](EVIDENCE.md#jev-cookbook) owns the claim boundaries; its separate self-review row describes one saved posting and evidence packet, not a general fit score or independently verified qualifications.
 ## Machine-Readable Routes
 The homepage includes meaningful no-JS fallback HTML inside `index.html`, so agents that fetch raw HTML can read a profile summary, experience summary, contact paths, and links to dedicated crawl pages before React hydrates.
 Dedicated public routes are generated after `vite build` by [scripts/generate-static-html.mjs](scripts/generate-static-html.mjs):
