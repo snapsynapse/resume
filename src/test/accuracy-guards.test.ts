@@ -31,6 +31,7 @@ const currentFactSurfaces = [
   "scripts/eval-prompts.mjs",
   "README.md",
   "EVIDENCE.md",
+  "ROADMAP.md",
 ];
 
 function linesMatching(pattern: RegExp, files: string[]): string[] {
