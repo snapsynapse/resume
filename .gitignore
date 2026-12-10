@@ -46,3 +46,9 @@ __pycache__/
 build/
 .venv/
 venv/
+
+# --- baseline additions (automated audit 2026-12-10) ---
+.vscode/
+working/
+.playwright-mcp/
+.search-evidence-private/
