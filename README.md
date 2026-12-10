@@ -1,5 +1,7 @@
 # Sam Rogers AI Resume
 
+[![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
+
 Live artifact: https://resume.sam-rogers.com/
 
 The two-page resume is the application input. It points here for the evidence, role-fit context, and inspectable operating judgment that a static resume cannot carry. This repository is therefore part of the candidacy, not merely source code behind a portfolio page.

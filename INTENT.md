@@ -1,5 +1,7 @@
 # Intent
 
+Project status: Active (repostatus.org), as of 2026-12-10.
+
 This repository is the source for https://resume.sam-rogers.com/. It stays open because the repo is part of the resume, not merely the build artifact behind it.
 
 ## Funnel Position
