@@ -1,5 +1,11 @@
-import { describe, expect, it } from "vitest";
-import { sanitizeAnalyticsProperties, stripOutgoingEventUrls, stripUrlParams } from "./analytics";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  ANALYTICS_OFF_STORAGE_KEY,
+  analyticsOffByVisitor,
+  sanitizeAnalyticsProperties,
+  stripOutgoingEventUrls,
+  stripUrlParams,
+} from "./analytics";
 
 describe("analytics URL sanitizer", () => {
   it("strips query string and hash from a URL, keeping origin and path", () => {
@@ -121,5 +127,59 @@ describe("analytics URL sanitizer", () => {
       source: "initial", flagCount: 2, edited: true,
       $set_once: { $initial_current_url: "https://example.test/" },
     });
+  });
+});
+
+describe("visitor analytics kill switch", () => {
+  const visit = (search: string) => window.history.replaceState(null, "", `/${search}`);
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    visit("?analytics=on");
+    analyticsOffByVisitor();
+    visit("");
+  });
+
+  it("is off by default", () => {
+    visit("");
+    expect(analyticsOffByVisitor()).toBe(false);
+    expect(window.localStorage.getItem(ANALYTICS_OFF_STORAGE_KEY)).toBeNull();
+  });
+
+  it("?analytics=off persists after the parameter is gone", () => {
+    visit("?analytics=off");
+    expect(analyticsOffByVisitor()).toBe(true);
+    expect(window.localStorage.getItem(ANALYTICS_OFF_STORAGE_KEY)).toBe("1");
+    visit("?target=content-ops");
+    expect(analyticsOffByVisitor()).toBe(true);
+  });
+
+  it("?analytics=on clears the stored choice", () => {
+    visit("?analytics=off");
+    analyticsOffByVisitor();
+    visit("?analytics=on");
+    expect(analyticsOffByVisitor()).toBe(false);
+    expect(window.localStorage.getItem(ANALYTICS_OFF_STORAGE_KEY)).toBeNull();
+    visit("");
+    expect(analyticsOffByVisitor()).toBe(false);
+  });
+
+  it("ignores other values of the parameter", () => {
+    visit("?analytics=maybe");
+    expect(analyticsOffByVisitor()).toBe(false);
+    expect(window.localStorage.getItem(ANALYTICS_OFF_STORAGE_KEY)).toBeNull();
+  });
+
+  it("holds for the page load when storage is blocked", () => {
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    visit("?analytics=off");
+    expect(analyticsOffByVisitor()).toBe(true);
+    visit("");
+    expect(analyticsOffByVisitor()).toBe(true);
   });
 });

@@ -1,6 +1,7 @@
 # Sam Rogers Resume Changelog
 
 2026-12-18
+- Added a visitor analytics kill switch: opening the site with ?analytics=off stops all analytics events from that browser until ?analytics=on. It stores one local key with no identifier and sends nothing.
 - The Interview Decision Brief now states who wrote it: the copy blocks are written by Sam, and fit results are AI-generated from the pasted job description.
 - The recruiter block formerly titled Shortlist Rationale is now Best Fit, and its text describes fit instead of telling the reader to shortlist. The evidence and caveats in each block are unchanged.
 

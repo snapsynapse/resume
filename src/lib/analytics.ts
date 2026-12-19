@@ -47,6 +47,32 @@ const analyticsDebugEnabled = () => {
   return new URLSearchParams(window.location.search).has("analytics_debug");
 };
 
+// Visitor kill switch. `?analytics=off` stores one localStorage key and no event is sent from
+// this browser until `?analytics=on` removes it. In cookieless mode posthog-js ignores
+// `opt_out_capturing()`, so this is the only reliable way to keep a browser (Sam's own testing,
+// or any visitor who asks) out of the counts. The key is written only at the visitor's request,
+// holds no identifier, and is never sent anywhere. Storage failures leave analytics as it was.
+export const ANALYTICS_OFF_STORAGE_KEY = "analyticsOff";
+
+// Set when this page load saw `?analytics=off`, so the choice holds after client-side
+// navigation drops the parameter even where storage is blocked.
+let offForThisLoad = false;
+
+export const analyticsOffByVisitor = (): boolean => {
+  if (typeof window === "undefined") return false;
+  const choice = new URLSearchParams(window.location.search).get("analytics");
+  if (choice === "off") offForThisLoad = true;
+  if (choice === "on") offForThisLoad = false;
+  try {
+    if (choice === "off") window.localStorage.setItem(ANALYTICS_OFF_STORAGE_KEY, "1");
+    if (choice === "on") window.localStorage.removeItem(ANALYTICS_OFF_STORAGE_KEY);
+    return offForThisLoad || window.localStorage.getItem(ANALYTICS_OFF_STORAGE_KEY) === "1";
+  } catch {
+    // Storage blocked: the choice lasts for this page load only.
+    return offForThisLoad;
+  }
+};
+
 const warnIfMisconfigured = () => {
   if (
     warnedMissingConfig ||
@@ -162,7 +188,7 @@ export const postHogInitOptions = (overrides: Partial<PostHogConfig> = {}): Part
 
 export const initAnalytics = () => {
   warnIfMisconfigured();
-  if (!enabled || clientPromise) return;
+  if (!enabled || clientPromise || analyticsOffByVisitor()) return;
 
   clientPromise = import("posthog-js/dist/module.no-external").then(({ default: posthog }) => {
     posthog.init(key, postHogInitOptions());
@@ -177,7 +203,7 @@ export const track = (
   options: TrackOptions = {},
 ) => {
   warnIfMisconfigured();
-  if (!enabled) return;
+  if (!enabled || analyticsOffByVisitor()) return;
   const captureOptions = options.immediate
     ? { send_instantly: true, transport: "sendBeacon" as const }
     : undefined;
