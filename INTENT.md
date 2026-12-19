@@ -80,3 +80,7 @@ When adding a new application context:
 - Keep the default public resume employer-neutral unless Sam explicitly changes the active positioning.
 - Update or add public-surface tests before manually editing generated text artifacts. Employer-specific prompt evals live outside the repository too, supplied to `scripts/eval-prompts.mjs` through `EVAL_ROLE_CONTEXT_CASES`.
 - Evidence interview: before adding a target that changes claims, gaps, disclosure, or location, run `docs/ROLE_CONTEXT_INTAKE.md` privately.
+
+## Exceptions to Repo Standards
+
+- `.claude/launch.json` stays tracked (recorded 2026-12-18). The portfolio `.gitignore` baseline ignores `.claude/`; this repo ignores only `.claude/settings.local.json`. The file holds one dev-server launch entry (`npm run dev`, port 8080) that agent preview tooling reads, and carries no secrets or machine-specific paths.

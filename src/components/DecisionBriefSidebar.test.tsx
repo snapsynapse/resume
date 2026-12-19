@@ -88,7 +88,7 @@ describe("DecisionBriefSidebar", () => {
 
     for (const [id, label] of [
       ["summary", "Copy recruiter summary"],
-      ["shortlist-rationale", "Copy shortlist rationale"],
+      ["shortlist-rationale", "Copy best fit"],
     ]) {
       const region = document.getElementById(`decision-brief-content-${id}`);
       expect(region).toHaveTextContent(lane);
@@ -174,7 +174,8 @@ describe("DecisionBriefSidebar", () => {
     expect(sidebar).toHaveClass("z-[60]");
     expect(sidebar).toHaveClass("h-screen");
     expect(screen.getByText("Recruiter Summary")).toBeInTheDocument();
-    expect(screen.getByText("Shortlist Rationale")).toBeInTheDocument();
+    expect(screen.getByText("Best Fit")).toBeInTheDocument();
+    expect(screen.getByText(/^Written by Sam\./)).toBeInTheDocument();
     expect(screen.getByText(/YouTube certification 10x/i)).toBeInTheDocument();
 
     const copyButton = screen.getByRole("button", { name: "Copy recruiter summary" });
@@ -212,7 +213,7 @@ describe("DecisionBriefSidebar", () => {
     render(<DecisionBriefSidebar fitResult={null} hasJobDescription={false} />);
 
     expect(screen.getByRole("button", { name: "Copy recruiter summary" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Copy shortlist rationale" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Copy best fit" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Copy evidence bullets" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Copy gaps" })).not.toBeInTheDocument();
 
@@ -242,7 +243,7 @@ describe("DecisionBriefSidebar", () => {
 
     // Collapsing one block must not fold the others (multi-open, not accordion).
     expect(
-      screen.getByRole("button", { name: "Shortlist Rationale" }),
+      screen.getByRole("button", { name: "Best Fit" }),
     ).toHaveAttribute("aria-expanded", "true");
 
     fireEvent.click(toggle);
@@ -297,7 +298,7 @@ describe("DecisionBriefSidebar", () => {
       expect(writeText).toHaveBeenCalledWith(expect.stringContaining("Recruiter Summary"));
     });
     // Only what is visible: the two recruiter blocks, not the hiring-manager detail.
-    expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("Shortlist Rationale"));
+    expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("Best Fit"));
     expect(writeText).not.toHaveBeenCalledWith(expect.stringContaining("Interview Probes"));
 
     fireEvent.click(screen.getByRole("button", { name: /More for hiring managers/ }));
