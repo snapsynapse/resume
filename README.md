@@ -190,6 +190,7 @@ The implementation must remain cookieless and should not require a cookie banner
 - no `identify()` calls
 - no user text, job-description text, chat content, email addresses, names, or other user-supplied content in event properties
 - `respect_dnt: true`
+- a visitor kill switch: `?analytics=off` stops all events from that browser until `?analytics=on`
 `page_viewed` carries one custom property, `tailored` (true when the URL held a recognized target or a well-formed company selector), plus PostHog's path-only URL properties. It never carries the company key, the target key, or the applied-for title, so it shows whether tailored links are being opened, not which employer opened one. Referrers are reduced to their origin, because a job-board or ATS path often names the employer.
 
 Two functions enforce this, deliberately separate. `sanitizeAnalyticsProperties` allowlists the properties this app passes to `track()`. The SDK's `before_send` hook, `stripOutgoingEventUrls`, only rewrites URL-shaped values and never removes a key, because posthog-js stores its own transport fields (`token`, `distinct_id`) in properties without a `$` prefix. From 2026-10-18 to 2026-12-09 the allowlist ran as the SDK hook, stripped both, and PostHog rejected every event with 401. `src/lib/analytics.contract.test.ts` drives the real posthog-js from the lockfile with the production init options and asserts the outgoing request carries the token, the cookieless distinct id, and no query string.
@@ -274,6 +275,8 @@ VITE_POSTHOG_KEY=
 VITE_POSTHOG_HOST=https://us.i.posthog.com
 ```
 Vite embeds `VITE_` variables at build time. A deployed build will not capture analytics unless `VITE_POSTHOG_KEY` is present in the deployment environment before the build runs.
+Any visitor can turn analytics off for their browser by opening the site with `?analytics=off`, and back on with `?analytics=on`. The choice is one `localStorage` key (`analyticsOff`) written only on that request; it holds no identifier and is never transmitted. While it is set, the PostHog SDK is not loaded and no event is sent. It exists because posthog-js ignores `opt_out_capturing()` in cookieless mode, so it is also how Sam keeps his own test visits out of the counts. PostHog itself stores nothing in the browser in this mode. There is no same-origin proxy for PostHog: a visitor's blocker is respected, and counts are a floor.
+
 To debug a configured build in-browser, append `?analytics_debug=1` and watch the console/network panel for PostHog requests to the configured host. The CSP permits PostHog ingestion at `https://us.i.posthog.com` and remote project configuration at `https://us-assets.i.posthog.com`; the bundled SDK uses the no-external entrypoint so it does not inject third-party scripts. Local builds also warn in the console when `VITE_POSTHOG_KEY` is missing.
 ## Scripts
 - `npm run dev`: start local Vite server
