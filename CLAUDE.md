@@ -76,16 +76,16 @@ Live eval workflow (`.github/workflows/eval-live.yml`): configured for successfu
 
 ## Release path (2026-10-18)
 
-- Pushing to `main` deploys Production through the Vercel Git integration before CI runs. To deploy after CI, push the commit to a `release/*` branch, open a PR, wait for CI, then fast-forward `main` with `git push origin <sha>:main`.
-- `main` is protected (2026-12-01): the `checks` status is required, with no admin bypass. A fast-forward of a SHA that passed CI on its PR branch is accepted; anything else is refused. `refresh-ai-usage.yml` posts its own `checks` status after its gate, via a temporary `refresh-staging/<run id>` branch.
+- Pushing to `main` deploys Production through the Vercel Git integration before CI runs. To deploy after CI, push the commit to a `release/*` branch, open a PR, wait for CI, then merge the PR on GitHub (PRs #39 to #42 landed this way). A fast-forward with `git push origin <sha>:main` of the same CI-passed SHA also works.
+- `main` is protected (2026-12-01): the `checks` status is required, with no admin bypass. A PR merge, or a fast-forward of a SHA that passed CI on its PR branch, is accepted; anything else is refused. `refresh-ai-usage.yml` posts its own `checks` status after its gate, via a temporary `refresh-staging/<run id>` branch.
 - Pushes that add or change `.github/workflows/` need the `workflow` scope. A `GH_TOKEN` in the shell without it overrides the keyring login; run those pushes as `env -u GH_TOKEN git push ...`.
 - `ROLE_CONTEXT_PRESETS` is a sensitive Production variable. Update it with `npx vercel@64.2.0 api` PATCH and a complete JSON file body (`--input`), never a pipe; it takes effect on the next deploy. Never print preset values.
 - A plain Vite preview has no API handlers. To view a tailored page locally, serve `dist/` with a small stub that imports `api/role-context.ts` and points `ROLE_CONTEXT_PRESETS_FILE` at the fake fixture.
 - Delivery receipts live in ignored `private/review-<date>/`.
 
-## Operating checkpoint (2026-12-02)
+## Operating checkpoint (2026-12-18)
 
-- Production runs `d88bf82` or later (2026-12-02). Earlier delivery receipts live in ignored `private/review-<date>/`. Inspect Git and provider state before asserting current synchronization or deployment state.
+- Production runs `5675b51` or later (2026-12-18). Earlier delivery receipts live in ignored `private/review-<date>/`. Inspect Git and provider state before asserting current synchronization or deployment state.
 - `src/test/pii-scan.test.ts` blocks, by hash, every applied-for title and every pipeline employer name that is not already a public reference. When new applications enter the private pipeline or presets, add their hashes the same way (compute locally, never print or commit the value). A public title or label that legitimately matches gets an exact-line entry in `ALLOWED_LINE_HASHES`, not a removed hash.
 - Commit, push, and deployment each need Sam's request. Model-backed verification remains held. Biography additions were released by Sam on 2026-10-18 for true and context-appropriate signals.
 - `npm run eval:audit` is offline and included in the full test suite. Its checks cover telemetry filtering, referenced-project typechecking, fit-result and request validation, streaming cancellation, and the scheduled-refresh dependency gate.
