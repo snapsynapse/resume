@@ -51,7 +51,7 @@ describe("Interview Decision Brief keyboard controls", () => {
     await user.keyboard(key);
     await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining("Recruiter Summary"));
-    expect(writeText).toHaveBeenCalledWith(expect.stringContaining("Shortlist Rationale"));
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining("Best Fit"));
     expect(writeText).not.toHaveBeenCalledWith(expect.stringContaining("Interview Probes"));
     expect(copyAll).toHaveFocus();
     expect(analyticsMock.track).toHaveBeenCalledWith("decision_brief_copied", {

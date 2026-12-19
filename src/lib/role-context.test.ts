@@ -440,6 +440,14 @@ describe("developer-education target", () => {
     expect(text).not.toMatch(/\bLMS\b|learning-platform|learning platform|Litmos|Cornerstone|Moodle/i);
     expect(preset.promptContext).toMatch(/Suppress learning-platform and LMS vocabulary entirely/);
   });
+
+  // Screener-addressed imperatives read as instructions to a model-backed screen (2026-12-18).
+  it("describes fit instead of telling the reader to shortlist", () => {
+    for (const preset of Object.values(targetPresets)) {
+      expect(preset.recruiterBrief.summary).not.toMatch(/\bshortlist\b/i);
+      expect(preset.recruiterBrief.shortlistRationale).not.toMatch(/\bshortlist\b/i);
+    }
+  });
 });
 
 describe("operating fit block copy", () => {

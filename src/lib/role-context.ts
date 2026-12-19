@@ -84,7 +84,7 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
     label: "AI Education Systems",
     recruiterBrief: {
       summary: "Sam Rogers builds AI education systems spanning curriculum, certification, assessment, and measurement. YouTube Certified grew from about 1,000 partners per year to about 10,000 in year one; National 4-H work coordinated university partners and vendors; Convatec combined content simplification with measured adoption.",
-      shortlistRationale: "Shortlist Sam for AI education systems that need scalable delivery and evidence of learning. Probe the YouTube certification build, National 4-H production orchestration, and Convatec measurement. His evidence is program and system leadership, not ML research or deep production-infrastructure ownership.",
+      shortlistRationale: "Best fit for AI education systems that need scalable delivery and evidence of learning. Probe the YouTube certification build, National 4-H production orchestration, and Convatec measurement. His evidence is program and system leadership, not ML research or deep production-infrastructure ownership.",
     },
     heroTitles: [
       "Director of AI Education",
@@ -119,7 +119,7 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
     label: "Content Operations",
     recruiterBrief: {
       summary: "Sam Rogers builds content operations across portfolio health, production, quality, and measurement. National 4-H work coordinated university partners and vendors; Convatec content offerings were streamlined 90% while delivery speed improved 40%; YouTube certification scaled 10x.",
-      shortlistRationale: "Shortlist Sam for content operations that need a repeatable operating rhythm across functions. Probe National 4-H partner and vendor orchestration, Convatec simplification, and Harnessie workflow verification. Formal line-management scale is two direct reports; broader delivery leadership is separate evidence.",
+      shortlistRationale: "Best fit for content operations that need a repeatable operating rhythm across functions. Probe National 4-H partner and vendor orchestration, Convatec simplification, and Harnessie workflow verification. Formal line-management scale is two direct reports; broader delivery leadership is separate evidence.",
     },
     heroTitles: [
       "Director, Content Operations",
@@ -189,7 +189,7 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
     label: "AI Enablement",
     recruiterBrief: {
       summary: "Sam Rogers builds AI enablement through champions, layered training, reusable skills, and measured adoption. At Convatec, a 200-person Portugal pilot reached more than 80% adoption in 30 days, followed by rollout to four countries through regional champions. Current work includes a shared skills library and workflow verification.",
-      shortlistRationale: "Shortlist Sam for AI enablement that turns pilots into repeatable team capability. Probe the Convatec champions network, adoption measurement, and shared-library controls. The network was not a standing AI Center of Excellence, and formal line management is two direct reports.",
+      shortlistRationale: "Best fit for AI enablement that turns pilots into repeatable team capability. Probe the Convatec champions network, adoption measurement, and shared-library controls. The network was not a standing AI Center of Excellence, and formal line management is two direct reports.",
     },
     heroTitles: [
       "Head of AI Enablement",
@@ -259,7 +259,7 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
     label: "Learning Platforms",
     recruiterBrief: {
       summary: "Sam Rogers brings learning-platform strategy, LMS implementation and migration, and vendor work. He owned or advised on platform strategy in every LMS implementation he has worked on, including Del Monte Foods, a self-hosted Moodle at Interthinx, YouTube, and Sunrun; moved ADP from Cornerstone OnDemand to Litmos; and owned platform strategy at Convatec, where a DMS-to-LMS integration produced the cleanest compliance audit in company history.",
-      shortlistRationale: "Shortlist Sam for learning-platform roles that need strategy, integrations, vendor management, and adoption in one owner. Probe the ADP migration, the Convatec DMS-to-LMS integration and Axonify rollout, and the YouTube LMS standup. His systems depth is configuration, administration, and integration leadership with hands-on code, not a software engineer title; formal line management is two direct reports.",
+      shortlistRationale: "Best fit for learning-platform roles that need strategy, integrations, vendor management, and adoption in one owner. Probe the ADP migration, the Convatec DMS-to-LMS integration and Axonify rollout, and the YouTube LMS standup. His systems depth is configuration, administration, and integration leadership with hands-on code, not a software engineer title; formal line management is two direct reports.",
     },
     heroTitles: [
       "Head of Learning Technology",
@@ -294,7 +294,7 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
     label: "Developer Education",
     recruiterBrief: {
       summary: "Sam Rogers brings developer education built on code-facing work: technical documentation for clients over more than three years in total, including documentation for the YouTube API; the first technical training programs for StrongLoop's developer platform; and code-facing work since 2001, starting with an internal ASP and PHP CMS he hand-coded at Capital One.",
-      shortlistRationale: "Shortlist Sam for developer education roles that teach through code and documentation. Probe the Capital One code work, the StrongLoop training, the YouTube API documentation, and his public repositories and agent-ready docs. He has no developer-relations or technical-writer title, and his documentation total is self-reported.",
+      shortlistRationale: "Best fit for developer education roles that teach through code and documentation. Probe the Capital One code work, the StrongLoop training, the YouTube API documentation, and his public repositories and agent-ready docs. He has no developer-relations or technical-writer title, and his documentation total is self-reported.",
     },
     heroTitles: [
       "Head of Developer Education",
@@ -329,7 +329,7 @@ export const targetPresets: Record<TargetKey, TargetPreset> = {
     label: "Customer Education",
     recruiterBrief: {
       summary: "Sam Rogers builds customer and partner education: certification, product training, and the delivery that makes it stick. He built and led the first YouTube Certified online training program at Google, taking partner certification from about 1,000 a year to about 10,000 in year one; built StrongLoop's first technical training programs; and runs train-the-trainer workshops for audiences of hundreds.",
-      shortlistRationale: "Shortlist Sam for customer education roles that need certification, product training, live facilitation, and measured adoption in one owner. Probe the YouTube Certified build, the StrongLoop and client training delivery, and Convatec adoption measurement. Client courses, audiences, and dates are not published, and formal line management is two direct reports.",
+      shortlistRationale: "Best fit for customer education roles that need certification, product training, live facilitation, and measured adoption in one owner. Probe the YouTube Certified build, the StrongLoop and client training delivery, and Convatec adoption measurement. Client courses, audiences, and dates are not published, and formal line management is two direct reports.",
     },
     heroTitles: [
       "Head of Customer Education & AI Enablement",

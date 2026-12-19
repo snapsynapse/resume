@@ -1,5 +1,9 @@
 # Sam Rogers Resume Changelog
 
+2026-12-18
+- The Interview Decision Brief now states who wrote it: the copy blocks are written by Sam, and fit results are AI-generated from the pasted job description.
+- The recruiter block formerly titled Shortlist Rationale is now Best Fit, and its text describes fit instead of telling the reader to shortlist. The evidence and caveats in each block are unchanged.
+
 2026-12-09
 - Added the public Jev cookbook to chat, fit analysis, and recruiter and hiring-manager briefs as a runnable teaching and evaluation example. Claim boundaries remain in EVIDENCE.md.
 - Fit-specific interview questions now use the assessment's open requirements and matched evidence, with open requirements first and no extra model call. Expanded brief blocks show all evidence instead of clipping long content.

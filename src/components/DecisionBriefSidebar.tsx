@@ -107,10 +107,10 @@ const recruiterBlocks: CopyBlock[] = [
   },
   {
     id: "shortlist-rationale",
-    title: "Shortlist Rationale",
-    copyLabel: "Copy shortlist rationale",
+    title: "Best Fit",
+    copyLabel: "Copy best fit",
     content:
-      "Shortlist Sam for roles centered on content operations, customer education systems, AI-assisted education, certification, learning measurement, developer education, workflow quality, or adaptive learning products. His strongest proof is quantified operating evidence across Google/YouTube, National 4-H Council, Convatec, PAICE, and Harnessie. Caveat: he is not positioning as a deep production infrastructure owner or ML research contributor.",
+      "Best fit for roles centered on content operations, customer education systems, AI-assisted education, certification, learning measurement, developer education, workflow quality, or adaptive learning products. His strongest proof is quantified operating evidence across Google/YouTube, National 4-H Council, Convatec, PAICE, and Harnessie. Caveat: he is not positioning as a deep production infrastructure owner or ML research contributor.",
     display: [
       "Best fit: content operations, customer education systems, AI education, certification, workflow quality, learning measurement.",
       "Caveat: not a deep production infrastructure owner or ML research contributor.",
@@ -457,6 +457,9 @@ const BriefBody = ({
             <h2 className="mt-1 font-serif text-2xl text-foreground">
               Copy-ready evidence
             </h2>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Written by Sam. Fit results are AI-generated from the job description you paste.
+            </p>
           </div>
           {headerControl}
         </div>
